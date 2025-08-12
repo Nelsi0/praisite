@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import MagneticButton from '@/components/MagneticButton';
 import { Menu, X } from 'lucide-react';
-a
 import { Link } from 'react-router-dom';
 import { useI18n } from '@/i18n/i18n';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
