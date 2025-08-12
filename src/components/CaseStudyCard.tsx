@@ -1,6 +1,8 @@
 import React, { useEffect, useRef } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { animate, inView } from 'motion';
+import { Link } from 'react-router-dom';
+import { useI18n } from '@/i18n/i18n';
 
 const prefersReducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -9,10 +11,12 @@ interface CaseStudyCardProps {
   title: string;
   subtitle: string;
   kpi: string;
+  slug?: string;
 }
 
-const CaseStudyCard: React.FC<CaseStudyCardProps> = ({ title, subtitle, kpi }) => {
+const CaseStudyCard: React.FC<CaseStudyCardProps> = ({ title, subtitle, kpi, slug }) => {
   const ref = useRef<HTMLDivElement>(null);
+  const { basePath } = useI18n();
 
   useEffect(() => {
     const el = ref.current;
@@ -67,10 +71,17 @@ const CaseStudyCard: React.FC<CaseStudyCardProps> = ({ title, subtitle, kpi }) =
           <div className="text-slate text-xs">Outcome</div>
           <div className="text-lime text-lg font-semibold">{kpi}</div>
         </div>
-        <button className="inline-flex items-center text-royal hover:text-lime transition-colors group">
-          Read case
-          <ArrowRight className="ml-1 transition-transform group-hover:translate-x-1" size={16} />
-        </button>
+        {slug ? (
+          <Link to={basePath(`/case-studies/${slug}`)} className="inline-flex items-center text-royal hover:text-lime transition-colors group" aria-label={`Read case: ${title}`}>
+            Read case
+            <ArrowRight className="ml-1 transition-transform group-hover:translate-x-1" size={16} />
+          </Link>
+        ) : (
+          <span className="inline-flex items-center text-royal/60 cursor-default">
+            Read case
+            <ArrowRight className="ml-1" size={16} />
+          </span>
+        )}
       </div>
 
       {/* Glow rim */}

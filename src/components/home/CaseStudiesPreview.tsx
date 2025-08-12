@@ -7,9 +7,9 @@ import { useI18n } from '@/i18n/i18n';
 const CaseStudiesPreview: React.FC = () => {
   const { basePath, t } = useI18n();
   const cases = [
-    { title: t('cases.salesOps.title'), subtitle: t('cases.salesOps.subtitle'), kpi: t('cases.salesOps.kpi') },
-    { title: t('cases.supportTriage.title'), subtitle: t('cases.supportTriage.subtitle'), kpi: t('cases.supportTriage.kpi') },
-    { title: t('cases.billingRecon.title'), subtitle: t('cases.billingRecon.subtitle'), kpi: t('cases.billingRecon.kpi') },
+    { title: t('cases.salesOps.title'), subtitle: t('cases.salesOps.subtitle'), kpi: t('cases.salesOps.kpi'), slug: 'sales-ops' },
+    { title: t('cases.supportTriage.title'), subtitle: t('cases.supportTriage.subtitle'), kpi: t('cases.supportTriage.kpi'), slug: 'support-triage' },
+    { title: t('cases.billingRecon.title'), subtitle: t('cases.billingRecon.subtitle'), kpi: t('cases.billingRecon.kpi'), slug: 'billing-recon' },
   ];
   return (
     <section className="py-20">
@@ -23,7 +23,7 @@ const CaseStudiesPreview: React.FC = () => {
         </div>
         <div className="grid md:grid-cols-3 gap-6">
           {cases.map((c, i) => (
-            <CaseStudyCard key={i} title={c.title} subtitle={c.subtitle} kpi={c.kpi} />
+            <CaseStudyCard key={i} title={c.title} subtitle={c.subtitle} kpi={c.kpi} slug={c.slug} />
           ))}
         </div>
       </div>

@@ -9,6 +9,7 @@ import About from '@/pages/About';
 import SolutionsPage from '@/pages/SolutionsPage';
 import Products from '@/pages/Products';
 import CaseStudies from '@/pages/CaseStudies';
+import CaseStudy from '@/pages/CaseStudy';
 import Blog from '@/pages/Blog';
 import Academy from '@/pages/Academy';
 import Contact from '@/pages/Contact';
@@ -39,6 +40,7 @@ const RouterRoot: React.FC = () => {
           <Route path="solutions" element={<SolutionsPage />} />
           <Route path="products" element={<Products />} />
           <Route path="case-studies" element={<CaseStudies />} />
+          <Route path="case-studies/:slug" element={<CaseStudy />} />
           <Route path="blog" element={<Blog />} />
           <Route path="blog/:slug" element={<BlogPost />} />
           <Route path="academy" element={<Academy />} />

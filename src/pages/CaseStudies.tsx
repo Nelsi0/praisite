@@ -12,12 +12,12 @@ const CaseStudies: React.FC = () => {
   const canonical = `https://prai.tech${pathname}`;
   const { t } = useI18n();
   const cases = [
-    { title: t('cases.salesOps.title'), subtitle: t('cases.salesOps.subtitle'), kpi: t('cases.salesOps.kpi') },
-    { title: t('cases.supportTriage.title'), subtitle: t('cases.supportTriage.subtitle'), kpi: t('cases.supportTriage.kpi') },
-    { title: t('cases.billingRecon.title'), subtitle: t('cases.billingRecon.subtitle'), kpi: t('cases.billingRecon.kpi') },
-    { title: t('cases.leadEnrichment.title'), subtitle: t('cases.leadEnrichment.subtitle'), kpi: t('cases.leadEnrichment.kpi') },
-    { title: t('cases.revOps.title'), subtitle: t('cases.revOps.subtitle'), kpi: t('cases.revOps.kpi') },
-    { title: t('cases.npsInsights.title'), subtitle: t('cases.npsInsights.subtitle'), kpi: t('cases.npsInsights.kpi') },
+    { title: t('cases.salesOps.title'), subtitle: t('cases.salesOps.subtitle'), kpi: t('cases.salesOps.kpi'), slug: 'sales-ops' },
+    { title: t('cases.supportTriage.title'), subtitle: t('cases.supportTriage.subtitle'), kpi: t('cases.supportTriage.kpi'), slug: 'support-triage' },
+    { title: t('cases.billingRecon.title'), subtitle: t('cases.billingRecon.subtitle'), kpi: t('cases.billingRecon.kpi'), slug: 'billing-recon' },
+    { title: t('cases.leadEnrichment.title'), subtitle: t('cases.leadEnrichment.subtitle'), kpi: t('cases.leadEnrichment.kpi'), slug: 'lead-enrichment' },
+    { title: t('cases.revOps.title'), subtitle: t('cases.revOps.subtitle'), kpi: t('cases.revOps.kpi'), slug: 'rev-ops' },
+    { title: t('cases.npsInsights.title'), subtitle: t('cases.npsInsights.subtitle'), kpi: t('cases.npsInsights.kpi'), slug: 'nps-insights' },
   ];
   const categories = ['All', ...Array.from(new Set(cases.map(c => c.subtitle)))];
   const [filter, setFilter] = React.useState<string>('All');
@@ -65,7 +65,7 @@ const CaseStudies: React.FC = () => {
         </div>
         <div className="grid md:grid-cols-3 gap-6 mt-10">
           {visible.map((c, i) => (
-            <CaseStudyCard key={i} title={c.title} subtitle={c.subtitle} kpi={c.kpi} />
+            <CaseStudyCard key={i} title={c.title} subtitle={c.subtitle} kpi={c.kpi} slug={c.slug} />
           ))}
         </div>
       </main>
