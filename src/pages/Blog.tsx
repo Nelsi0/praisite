@@ -4,17 +4,72 @@ import { useLocation } from 'react-router-dom';
 import Navigation from '@/components/Navigation';
 import HreflangLinks from '@/components/seo/HreflangLinks';
 import { useI18n } from '@/i18n/i18n';
-
+import FeaturedPost from '@/components/blog/FeaturedPost';
+import BlogCard from '@/components/blog/BlogCard';
+import FiltersBar from '@/components/blog/FiltersBar';
 const Blog: React.FC = () => {
   const { pathname } = useLocation();
   const canonical = `https://prai.tech${pathname}`;
   const { t, basePath } = useI18n();
 
-  type MDXModule = { default: React.ComponentType; meta: { slug: string; title: string; date: string; description?: string } };
+  type MDXModule = { default: React.ComponentType; meta: { slug: string; title: string; date: string; description?: string; cover?: string; coverAltKey?: string; tags?: string[]; featured?: boolean } };
   const modules = import.meta.glob('/src/content/blog/*.mdx', { eager: true }) as Record<string, MDXModule>;
-  const posts = Object.values(modules)
+  const rawPosts = Object.values(modules)
     .map((m) => m.meta)
     .sort((a, b) => (a.date < b.date ? 1 : -1));
+
+  const i18nTitle = (slug: string, fallback: string) => {
+    const key = `blog.posts.${slug}.title`;
+    const translated = t(key);
+    return translated !== key ? translated : fallback;
+  };
+
+  const computeAlt = (slug: string, coverAltKey?: string, title?: string) => {
+    if (!coverAltKey) return title || '';
+    const translated = t(coverAltKey);
+    return translated !== coverAltKey ? translated : (title || '');
+  };
+
+  const posts = rawPosts.map((p) => ({
+    slug: p.slug,
+    title: i18nTitle(p.slug, p.title),
+    date: p.date,
+    description: p.description,
+    cover: p.cover,
+    alt: computeAlt(p.slug, p.coverAltKey, i18nTitle(p.slug, p.title)),
+    tags: (p.tags || []).map((x) => x.toLowerCase()),
+    featured: p.featured === true,
+    href: basePath(`/blog/${p.slug}`),
+  }));
+
+  const featuredPost = posts.find((p) => p.featured) || posts[0];
+  const restPosts = posts.filter((p) => p.slug !== featuredPost?.slug);
+
+  const allTags = Array.from(new Set(posts.flatMap((p) => p.tags || [])));
+
+  // Search param filter
+  const sp = new URLSearchParams(window.location.search);
+  const activeTag = sp.get('tag');
+  const filtered = activeTag ? restPosts.filter((p) => p.tags?.includes((activeTag || '').toLowerCase())) : restPosts;
+
+  // Spotlight vars handler
+  const prefersReduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const onMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    if (prefersReduced) return;
+    const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
+    const mx = e.clientX - rect.left;
+    const my = e.clientY - rect.top;
+    (e.currentTarget as HTMLElement).style.setProperty('--mx', `${mx}px`);
+    (e.currentTarget as HTMLElement).style.setProperty('--my', `${my}px`);
+  };
+
+  const setTag = (tag: string | null) => {
+    const url = new URL(window.location.href);
+    if (tag) url.searchParams.set('tag', tag);
+    else url.searchParams.delete('tag');
+    window.history.replaceState({}, '', url.toString());
+  };
+
   return (
     <>
       <Helmet>
@@ -25,11 +80,11 @@ const Blog: React.FC = () => {
         <meta property="og:description" content="Insights on AI automations, product building, and growth." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={canonical} />
-        <meta property="og:image" content="https://prai.tech/placeholder.svg" />
+        <meta property="og:image" content={featuredPost?.cover || 'https://prai.tech/placeholder.svg'} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={`PRAI Tech — ${t('nav.blog')}`} />
         <meta name="twitter:description" content="Insights on AI automations, product building, and growth." />
-        <meta name="twitter:image" content="https://prai.tech/placeholder.svg" />
+        <meta name="twitter:image" content={featuredPost?.cover || 'https://prai.tech/placeholder.svg'} />
         <script type="application/ld+json">
           {JSON.stringify({
             "@context": "https://schema.org",
@@ -37,26 +92,49 @@ const Blog: React.FC = () => {
             itemListElement: posts.map((p, i) => ({
               "@type": "ListItem",
               position: i + 1,
-              item: { "@type": "BlogPosting", headline: p.title, datePublished: p.date, url: `https://prai.tech${basePath(`/blog/${p.slug}`)}` }
+              item: { "@type": "BlogPosting", headline: p.title, datePublished: p.date, url: `https://prai.tech${p.href}`, image: p.cover }
             }))
           })}
         </script>
       </Helmet>
       <HreflangLinks />
       <Navigation />
-      <main id="main-content" className="container mx-auto px-6 py-24">
-        <h1 className="text-display-1 mb-6">{t('nav.blog')}</h1>
-        <section className="grid md:grid-cols-3 gap-6">
-          {posts.map((p) => (
-            <article key={p.slug} className="rounded-2xl border border-lime/10 p-6 bg-midnight/40 shadow-card card-hover">
-              <time className="text-slate/70 text-xs" dateTime={p.date}>{p.date}</time>
-              <h2 className="text-white mt-2 text-lg font-semibold">
-                {t(`blog.posts.${p.slug}.title`) !== `blog.posts.${p.slug}.title` ? t(`blog.posts.${p.slug}.title`) : p.title}
-              </h2>
-              <a href={basePath(`/blog/${p.slug}`)} className="text-royal hover:underline text-sm mt-3 inline-block" aria-label={`${t('blog.read')}: ${t(`blog.posts.${p.slug}.title`) !== `blog.posts.${p.slug}.title` ? t(`blog.posts.${p.slug}.title`) : p.title}`}>
-                {t('blog.read')}
-              </a>
-            </article>
+      <main id="main-content" className="container mx-auto px-6 py-24 relative" onMouseMove={onMouseMove}>
+        <div className="spotlight-overlay" aria-hidden />
+        <h1 className="text-display-1 mb-8">{t('nav.blog')}</h1>
+
+        {featuredPost && (
+          <div className="mb-12">
+            <FeaturedPost
+              title={featuredPost.title}
+              date={featuredPost.date}
+              href={featuredPost.href}
+              cover={featuredPost.cover}
+              coverAlt={featuredPost.alt}
+            />
+          </div>
+        )}
+
+        <FiltersBar
+          tags={allTags}
+          activeTag={activeTag}
+          onChange={(tag) => setTag(tag)}
+        />
+
+        <section className="grid md:grid-cols-2 xl:grid-cols-3 gap-6 mt-6">
+          {filtered.map((p, idx) => (
+            <BlogCard
+              key={p.slug}
+              slug={p.slug}
+              title={p.title}
+              date={p.date}
+              href={p.href}
+              cover={p.cover}
+              coverAlt={p.alt}
+              tags={p.tags}
+              reveal="up"
+              revealDelay={idx * 60}
+            />
           ))}
         </section>
       </main>
