@@ -1,0 +1,41 @@
+import React from 'react';
+import { Badge } from '@/components/ui/badge';
+import { Link } from 'react-router-dom';
+import { useI18n } from '@/i18n/i18n';
+
+const products = [
+  { name: 'Ops Copilot', status: 'Live', desc: 'Agentic triage, approvals, analytics', cta: 'Open' },
+  { name: 'Data Mesh Sync', status: 'Beta', desc: 'Unified data model & sync jobs', cta: 'Join beta' },
+  { name: 'Runbooks AI', status: 'In‑dev', desc: 'SOPs from actions with approvals', cta: 'Join waitlist' },
+];
+
+const ProductsTeaser: React.FC = () => {
+  const { basePath, t } = useI18n();
+  return (
+    <section className="py-20">
+      <div className="container mx-auto px-6">
+        <div className="flex items-end justify-between mb-6">
+          <div>
+            <h2 className="text-display-2 text-white">{t('home.productsTeaser.title')}</h2>
+            <p className="text-slate">{t('home.productsTeaser.subtitle')}</p>
+          </div>
+          <Link to={basePath('/products')} className="story-link text-royal">{t('nav.products')}</Link>
+        </div>
+        <div className="grid md:grid-cols-3 gap-6">
+          {products.map((p) => (
+            <article key={p.name} className="rounded-2xl border border-lime/10 p-6 bg-midnight/40 shadow-card card-hover">
+              <div className="flex items-center justify-between mb-3">
+                <h3 className="text-xl font-semibold text-white">{p.name}</h3>
+                <Badge variant="secondary">{p.status}</Badge>
+              </div>
+              <p className="text-slate mb-4">{p.desc}</p>
+              <span className="text-royal hover:underline text-sm">{p.cta}</span>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default ProductsTeaser;

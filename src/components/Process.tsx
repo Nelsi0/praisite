@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { animate } from 'motion';
 import { Search, Palette, Code, Link, RotateCw } from 'lucide-react';
+import { useI18n } from '@/i18n/i18n';
 const Process = () => {
   const steps = [
     {
@@ -60,8 +61,7 @@ const Process = () => {
             <div className="text-lime text-xl">]</div>
           </div>
           <h2 className="text-display-2 mb-6">
-            <span className="text-white">Our proven</span>{' '}
-            <span className="text-gradient-royal">5-step approach</span>
+            {useI18n().t('process.title')}
           </h2>
           <p className="text-xl text-slate max-w-2xl mx-auto">
             From discovery to delivery, we follow a structured process that ensures success at every stage.

@@ -10,11 +10,16 @@ import { useScrollReveal } from '@/hooks/useScrollReveal';
 import HreflangLinks from '@/components/seo/HreflangLinks';
 import TrustStrip from '@/components/TrustStrip';
 import FinalCtaBanner from '@/components/FinalCtaBanner';
+import CaseStudiesPreview from '@/components/home/CaseStudiesPreview';
+import ProductsTeaser from '@/components/home/ProductsTeaser';
+import BlogTeaser from '@/components/home/BlogTeaser';
+import { useI18n } from '@/i18n/i18n';
 
 const Index = () => {
   useScrollReveal();
   const { pathname } = useLocation();
   const canonical = `https://prai.tech${pathname}`;
+  const { t } = useI18n();
   return (
     <div className="bg-midnight min-h-screen">
       <Helmet>
@@ -43,6 +48,9 @@ const Index = () => {
         <TrustStrip />
         <Solutions />
         <PainsSolutionsMapper />
+        <CaseStudiesPreview />
+        <ProductsTeaser />
+        <BlogTeaser />
         <Process />
         <FinalCtaBanner />
       </main>
@@ -91,7 +99,7 @@ const Index = () => {
           
           <div className="border-t border-lime/10 mt-12 pt-8 text-center">
             <p className="text-slate text-sm">
-              © 2024 PRAI Tech. All rights reserved.
+              {t('footer.copy')}
             </p>
           </div>
         </div>

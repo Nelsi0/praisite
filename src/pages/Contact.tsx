@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from '@/components/ui/sonner';
 import HreflangLinks from '@/components/seo/HreflangLinks';
+import { useI18n } from '@/i18n/i18n';
 
 const LeadSchema = z.object({
   name: z.string().min(2),
@@ -23,6 +24,7 @@ type LeadValues = z.infer<typeof LeadSchema>;
 const Contact: React.FC = () => {
   const { pathname } = useLocation();
   const canonical = `https://prai.tech${pathname}`;
+  const { t } = useI18n();
 
   const { register, handleSubmit, formState: { errors, isSubmitting }, reset } = useForm<LeadValues>({
     resolver: zodResolver(LeadSchema),
@@ -66,7 +68,7 @@ const Contact: React.FC = () => {
       <HreflangLinks />
       <Navigation />
       <main id="main-content" className="container mx-auto px-6 py-24">
-        <h1 className="text-display-1 mb-6">Contact</h1>
+        <h1 className="text-display-1 mb-6">{t('contact.title')}</h1>
         <form onSubmit={handleSubmit(onSubmit)} className="grid md:grid-cols-2 gap-6 max-w-3xl">
           <div>
             <label className="block text-sm text-slate mb-2">Name</label>

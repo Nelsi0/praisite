@@ -2,6 +2,7 @@ import React from 'react';
 import { Button } from '@/components/ui/button';
 import MagneticButton from '@/components/MagneticButton';
 import { ArrowRight, Zap, Rocket, GraduationCap } from 'lucide-react';
+import { useI18n } from '@/i18n/i18n';
 
 const Solutions = () => {
   const solutions = [
@@ -38,8 +39,7 @@ const Solutions = () => {
             <div className="text-lime text-xl">]</div>
           </div>
           <h2 className="text-display-2 mb-6">
-            <span className="text-white">Three ways we accelerate</span>{' '}
-            <span className="text-gradient-lime">your growth</span>
+            {useI18n().t('solutions.title')}
           </h2>
           <p className="text-xl text-slate max-w-2xl mx-auto">
             From idea to implementation, we handle the complexity so you can focus on what matters most.
