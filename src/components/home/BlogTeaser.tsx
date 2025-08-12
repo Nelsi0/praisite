@@ -2,14 +2,15 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { useI18n } from '@/i18n/i18n';
 
-const posts = [
-  { title: t('blog.posts.guardrails.title'), date: '2024-07-12' },
-  { title: t('blog.posts.velocity.title'), date: '2024-06-28' },
-  { title: t('blog.posts.dataMesh.title'), date: '2024-06-10' },
-];
+// posts are localized below inside the component
 
 const BlogTeaser: React.FC = () => {
   const { basePath, t } = useI18n();
+  const posts = [
+    { title: t('blog.posts.guardrails.title'), date: '2024-07-12' },
+    { title: t('blog.posts.velocity.title'), date: '2024-06-28' },
+    { title: t('blog.posts.dataMesh.title'), date: '2024-06-10' },
+  ];
   return (
     <section className="py-20">
       <div className="container mx-auto px-6">
