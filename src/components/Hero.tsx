@@ -176,7 +176,7 @@ const Hero = () => {
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center animate-fade-in" style={{ animationDelay: '0.4s' }}>
             <Dialog open={open} onOpenChange={setOpen}>
               <DialogTrigger asChild>
-                <MagneticButton variant="primary" size="lg" className="group">
+                <MagneticButton onClick={() => setOpen(true)} variant="primary" size="lg" className="group">
                   {t('cta.book')}
                   <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" size={18} />
                 </MagneticButton>
