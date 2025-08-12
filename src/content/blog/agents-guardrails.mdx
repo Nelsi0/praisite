@@ -1,0 +1,26 @@
+export const meta = {
+  slug: 'agents-guardrails',
+  title: 'Designing guardrails for AI agents',
+  date: '2024-07-12',
+  description: 'Practical patterns to keep agentic systems safe, reliable, and measurable.',
+};
+
+# Designing guardrails for AI agents
+
+Modern agent systems are powerful — and unpredictable. In this post, we share patterns we ship for clients:
+
+- Capability scoping and budget limits
+- Tool sandboxing and audit logs
+- Deterministic checkpoints with human-in-the-loop
+
+## Capability scoping
+
+Start by defining the smallest surface area. Progressive disclosure of powers beats omnipotent agents.
+
+## Budgets & timeouts
+
+Introduce per-task token budgets and wall-clock timeouts. Track run cost and emit metrics.
+
+## Deterministic checkpoints
+
+Force critical decisions through explicit plans and confirmations. Your future self will thank you.

@@ -13,6 +13,7 @@ import Blog from '@/pages/Blog';
 import Academy from '@/pages/Academy';
 import Contact from '@/pages/Contact';
 import NotFound from '@/pages/NotFound';
+import BlogPost from '@/pages/BlogPost';
 
 const LangLayout: React.FC = () => {
   return (
@@ -39,6 +40,7 @@ const RouterRoot: React.FC = () => {
           <Route path="products" element={<Products />} />
           <Route path="case-studies" element={<CaseStudies />} />
           <Route path="blog" element={<Blog />} />
+          <Route path="blog/:slug" element={<BlogPost />} />
           <Route path="academy" element={<Academy />} />
           <Route path="contact" element={<Contact />} />
           <Route path="*" element={<NotFound />} />
