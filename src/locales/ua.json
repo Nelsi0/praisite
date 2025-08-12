@@ -48,6 +48,13 @@
 
   "pains.title": "Від тертя до потоку",
   "pains.badge": "ДО → ПІСЛЯ",
+  "pains.before": "До",
+  "pains.after": "Після",
+  "pains.rows.leadResponse": "Відповідь на ліда",
+  "pains.rows.manualTasks": "Ручні задачі",
+  "pains.rows.deployment": "Цикл релізу",
+  "pains.rows.costPerTicket": "Вартість тікета",
+  "pains.rows.timeToInsight": "Час до інсайту",
  
   "blog.read": "Читати",
 

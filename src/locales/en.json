@@ -63,6 +63,13 @@
   "blog.posts.dataMesh.title": "From silos to sync: your data mesh starter",
   "pains.title": "From friction to flow",
   "pains.badge": "BEFORE → AFTER",
+  "pains.before": "Before",
+  "pains.after": "After",
+  "pains.rows.leadResponse": "Lead response",
+  "pains.rows.manualTasks": "Manual tasks",
+  "pains.rows.deployment": "Deployment cycle",
+  "pains.rows.costPerTicket": "Cost per ticket",
+  "pains.rows.timeToInsight": "Time-to-insight",
   "blog.read": "Read",
 
   "cases.salesOps.title": "Sales Ops Automation",

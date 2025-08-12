@@ -13,11 +13,11 @@ interface Row {
 }
 
 const rows: Row[] = [
-  { label: 'Lead response', before: 24, after: 2, unit: 'h→m' },
-  { label: 'Manual tasks', before: 120, after: 0, unit: '/day' },
-  { label: 'Deployment cycle', before: 3, after: 2, unit: 'wk→day' },
-  { label: 'Cost per ticket', before: 12, after: 2, unit: '$' },
-  { label: 'Time-to-insight', before: 48, after: 1, unit: 'h' },
+  { label: 'pains.rows.leadResponse', before: 24, after: 2, unit: 'h→m' },
+  { label: 'pains.rows.manualTasks', before: 120, after: 0, unit: '/day' },
+  { label: 'pains.rows.deployment', before: 3, after: 2, unit: 'wk→day' },
+  { label: 'pains.rows.costPerTicket', before: 12, after: 2, unit: '$' },
+  { label: 'pains.rows.timeToInsight', before: 48, after: 1, unit: 'h' },
 ];
 
 const PainsSolutionsMapper: React.FC = () => {
@@ -88,10 +88,10 @@ const PainsSolutionsMapper: React.FC = () => {
 
               <div className="relative z-10 grid grid-cols-12 gap-4 p-5 md:p-6">
                 <div className="col-span-12 md:col-span-4 flex items-center">
-                  <span className="text-slate text-sm md:text-base">{r.label}</span>
+                  <span className="text-slate text-sm md:text-base">{t(r.label)}</span>
                 </div>
                 <div className="col-span-6 md:col-span-4">
-                  <div className="text-slate/80 text-sm">Before</div>
+                  <div className="text-slate/80 text-sm">{t('pains.before')}</div>
                   <div className="flex items-baseline space-x-2">
                     <span data-before data-target={typeof r.before === 'number' ? String(r.before) : undefined} className="text-2xl md:text-3xl font-semibold text-slate">
                       {typeof r.before === 'number' ? r.before : r.before}
@@ -100,7 +100,7 @@ const PainsSolutionsMapper: React.FC = () => {
                   </div>
                 </div>
                 <div className="col-span-6 md:col-span-4">
-                  <div className="text-lime/80 text-sm">After</div>
+                  <div className="text-lime/80 text-sm">{t('pains.after')}</div>
                   <div className="flex items-baseline space-x-2">
                     <span data-after data-target={typeof r.after === 'number' ? String(r.after) : undefined} className="text-2xl md:text-3xl font-semibold text-lime">
                       {typeof r.after === 'number' ? r.after : r.after}
