@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useLocation } from 'react-router-dom';
@@ -45,7 +46,7 @@ const SolutionsPage: React.FC = () => {
         <h1 className="text-display-1 mb-10">{t('nav.solutions')}</h1>
 
         <Tabs defaultValue="automations" className="w-full">
-          <TabsList className="w-fit mx-auto inline-flex flex-wrap items-center justify-center gap-2 bg-midnight/60 border border-lime/10 rounded-2xl p-2">
+          <TabsList className="w-fit mx-auto inline-flex flex-wrap items-center content-center justify-center gap-2 bg-midnight/60 border border-lime/10 rounded-2xl px-2 py-3 md:py-4 min-h-[56px]">
             <TabsTrigger value="automations" className="rounded-xl data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
               <Cpu className="w-4 h-4 mr-2" /> Automations
             </TabsTrigger>
@@ -197,3 +198,4 @@ const SolutionsPage: React.FC = () => {
 };
 
 export default SolutionsPage;
+
