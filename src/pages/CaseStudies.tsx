@@ -10,7 +10,7 @@ import { useI18n } from '@/i18n/i18n';
 const CaseStudies: React.FC = () => {
   const { pathname } = useLocation();
   const canonical = `https://prai.tech${pathname}`;
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const cases = [
     { title: t('cases.salesOps.title'), subtitle: t('cases.salesOps.subtitle'), kpi: t('cases.salesOps.kpi'), slug: 'sales-ops' },
     { title: t('cases.supportTriage.title'), subtitle: t('cases.supportTriage.subtitle'), kpi: t('cases.supportTriage.kpi'), slug: 'support-triage' },
@@ -21,6 +21,7 @@ const CaseStudies: React.FC = () => {
   ];
   const categories = [t('filters.all'), ...Array.from(new Set(cases.map(c => c.subtitle)))]
   const [filter, setFilter] = React.useState<string>(t('filters.all'))
+  React.useEffect(() => { setFilter(t('filters.all')); }, [lang, t]);
   const visible = filter === t('filters.all') ? cases : cases.filter(c => c.subtitle === filter)
   return (
     <>
