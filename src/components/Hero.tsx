@@ -1,181 +1,13 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { ArrowRight, Play, Cpu, Database, Cloud, Zap, Layers } from 'lucide-react';
-import { animate } from 'motion';
 import MagneticButton from '@/components/MagneticButton';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Textarea } from '@/components/ui/textarea';
-import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter, DialogClose } from '@/components/ui/dialog';
-import { toast } from '@/components/ui/use-toast';
 import { useI18n } from '@/i18n/i18n';
+import { useBookingDialog } from '@/components/BookingDialogProvider';
 const Hero = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const { t } = useI18n();
-  const [open, setOpen] = useState(false);
-  const [animating, setAnimating] = useState(false);
-  const dialogContentRef = useRef<HTMLDivElement | null>(null);
-  
-
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    if (animating) return;
-    setAnimating(true);
-
-    const content = dialogContentRef.current;
-    if (!content) {
-      setAnimating(false);
-      return;
-    }
-
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (prefersReduced) {
-      await animate(
-        content,
-        { scale: 0.95, opacity: [1, 0] } as any,
-        { duration: 0.2 }
-      ).finished;
-
-      toast({
-        title: t('cta.book'),
-        description: 'Спасибо! Мы свяжемся с вами в ближайшее время.',
-      });
-      setOpen(false);
-      requestAnimationFrame(() => {
-        (content as any).style.transform = '';
-        setAnimating(false);
-      });
-      return;
-    }
-
-    // Press effect
-    await animate(content, { scale: 0.97 } as any, { duration: 0.15 }).finished;
-
-    // Measure and prepare ghost
-    const rect = content.getBoundingClientRect();
-    const cs = window.getComputedStyle(content);
-
-    // Hide real dialog content while animating
-    (content as any).style.opacity = '0';
-
-    // Trail layer
-    const trailLayer = document.createElement('div');
-    Object.assign(trailLayer.style, {
-      position: 'fixed', left: '0', top: '0', width: '100vw', height: '100vh',
-      pointerEvents: 'none', zIndex: '9998'
-    } as CSSStyleDeclaration);
-    document.body.appendChild(trailLayer);
-
-    // Ghost element (morphing modal)
-    const ghost = document.createElement('div');
-    Object.assign(ghost.style, {
-      position: 'fixed',
-      left: `${rect.left}px`,
-      top: `${rect.top}px`,
-      width: `${rect.width}px`,
-      height: `${rect.height}px`,
-      background: cs.backgroundColor || 'hsl(var(--background))',
-      borderRadius: cs.borderRadius || 'var(--radius)',
-      boxShadow: cs.boxShadow || 'var(--shadow-card)',
-      border: `1px solid hsl(var(--border))`,
-      zIndex: '9999',
-      transformOrigin: 'center',
-      clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)'
-    } as CSSStyleDeclaration);
-    document.body.appendChild(ghost);
-
-    // Tracer particles
-    let trailTimer: number | undefined;
-    let tracing = false;
-    const spawnTrail = () => {
-      if (!tracing) return;
-      const gr = ghost.getBoundingClientRect();
-      const size = Math.random() * 6 + 4;
-      const dot = document.createElement('div');
-      Object.assign(dot.style, {
-        position: 'fixed',
-        left: `${gr.left + Math.max(6, size)}px`, // near tail
-        top: `${gr.top + gr.height / 2}px`,
-        width: `${size}px`,
-        height: `${size}px`,
-        borderRadius: '9999px',
-        background: 'hsl(var(--lime))',
-        filter: 'blur(1px)',
-        opacity: '0.85',
-        zIndex: '9997',
-      } as CSSStyleDeclaration);
-      trailLayer.appendChild(dot);
-      animate(
-        dot,
-        {
-          transform: [
-            `translate3d(0,0,0) scale(1)`,
-            `translate3d(${-40 - Math.random() * 20}px, ${10 - Math.random() * 20}px, 0) scale(0.2)`
-          ],
-          opacity: [0.85, 0],
-        } as any,
-        { duration: 0.8 }
-      ).finished.then(() => dot.remove());
-
-      trailTimer = window.setTimeout(spawnTrail, 60) as unknown as number;
-    };
-    // Morph into plane at center, pause, then fly off-screen
-    await animate(
-      ghost,
-      {
-        clipPath: [
-          'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)', // rectangle
-          'polygon(10% 15%, 100% 50%, 10% 85%, 30% 50%)', // plane-like
-        ] as any,
-        transform: [
-          'translate3d(0,0,0) scale(1) rotate(0deg)',
-          'translate3d(0,0,0) scale(0.9) rotate(-2deg)',
-        ],
-      } as any,
-      { duration: 0.45 }
-    ).finished;
-
-    // Hold to showcase the transformation
-    await new Promise((r) => setTimeout(r, 350));
-
-    // Start trail only during the flight phase
-    tracing = true;
-    spawnTrail();
-
-    const flight = animate(
-      ghost,
-      {
-        transform: [
-          'translate3d(0,0,0) scale(0.9) rotate(-2deg)',
-          `translate3d(${window.innerWidth * 0.6}px, ${-window.innerHeight * 0.5}px, 0) scale(0.6) rotate(-18deg)`,
-        ],
-      } as any,
-      { duration: 0.7 }
-    );
-
-    await flight.finished;
-
-    tracing = false;
-    if (trailTimer) clearTimeout(trailTimer);
-
-    ghost.remove();
-    trailLayer.remove();
-
-    toast({
-      title: t('cta.book'),
-      description: 'Спасибо! Мы свяжемся с вами в ближайшее время.',
-    });
-    setOpen(false);
-
-    // Reset styles
-    requestAnimationFrame(() => {
-      (content as any).style.opacity = '';
-      (content as any).style.transform = '';
-      (content as any).style.borderRadius = '';
-      setAnimating(false);
-    });
-  };
+  const booking = useBookingDialog();
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -286,46 +118,10 @@ const Hero = () => {
 
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center animate-fade-in" style={{ animationDelay: '0.4s' }}>
-            <Dialog open={open} onOpenChange={setOpen}>
-              <DialogTrigger asChild>
-                <MagneticButton onClick={() => setOpen(true)} variant="primary" size="lg" className="group">
-                  {t('cta.book')}
-                  <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" size={18} />
-                </MagneticButton>
-              </DialogTrigger>
-              <DialogContent ref={dialogContentRef} className={`${animating ? 'pointer-events-none' : ''}`} aria-labelledby="booking-title">
-                <DialogHeader>
-                  <DialogTitle id="booking-title">{t('cta.book')}</DialogTitle>
-                  <DialogDescription>Заполните форму, и мы свяжемся с вами.</DialogDescription>
-                </DialogHeader>
-                <div className="relative">
-                  <form onSubmit={handleSubmit} className="space-y-4">
-                    <div className="grid gap-2">
-                      <Label htmlFor="name">Имя</Label>
-                      <Input id="name" name="name" required placeholder="Ваше имя" />
-                    </div>
-                    <div className="grid gap-2">
-                      <Label htmlFor="email">Email</Label>
-                      <Input id="email" name="email" type="email" required placeholder="you@example.com" />
-                    </div>
-                    <div className="grid gap-2">
-                      <Label htmlFor="company">Компания</Label>
-                      <Input id="company" name="company" placeholder="Название компании" />
-                    </div>
-                    <div className="grid gap-2">
-                      <Label htmlFor="details">Детали</Label>
-                      <Textarea id="details" name="details" rows={4} placeholder="Опишите ваш запрос" />
-                    </div>
-                    <DialogFooter>
-                      <DialogClose asChild>
-                        <Button type="button" variant="secondary" disabled={animating}>Отмена</Button>
-                      </DialogClose>
-                      <Button type="submit" variant="primary" disabled={animating}>Отправить</Button>
-                    </DialogFooter>
-                  </form>
-                </div>
-              </DialogContent>
-            </Dialog>
+            <MagneticButton onClick={booking.open} variant="primary" size="lg" className="group">
+              {t('cta.book')}
+              <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" size={18} />
+            </MagneticButton>
             <Button variant="secondary" size="lg" className="group">
               <Play size={18} />
               {t('cta.seeCases')}

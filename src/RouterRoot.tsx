@@ -17,21 +17,24 @@ import Contact from '@/pages/Contact';
 import NotFound from '@/pages/NotFound';
 import BlogPost from '@/pages/BlogPost';
 import GlobalSpotlight from '@/components/GlobalSpotlight';
+import { BookingDialogProvider } from '@/components/BookingDialogProvider';
 const LangLayout: React.FC = () => {
   return (
     <I18nProvider>
-      <>
-        <HreflangLinks />
-        <OrganizationJsonLd />
-        <Helmet>
-          <meta property="og:image" content="https://prai.tech/placeholder.svg" />
-          <meta name="twitter:image" content="https://prai.tech/placeholder.svg" />
-        </Helmet>
-        {/* Global breadcrumbs JSON-LD for current path */}
-        <SeoBreadcrumbs />
-        <GlobalSpotlight />
-        <Outlet />
-      </>
+      <BookingDialogProvider>
+        <>
+          <HreflangLinks />
+          <OrganizationJsonLd />
+          <Helmet>
+            <meta property="og:image" content="https://prai.tech/placeholder.svg" />
+            <meta name="twitter:image" content="https://prai.tech/placeholder.svg" />
+          </Helmet>
+          {/* Global breadcrumbs JSON-LD for current path */}
+          <SeoBreadcrumbs />
+          <GlobalSpotlight />
+          <Outlet />
+        </>
+      </BookingDialogProvider>
     </I18nProvider>
   );
 };

@@ -4,11 +4,13 @@ import { Menu, X } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { useI18n } from '@/i18n/i18n';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
+import { useBookingDialog } from '@/components/BookingDialogProvider';
 
 const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { basePath, t } = useI18n();
+  const booking = useBookingDialog();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -86,11 +88,9 @@ const Navigation = () => {
           <div className="hidden md:flex items-center space-x-4">
             <LanguageSwitcher />
             {/* CTA Button */}
-            <Link to={basePath('/contact')}>
-              <MagneticButton variant="primary" size="default">
-                {t('cta.book')}
-              </MagneticButton>
-            </Link>
+            <MagneticButton onClick={booking.open} variant="primary" size="default">
+              {t('cta.book')}
+            </MagneticButton>
           </div>
 
           {/* Mobile Menu Toggle */}
@@ -113,11 +113,9 @@ const Navigation = () => {
               <Link to={basePath('/blog')} className="block text-white hover:text-lime transition-colors" onClick={() => setIsOpen(false)}>{t('nav.blog')}</Link>
               <div className="pt-4 flex items-center justify-between">
                 <LanguageSwitcher />
-                <Link to={basePath('/contact')} className="w-1/2" onClick={() => setIsOpen(false)}>
-                  <MagneticButton variant="primary" size="default" className="w-full">
-                    {t('cta.book')}
-                  </MagneticButton>
-                </Link>
+                <MagneticButton onClick={() => { setIsOpen(false); booking.open(); }} variant="primary" size="default" className="w-full">
+                  {t('cta.book')}
+                </MagneticButton>
               </div>
             </div>
           </div>
