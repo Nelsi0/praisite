@@ -63,7 +63,7 @@
 
   body {
     @apply bg-midnight text-white antialiased;
-    font-family: 'Inter', system-ui, sans-serif;
+    font-family: 'Excon', 'Inter', system-ui, sans-serif;
     background-image: 
       radial-gradient(circle at 1px 1px, hsl(var(--lime) / 0.05) 1px, transparent 0);
     background-size: var(--grid-size) var(--grid-size);
@@ -72,14 +72,17 @@
   /* Typography Scale */
   h1, .text-display-1 {
     @apply text-5xl md:text-7xl font-bold tracking-tight leading-none;
+    font-family: 'Clash Display', 'Excon', system-ui, sans-serif;
   }
   
   h2, .text-display-2 {
     @apply text-3xl md:text-5xl font-bold tracking-tight;
+    font-family: 'Clash Display', 'Excon', system-ui, sans-serif;
   }
   
   h3, .text-display-3 {
     @apply text-2xl md:text-3xl font-bold tracking-tight;
+    font-family: 'Clash Display', 'Excon', system-ui, sans-serif;
   }
   
   /* Custom utility classes */

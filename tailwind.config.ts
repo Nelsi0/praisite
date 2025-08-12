@@ -109,8 +109,8 @@ export default {
 				}
 			},
 			fontFamily: {
-				sans: ['Inter', 'system-ui', 'sans-serif'],
-				display: ['Inter', 'system-ui', 'sans-serif'], // Will be updated to Clash Display later
+				sans: ['Excon', 'Inter', 'system-ui', 'sans-serif'],
+				display: ['Clash Display', 'Excon', 'Inter', 'system-ui', 'sans-serif'],
 			},
 			backgroundImage: {
 				'gradient-midnight': 'var(--gradient-midnight)',

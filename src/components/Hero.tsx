@@ -1,6 +1,8 @@
 import React, { useEffect, useRef } from 'react';
-import { Button } from '@/components/ui/button';
 import { ArrowRight, Play } from 'lucide-react';
+import { animate, inView } from 'motion';
+import MagneticButton from '@/components/MagneticButton';
+import { Button } from '@/components/ui/button';
 
 const Hero = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
