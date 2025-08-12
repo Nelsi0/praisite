@@ -14,16 +14,16 @@ const Products: React.FC = () => {
     <>
       <Helmet>
         <title>{`PRAI Tech — ${t('nav.products')}`}</title>
-        <meta name="description" content="SaaS products: Live, Beta, In‑dev — join waitlists and get early access." />
+        <meta name="description" content={t('products.meta.description')} />
         <link rel="canonical" href={canonical} />
         <meta property="og:title" content={`PRAI Tech — ${t('nav.products')}`} />
-        <meta property="og:description" content="SaaS products: Live, Beta, In‑dev — join waitlists and get early access." />
+        <meta property="og:description" content={t('products.meta.description')} />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={canonical} />
         <meta property="og:image" content="https://prai.tech/placeholder.svg" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={`PRAI Tech — ${t('nav.products')}`} />
-        <meta name="twitter:description" content="SaaS products: Live, Beta, In‑dev — join waitlists and get early access." />
+        <meta name="twitter:description" content={t('products.meta.description')} />
         <meta name="twitter:image" content="https://prai.tech/placeholder.svg" />
         <script type="application/ld+json">
           {JSON.stringify({
@@ -48,11 +48,11 @@ const Products: React.FC = () => {
               <span className="px-2 py-1 rounded-full bg-primary text-primary-foreground text-xs">{t('status.live')}</span>
             </div>
             <ul className="text-slate space-y-2 mb-4 list-disc list-inside">
-              <li>Agentic triage for tickets and requests</li>
-              <li>Human-in-the-loop approvals</li>
-              <li>Audit trail and analytics</li>
+              <li>{t('products.opsCopilot.features.0')}</li>
+              <li>{t('products.opsCopilot.features.1')}</li>
+              <li>{t('products.opsCopilot.features.2')}</li>
             </ul>
-            <a href="#" className="text-royal hover:underline" aria-label="Open Ops Copilot">{t('cta.open')}</a>
+            <a href="#" className="text-royal hover:underline" aria-label={`${t('cta.open')} ${t('products.opsCopilot.name')}`}>{t('cta.open')}</a>
           </article>
 
           <article className="rounded-2xl border border-lime/10 p-6 bg-midnight/40 shadow-card card-hover">
@@ -61,9 +61,9 @@ const Products: React.FC = () => {
               <span className="px-2 py-1 rounded-full bg-royal text-white text-xs">{t('status.beta')}</span>
             </div>
             <ul className="text-slate space-y-2 mb-4 list-disc list-inside">
-              <li>Unified data model across tools</li>
-              <li>Idempotent sync jobs</li>
-              <li>Schema versioning</li>
+              <li>{t('products.dataMeshSync.features.0')}</li>
+              <li>{t('products.dataMeshSync.features.1')}</li>
+              <li>{t('products.dataMeshSync.features.2')}</li>
             </ul>
             <WaitlistForm product={t('products.dataMeshSync.name')} />
           </article>
@@ -74,9 +74,9 @@ const Products: React.FC = () => {
               <span className="px-2 py-1 rounded-full bg-muted text-foreground/80 text-xs">{t('status.indev')}</span>
             </div>
             <ul className="text-slate space-y-2 mb-4 list-disc list-inside">
-              <li>Generate SOPs from actions</li>
-              <li>Contextual step guidance</li>
-              <li>Versioned approvals</li>
+              <li>{t('products.runbooksAi.features.0')}</li>
+              <li>{t('products.runbooksAi.features.1')}</li>
+              <li>{t('products.runbooksAi.features.2')}</li>
             </ul>
             <WaitlistForm product={t('products.runbooksAi.name')} />
           </article>
