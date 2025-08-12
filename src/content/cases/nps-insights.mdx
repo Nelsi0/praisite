@@ -3,18 +3,36 @@ export const meta = {
   title: 'NPS Insights Summarizer',
   date: '2024-08-16',
   description: 'Turns free-text NPS into prioritized themes with action items.',
+  client: 'EdTech (SMB)',
+  industry: 'CX',
+  image: '/images/showcase-poster.jpg',
+  kpis: [
+    { label: 'Time-to-insight', value: '-30%' },
+    { label: 'Ownership', value: 'Clear owners & actions' },
+    { label: 'Churn drivers', value: 'Measured impact' }
+  ],
+  stack: ['LLM', 'Topic Modeling', 'Workers', 'Dashboards', 'PostgreSQL'],
+  images: [
+    '/images/blog/agents-guardrails.jpg',
+    '/images/blog/saas-velocity.jpg',
+    '/images/showcase-poster.jpg'
+  ],
+  videoUrl: '/videos/showcase.mp4',
 };
 
 # NPS Insights Summarizer
 
+<a id="background"></a>
 ## Background
 Feedback was scattered; no clear view of themes and urgency.
 
+<a id="solution"></a>
 ## Solution
 - Topic clustering + trend detection
 - Priority scoring with impact
 - One-click tickets for owners
 
+<a id="results"></a>
 ## Results
 - -30% time-to-insight from surveys
 - Clear ownership and follow-through
