@@ -40,13 +40,13 @@ const Hero = () => {
     let animationId: number;
     const dataLines: Array<{ x: number; y: number; width: number; speed: number; opacity: number; }> = [];
 
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < 10; i++) {
       dataLines.push({
         x: -200,
         y: Math.random() * canvas.height,
-        width: Math.random() * 300 + 100,
-        speed: Math.random() * 0.5 + 0.2,
-        opacity: Math.random() * 0.3 + 0.1,
+        width: Math.random() * 400 + 150,
+        speed: Math.random() * 1.0 + 0.5,
+        opacity: Math.random() * 0.4 + 0.2,
       });
     }
 
@@ -63,7 +63,7 @@ const Hero = () => {
         gradient.addColorStop(0.5, `rgba(152, 244, 67, ${line.opacity})`);
         gradient.addColorStop(1, `rgba(152, 244, 67, 0)`);
         ctx.fillStyle = gradient;
-        ctx.fillRect(line.x, line.y, line.width, 2);
+        ctx.fillRect(line.x, line.y, line.width, 3);
         ctx.restore();
 
         // Update position
