@@ -153,113 +153,67 @@
   "notFound.title": "404 — Page not found",
   "notFound.subtitle": "Oops! The page you requested doesn’t exist.",
   "notFound.backHome": "Return to Home",
-  "solutionsPage": {
-    "meta": {
-      "description": "AI Automations, Integrations, Agentic Assistants, Reporting — tailored to your KPIs."
-    },
-    "tabs": {
-      "automations": "Automations",
-      "integrations": "Integrations",
-      "agents": "Agentic Assistants",
-      "reporting": "Reporting"
-    },
-    "sections": {
-      "problems": "Problems we solve",
-      "deliverables": "Deliverables",
-      "timeline": "Timeline & KPIs",
-      "stack": "Stack"
-    },
-    "cta": {
-      "title": "Ready to map KPIs → solutions?",
-      "subtitle": "We’ll scope a thin-slice pilot and ship in 2–4 weeks."
-    },
-    "automations": {
-      "problems": {
-        "0": "Manual workflows eat 10–20 hrs/week.",
-        "1": "Data spread across tools with no glue.",
-        "2": "Inconsistent outcomes and human error."
-      },
-      "deliverables": {
-        "0": "Automated pipelines and approvals.",
-        "1": "APIs and webhooks that connect your stack.",
-        "2": "Human-in-the-loop safeguards."
-      },
-      "timeline": {
-        "0": "T0–T2 weeks: discovery → design → build.",
-        "1": "Cut cycle times by 40–70%.",
-        "2": "Reduce errors to <2%."
-      },
-      "stack": {
-        "0": "Supabase, PostgreSQL, REST/GraphQL APIs.",
-        "1": "Workers, CRON, observability dashboard.",
-        "2": "Motion One for UX micro-interactions."
-      }
-    },
-    "integrations": {
-      "problems": {
-        "0": "Data silos across CRM, billing, support.",
-        "1": "Reconciliation and exports are manual.",
-        "2": "No shared source of truth."
-      },
-      "deliverables": {
-        "0": "Unified data model with sync jobs.",
-        "1": "Enrichment and deduplication rules.",
-        "2": "Zero-downtime migration plan."
-      },
-      "timeline": {
-        "0": "3–5 weeks phased rollout.",
-        "1": "Single source of truth; <1% drift.",
-        "2": "BI-ready dataset with lineage."
-      },
-      "stack": {
-        "0": "ETL jobs, webhooks, idempotent processors.",
-        "1": "Warehouse: Postgres/BigQuery/ClickHouse.",
-        "2": "Dashboards: Recharts/Metabase."
-      }
-    },
-    "agents": {
-      "problems": {
-        "0": "Support backlog and slow TTR.",
-        "1": "Repetitive internal requests.",
-        "2": "Knowledge lives in wikis, not flows."
-      },
-      "deliverables": {
-        "0": "Agentic assistants for triage and actions.",
-        "1": "Retrieval with guardrails and audits.",
-        "2": "Escalation to human with full context."
-      },
-      "timeline": {
-        "0": "2–4 weeks pilot.",
-        "1": "Deflect 30–60% of tickets.",
-        "2": "First-response <60s; CSAT +15%."
-      },
-      "stack": {
-        "0": "Vector search, tools/actions, audit trails.",
-        "1": "Role-based permissions and redaction.",
-        "2": "Observability and feedback loops."
-      }
-    },
-    "reporting": {
-      "problems": {
-        "0": "KPIs scattered across dashboards.",
-        "1": "No trusted weekly operating review.",
-        "2": "Hard to attribute impact."
-      },
-      "deliverables": {
-        "0": "North-star metric trees.",
-        "1": "Auto-updated reports and alerts.",
-        "2": "Decision-ready views per role."
-      },
-      "timeline": {
-        "0": "2–3 weeks setup.",
-        "1": "Weekly exec review in 30 mins.",
-        "2": "Time-to-insight down 50%."
-      },
-      "stack": {
-        "0": "dbt/SQL models, scheduled jobs, alerts.",
-        "1": "Warehouse + charting with Recharts.",
-        "2": "Exports to Sheets/Slides."
-      }
-    }
-  }
+  "solutionsPage.meta.description": "AI Automations, Integrations, Agentic Assistants, Reporting — tailored to your KPIs.",
+  "solutionsPage.tabs.automations": "Automations",
+  "solutionsPage.tabs.integrations": "Integrations",
+  "solutionsPage.tabs.agents": "Agentic Assistants",
+  "solutionsPage.tabs.reporting": "Reporting",
+  "solutionsPage.sections.problems": "Problems we solve",
+  "solutionsPage.sections.deliverables": "Deliverables",
+  "solutionsPage.sections.timeline": "Timeline & KPIs",
+  "solutionsPage.sections.stack": "Stack",
+  "solutionsPage.cta.title": "Ready to map KPIs → solutions?",
+  "solutionsPage.cta.subtitle": "We’ll scope a thin-slice pilot and ship in 2–4 weeks.",
+
+  "solutionsPage.automations.problems.0": "Manual workflows eat 10–20 hrs/week.",
+  "solutionsPage.automations.problems.1": "Data spread across tools with no glue.",
+  "solutionsPage.automations.problems.2": "Inconsistent outcomes and human error.",
+  "solutionsPage.automations.deliverables.0": "Automated pipelines and approvals.",
+  "solutionsPage.automations.deliverables.1": "APIs and webhooks that connect your stack.",
+  "solutionsPage.automations.deliverables.2": "Human-in-the-loop safeguards.",
+  "solutionsPage.automations.timeline.0": "T0–T2 weeks: discovery → design → build.",
+  "solutionsPage.automations.timeline.1": "Cut cycle times by 40–70%.",
+  "solutionsPage.automations.timeline.2": "Reduce errors to <2%.",
+  "solutionsPage.automations.stack.0": "Supabase, PostgreSQL, REST/GraphQL APIs.",
+  "solutionsPage.automations.stack.1": "Workers, CRON, observability dashboard.",
+  "solutionsPage.automations.stack.2": "Motion One for UX micro-interactions.",
+
+  "solutionsPage.integrations.problems.0": "Data silos across CRM, billing, support.",
+  "solutionsPage.integrations.problems.1": "Reconciliation and exports are manual.",
+  "solutionsPage.integrations.problems.2": "No shared source of truth.",
+  "solutionsPage.integrations.deliverables.0": "Unified data model with sync jobs.",
+  "solutionsPage.integrations.deliverables.1": "Enrichment and deduplication rules.",
+  "solutionsPage.integrations.deliverables.2": "Zero-downtime migration plan.",
+  "solutionsPage.integrations.timeline.0": "3–5 weeks phased rollout.",
+  "solutionsPage.integrations.timeline.1": "Single source of truth; <1% drift.",
+  "solutionsPage.integrations.timeline.2": "BI-ready dataset with lineage.",
+  "solutionsPage.integrations.stack.0": "ETL jobs, webhooks, idempotent processors.",
+  "solutionsPage.integrations.stack.1": "Warehouse: Postgres/BigQuery/ClickHouse.",
+  "solutionsPage.integrations.stack.2": "Dashboards: Recharts/Metabase.",
+
+  "solutionsPage.agents.problems.0": "Support backlog and slow TTR.",
+  "solutionsPage.agents.problems.1": "Repetitive internal requests.",
+  "solutionsPage.agents.problems.2": "Knowledge lives in wikis, not flows.",
+  "solutionsPage.agents.deliverables.0": "Agentic assistants for triage and actions.",
+  "solutionsPage.agents.deliverables.1": "Retrieval with guardrails and audits.",
+  "solutionsPage.agents.deliverables.2": "Escalation to human with full context.",
+  "solutionsPage.agents.timeline.0": "2–4 weeks pilot.",
+  "solutionsPage.agents.timeline.1": "Deflect 30–60% of tickets.",
+  "solutionsPage.agents.timeline.2": "First-response <60s; CSAT +15%.",
+  "solutionsPage.agents.stack.0": "Vector search, tools/actions, audit trails.",
+  "solutionsPage.agents.stack.1": "Role-based permissions and redaction.",
+  "solutionsPage.agents.stack.2": "Observability and feedback loops.",
+
+  "solutionsPage.reporting.problems.0": "KPIs scattered across dashboards.",
+  "solutionsPage.reporting.problems.1": "No trusted weekly operating review.",
+  "solutionsPage.reporting.problems.2": "Hard to attribute impact.",
+  "solutionsPage.reporting.deliverables.0": "North-star metric trees.",
+  "solutionsPage.reporting.deliverables.1": "Auto-updated reports and alerts.",
+  "solutionsPage.reporting.deliverables.2": "Decision-ready views per role.",
+  "solutionsPage.reporting.timeline.0": "2–3 weeks setup.",
+  "solutionsPage.reporting.timeline.1": "Weekly exec review in 30 mins.",
+  "solutionsPage.reporting.timeline.2": "Time-to-insight down 50%.",
+  "solutionsPage.reporting.stack.0": "dbt/SQL models, scheduled jobs, alerts.",
+  "solutionsPage.reporting.stack.1": "Warehouse + charting with Recharts.",
+  "solutionsPage.reporting.stack.2": "Exports to Sheets/Slides."
 }
