@@ -33,18 +33,18 @@ const Academy: React.FC = () => {
           <p className="text-slate max-w-3xl">{t('academy.subtitle')}</p>
         </header>
         <section aria-labelledby="courses">
-          <h2 id="courses" className="text-display-3 mb-6">Courses</h2>
+          <h2 id="courses" className="text-display-3 mb-6">{t('academy.coursesTitle')}</h2>
           <div className="grid md:grid-cols-3 gap-6">
             {[
-              { title: 'Automation Sprint', level: 'Intermediate', outcome: 'Ship an internal AI automation in 1 week' },
-              { title: 'Agentic Assistants 101', level: 'Beginner', outcome: 'Design safe assistants with guardrails' },
-              { title: 'Data Mesh Basics', level: 'Intermediate', outcome: 'Set up a unified data layer + sync jobs' },
+              { title: t('academy.items.0.title'), level: t('academy.items.0.level'), outcome: t('academy.items.0.outcome') },
+              { title: t('academy.items.1.title'), level: t('academy.items.1.level'), outcome: t('academy.items.1.outcome') },
+              { title: t('academy.items.2.title'), level: t('academy.items.2.level'), outcome: t('academy.items.2.outcome') },
             ].map((c) => (
               <article key={c.title} className="rounded-2xl border border-lime/10 p-6 bg-midnight/40 shadow-card card-hover">
                 <h3 className="text-white font-semibold text-lg">{c.title}</h3>
-                <p className="text-slate text-sm mt-1">Level: {c.level}</p>
-                <p className="text-slate text-sm mt-2">Outcome: {c.outcome}</p>
-                <a href="#" className="text-royal story-link text-sm mt-3 inline-block">Enroll</a>
+                <p className="text-slate text-sm mt-1">{t('academy.labels.level')}: {c.level}</p>
+                <p className="text-slate text-sm mt-2">{t('academy.labels.outcome')}: {c.outcome}</p>
+                <a href="#" className="text-royal story-link text-sm mt-3 inline-block">{t('academy.cta.enroll')}</a>
               </article>
             ))}
           </div>
