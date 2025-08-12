@@ -68,7 +68,7 @@ const Solutions = () => {
               key={index}
               data-reveal="up"
               data-reveal-delay={`${index * 100}`}
-              className={`relative p-8 rounded-2xl border border-lime/10 bg-gradient-to-br ${solution.gradient} card-hover group`}
+              className={`relative flex flex-col h-full p-8 rounded-2xl border border-lime/10 bg-gradient-to-br ${solution.gradient} card-hover group`}
             >
               <div className="mb-6">
                 <div className="w-12 h-12 rounded-xl bg-lime/10 flex items-center justify-center mb-4 group-hover:bg-lime/20 transition-colors">
@@ -87,7 +87,7 @@ const Solutions = () => {
                 ))}
               </ul>
 
-              <Button variant="secondary" className="w-full group">
+              <Button variant="secondary" className="w-full mt-auto group">
                 {t('cta.learnMore')}
                 <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
               </Button>
