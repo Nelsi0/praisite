@@ -41,44 +41,44 @@ const Products: React.FC = () => {
       <Navigation />
       <main id="main-content" className="container mx-auto px-6 py-24">
         <h1 className="text-display-1 mb-6">{t('nav.products')}</h1>
-        <div className="grid md:grid-cols-3 gap-6">
-          <article className="rounded-2xl border border-lime/10 p-6 bg-midnight/40 shadow-card card-hover">
-            <div className="flex items-center justify-between mb-3">
-              <h3 className="text-display-3">{t('products.opsCopilot.name')}</h3>
-              <span className="px-2 py-1 rounded-full bg-primary text-primary-foreground text-xs">{t('status.live')}</span>
+        <div className="grid md:grid-cols-3 gap-6 auto-rows-fr items-stretch">
+          <article className="rounded-2xl border border-lime/10 p-6 bg-midnight/40 shadow-card card-hover flex flex-col h-full">
+            <div className="flex items-center justify-between mb-3 gap-3 flex-wrap">
+              <h3 className="text-display-3 break-words">{t('products.opsCopilot.name')}</h3>
+              <span className="px-2 py-1 rounded-full bg-primary text-primary-foreground text-xs whitespace-nowrap leading-none">{t('status.live')}</span>
             </div>
-            <ul className="text-slate space-y-2 mb-4 list-disc list-inside">
+            <ul className="text-slate text-sm space-y-2 mb-4 list-disc list-inside">
               <li>{t('products.opsCopilot.features.0')}</li>
               <li>{t('products.opsCopilot.features.1')}</li>
               <li>{t('products.opsCopilot.features.2')}</li>
             </ul>
-            <a href="#" className="text-royal hover:underline" aria-label={`${t('cta.open')} ${t('products.opsCopilot.name')}`}>{t('cta.open')}</a>
+            <a href="#" className="text-royal hover:underline mt-auto inline-flex items-center gap-1" aria-label={`${t('cta.open')} ${t('products.opsCopilot.name')}`}>{t('cta.open')}</a>
           </article>
 
-          <article className="rounded-2xl border border-lime/10 p-6 bg-midnight/40 shadow-card card-hover">
-            <div className="flex items-center justify-between mb-3">
-              <h3 className="text-display-3">{t('products.dataMeshSync.name')}</h3>
-              <span className="px-2 py-1 rounded-full bg-royal text-white text-xs">{t('status.beta')}</span>
+          <article className="rounded-2xl border border-lime/10 p-6 bg-midnight/40 shadow-card card-hover flex flex-col h-full">
+            <div className="flex items-center justify-between mb-3 gap-3 flex-wrap">
+              <h3 className="text-display-3 break-words">{t('products.dataMeshSync.name')}</h3>
+              <span className="px-2 py-1 rounded-full bg-royal text-white text-xs whitespace-nowrap leading-none">{t('status.beta')}</span>
             </div>
-            <ul className="text-slate space-y-2 mb-4 list-disc list-inside">
+            <ul className="text-slate text-sm space-y-2 mb-4 list-disc list-inside">
               <li>{t('products.dataMeshSync.features.0')}</li>
               <li>{t('products.dataMeshSync.features.1')}</li>
               <li>{t('products.dataMeshSync.features.2')}</li>
             </ul>
-            <WaitlistForm product={t('products.dataMeshSync.name')} />
+            <div className="mt-auto"><WaitlistForm product={t('products.dataMeshSync.name')} /></div>
           </article>
 
-          <article className="rounded-2xl border border-lime/10 p-6 bg-midnight/40 shadow-card card-hover">
-            <div className="flex items-center justify-between mb-3">
-              <h3 className="text-display-3">{t('products.runbooksAi.name')}</h3>
-              <span className="px-2 py-1 rounded-full bg-muted text-foreground/80 text-xs">{t('status.indev')}</span>
+          <article className="rounded-2xl border border-lime/10 p-6 bg-midnight/40 shadow-card card-hover flex flex-col h-full">
+            <div className="flex items-center justify-between mb-3 gap-3 flex-wrap">
+              <h3 className="text-display-3 break-words">{t('products.runbooksAi.name')}</h3>
+              <span className="px-2 py-1 rounded-full bg-muted text-foreground/80 text-xs whitespace-nowrap leading-none">{t('status.indev')}</span>
             </div>
-            <ul className="text-slate space-y-2 mb-4 list-disc list-inside">
+            <ul className="text-slate text-sm space-y-2 mb-4 list-disc list-inside">
               <li>{t('products.runbooksAi.features.0')}</li>
               <li>{t('products.runbooksAi.features.1')}</li>
               <li>{t('products.runbooksAi.features.2')}</li>
             </ul>
-            <WaitlistForm product={t('products.runbooksAi.name')} />
+            <div className="mt-auto"><WaitlistForm product={t('products.runbooksAi.name')} /></div>
           </article>
         </div>
       </main>
