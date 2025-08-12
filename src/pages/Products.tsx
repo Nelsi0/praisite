@@ -5,6 +5,8 @@ import Navigation from '@/components/Navigation';
 import HreflangLinks from '@/components/seo/HreflangLinks';
 import WaitlistForm from '@/components/WaitlistForm';
 import { useI18n } from '@/i18n/i18n';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 
 const Products: React.FC = () => {
   const { pathname } = useLocation();
@@ -43,42 +45,50 @@ const Products: React.FC = () => {
         <h1 className="text-display-1 mb-6">{t('nav.products')}</h1>
         <div className="grid md:grid-cols-3 gap-6 auto-rows-fr items-stretch">
           <article className="rounded-2xl border border-lime/10 p-6 bg-midnight/40 shadow-card card-hover flex flex-col h-full">
-            <div className="flex items-center justify-between mb-3 gap-3 flex-wrap">
-              <h3 className="text-display-3 break-words">{t('products.opsCopilot.name')}</h3>
-              <span className="px-2 py-1 rounded-full bg-primary text-primary-foreground text-xs whitespace-nowrap leading-none">{t('status.live')}</span>
+            <div className="flex flex-col items-center text-center mb-4 gap-2">
+              <Badge className="border-transparent bg-primary text-primary-foreground whitespace-nowrap max-w-full truncate leading-none">
+                {t('status.live')}
+              </Badge>
+              <h3 className="text-display-3 break-words hyphens-auto">{t('products.opsCopilot.name')}</h3>
             </div>
-            <ul className="text-slate text-sm space-y-2 mb-4 list-disc list-inside">
+            <ul className="text-slate text-sm space-y-2 mb-6 list-disc list-inside">
               <li>{t('products.opsCopilot.features.0')}</li>
               <li>{t('products.opsCopilot.features.1')}</li>
               <li>{t('products.opsCopilot.features.2')}</li>
             </ul>
-            <a href="#" className="text-royal hover:underline mt-auto inline-flex items-center gap-1" aria-label={`${t('cta.open')} ${t('products.opsCopilot.name')}`}>{t('cta.open')}</a>
+            <Button asChild variant="royal" className="mt-auto w-full">
+              <a href="#" aria-label={`${t('cta.open')} ${t('products.opsCopilot.name')}`}>{t('cta.open')}</a>
+            </Button>
           </article>
 
           <article className="rounded-2xl border border-lime/10 p-6 bg-midnight/40 shadow-card card-hover flex flex-col h-full">
-            <div className="flex items-center justify-between mb-3 gap-3 flex-wrap">
-              <h3 className="text-display-3 break-words">{t('products.dataMeshSync.name')}</h3>
-              <span className="px-2 py-1 rounded-full bg-royal text-white text-xs whitespace-nowrap leading-none">{t('status.beta')}</span>
+            <div className="flex flex-col items-center text-center mb-4 gap-2">
+              <Badge className="border-transparent bg-royal text-white whitespace-nowrap max-w-full truncate leading-none">
+                {t('status.beta')}
+              </Badge>
+              <h3 className="text-display-3 break-words hyphens-auto">{t('products.dataMeshSync.name')}</h3>
             </div>
-            <ul className="text-slate text-sm space-y-2 mb-4 list-disc list-inside">
+            <ul className="text-slate text-sm space-y-2 mb-6 list-disc list-inside">
               <li>{t('products.dataMeshSync.features.0')}</li>
               <li>{t('products.dataMeshSync.features.1')}</li>
               <li>{t('products.dataMeshSync.features.2')}</li>
             </ul>
-            <div className="mt-auto"><WaitlistForm product={t('products.dataMeshSync.name')} /></div>
+            <div className="mt-auto w-full"><WaitlistForm product={t('products.dataMeshSync.name')} compact /></div>
           </article>
 
           <article className="rounded-2xl border border-lime/10 p-6 bg-midnight/40 shadow-card card-hover flex flex-col h-full">
-            <div className="flex items-center justify-between mb-3 gap-3 flex-wrap">
-              <h3 className="text-display-3 break-words">{t('products.runbooksAi.name')}</h3>
-              <span className="px-2 py-1 rounded-full bg-muted text-foreground/80 text-xs whitespace-nowrap leading-none">{t('status.indev')}</span>
+            <div className="flex flex-col items-center text-center mb-4 gap-2">
+              <Badge className="border-transparent bg-muted text-foreground/80 whitespace-nowrap max-w-full truncate leading-none">
+                {t('status.indev')}
+              </Badge>
+              <h3 className="text-display-3 break-words hyphens-auto">{t('products.runbooksAi.name')}</h3>
             </div>
-            <ul className="text-slate text-sm space-y-2 mb-4 list-disc list-inside">
+            <ul className="text-slate text-sm space-y-2 mb-6 list-disc list-inside">
               <li>{t('products.runbooksAi.features.0')}</li>
               <li>{t('products.runbooksAi.features.1')}</li>
               <li>{t('products.runbooksAi.features.2')}</li>
             </ul>
-            <div className="mt-auto"><WaitlistForm product={t('products.runbooksAi.name')} /></div>
+            <div className="mt-auto w-full"><WaitlistForm product={t('products.runbooksAi.name')} compact /></div>
           </article>
         </div>
       </main>
