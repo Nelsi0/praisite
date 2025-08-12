@@ -1,5 +1,6 @@
 import React from 'react';
 import { Button } from '@/components/ui/button';
+import MagneticButton from '@/components/MagneticButton';
 import { ArrowRight, Zap, Rocket, GraduationCap } from 'lucide-react';
 
 const Solutions = () => {
@@ -9,21 +10,21 @@ const Solutions = () => {
       title: "AI Automations",
       description: "Custom AI workflows that eliminate repetitive tasks and accelerate your business operations.",
       features: ["Process Automation", "Data Integration", "Custom AI Models", "ROI Tracking"],
-      gradient: "from-lime-500/10 to-lime-500/5"
+      gradient: "from-lime/10 to-lime/5"
     },
     {
       icon: Rocket,
       title: "SaaS Products",
       description: "End-to-end SaaS development from MVP to scale, built with modern tech and best practices.",
       features: ["MVP Development", "Cloud Architecture", "User Analytics", "Growth Optimization"],
-      gradient: "from-royal-500/10 to-royal-500/5"
+      gradient: "from-royal/10 to-royal/5"
     },
     {
       icon: GraduationCap,
       title: "Academy",
       description: "Upskill your team with hands-on training in AI, automation, and modern development practices.",
       features: ["Team Training", "Custom Workshops", "Certification Programs", "Ongoing Support"],
-      gradient: "from-slate-500/10 to-slate-500/5"
+      gradient: "from-slate/10 to-slate/5"
     }
   ];
 
@@ -49,8 +50,9 @@ const Solutions = () => {
           {solutions.map((solution, index) => (
             <div 
               key={index}
+              data-reveal="up"
+              data-reveal-delay={`${index * 100}`}
               className={`relative p-8 rounded-2xl border border-lime/10 bg-gradient-to-br ${solution.gradient} card-hover group`}
-              style={{ animationDelay: `${index * 0.1}s` }}
             >
               <div className="mb-6">
                 <div className="w-12 h-12 rounded-xl bg-lime/10 flex items-center justify-center mb-4 group-hover:bg-lime/20 transition-colors">
@@ -82,10 +84,10 @@ const Solutions = () => {
 
         {/* CTA */}
         <div className="text-center">
-          <Button variant="primary" size="lg" className="group">
+          <MagneticButton variant="primary" size="lg" className="group">
             Discuss Your Project
             <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" size={18} />
-          </Button>
+          </MagneticButton>
         </div>
       </div>
     </section>

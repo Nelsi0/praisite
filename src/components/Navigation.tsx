@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { Button } from '@/components/ui/button';
+import MagneticButton from '@/components/MagneticButton';
 import { Menu, X } from 'lucide-react';
+a
 import { Link } from 'react-router-dom';
 import { useI18n } from '@/i18n/i18n';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
@@ -61,9 +62,9 @@ const Navigation = () => {
             <LanguageSwitcher />
             {/* CTA Button */}
             <Link to={basePath('/contact')}>
-              <Button variant="primary" size="default">
+              <MagneticButton variant="primary" size="default">
                 {t('cta.book')}
-              </Button>
+              </MagneticButton>
             </Link>
           </div>
 
@@ -88,9 +89,9 @@ const Navigation = () => {
               <div className="pt-4 flex items-center justify-between">
                 <LanguageSwitcher />
                 <Link to={basePath('/contact')} className="w-1/2" onClick={() => setIsOpen(false)}>
-                  <Button variant="primary" size="default" className="w-full">
+                  <MagneticButton variant="primary" size="default" className="w-full">
                     {t('cta.book')}
-                  </Button>
+                  </MagneticButton>
                 </Link>
               </div>
             </div>

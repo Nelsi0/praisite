@@ -59,7 +59,7 @@ const Process = () => {
           
           <div className="grid lg:grid-cols-5 gap-8">
             {steps.map((step, index) => (
-              <div key={index} className="relative group">
+              <div key={index} data-reveal="up" data-reveal-delay={`${index * 100}`} className="relative group">
                 {/* Step Number */}
                 <div className="flex items-center justify-center w-12 h-12 rounded-full bg-lime/10 border-2 border-lime/20 mx-auto mb-6 group-hover:border-lime/40 transition-colors">
                   <span className="text-lime font-bold text-sm">{index + 1}</span>

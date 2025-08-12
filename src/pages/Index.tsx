@@ -1,15 +1,28 @@
 import React from 'react';
+import { Helmet } from 'react-helmet-async';
+import { useLocation } from 'react-router-dom';
 import Navigation from '@/components/Navigation';
 import Hero from '@/components/Hero';
 import Solutions from '@/components/Solutions';
 import Process from '@/components/Process';
+import PainsSolutionsMapper from '@/components/PainsSolutionsMapper';
+import { useScrollReveal } from '@/hooks/useScrollReveal';
 
 const Index = () => {
+  useScrollReveal();
+  const { pathname } = useLocation();
+  const canonical = `https://prai.tech${pathname}`;
   return (
     <div className="bg-midnight min-h-screen">
+      <Helmet>
+        <title>PRAI Tech — Automate. Scale. Ship faster.</title>
+        <meta name="description" content="We build AI automations, launch SaaS, and train your team to move 10× faster." />
+        <link rel="canonical" href={canonical} />
+      </Helmet>
       <Navigation />
       <Hero />
       <Solutions />
+      <PainsSolutionsMapper />
       <Process />
       
       {/* Footer */}
