@@ -40,11 +40,11 @@ const Academy: React.FC = () => {
               { title: t('academy.items.1.title'), level: t('academy.items.1.level'), outcome: t('academy.items.1.outcome') },
               { title: t('academy.items.2.title'), level: t('academy.items.2.level'), outcome: t('academy.items.2.outcome') },
             ].map((c) => (
-              <article key={c.title} className="rounded-2xl border border-lime/10 p-6 bg-midnight/40 shadow-card card-hover">
+              <article key={c.title} className="rounded-2xl border border-lime/10 p-6 bg-midnight/40 shadow-card card-hover h-full flex flex-col">
                 <h3 className="text-white font-semibold text-lg">{c.title}</h3>
                 <p className="text-slate text-sm mt-1">{t('academy.labels.level')}: {c.level}</p>
                 <p className="text-slate text-sm mt-2">{t('academy.labels.outcome')}: {c.outcome}</p>
-                <a href="#" className="text-royal story-link text-sm mt-3 inline-block">{t('academy.cta.enroll')}</a>
+                <a href="#" className="text-royal story-link text-sm mt-auto inline-block">{t('academy.cta.enroll')}</a>
               </article>
             ))}
           </div>
