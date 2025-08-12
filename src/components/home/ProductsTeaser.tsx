@@ -5,9 +5,9 @@ import { useI18n } from '@/i18n/i18n';
 import WaitlistForm from '@/components/WaitlistForm';
 
 const products = [
-  { name: 'Ops Copilot', status: 'Live', desc: 'Agentic triage, approvals, analytics', cta: 'Open' },
-  { name: 'Data Mesh Sync', status: 'Beta', desc: 'Unified data model & sync jobs', cta: 'Join beta' },
-  { name: 'Runbooks AI', status: 'In‑dev', desc: 'SOPs from actions with approvals', cta: 'Join waitlist' },
+  { kind: 'live' as const, name: 'opsCopilot', status: 'status.live', desc: 'products.opsCopilot.desc' },
+  { kind: 'beta' as const, name: 'dataMeshSync', status: 'status.beta', desc: 'products.dataMeshSync.desc' },
+  { kind: 'indev' as const, name: 'runbooksAi', status: 'status.indev', desc: 'products.runbooksAi.desc' },
 ];
 
 const ProductsTeaser: React.FC = () => {
@@ -26,14 +26,14 @@ const ProductsTeaser: React.FC = () => {
           {products.map((p) => (
             <article key={p.name} className="rounded-2xl border border-lime/10 p-6 bg-midnight/40 shadow-card card-hover">
               <div className="flex items-center justify-between mb-3">
-                <h3 className="text-xl font-semibold text-white">{p.name}</h3>
-                <Badge variant="secondary">{p.status}</Badge>
+                <h3 className="text-xl font-semibold text-white">{t(`products.${p.name}.name`)}</h3>
+                <Badge variant="secondary">{t(p.status)}</Badge>
               </div>
-              <p className="text-slate mb-4">{p.desc}</p>
-              {p.status === 'Live' ? (
-                <Link to={basePath('/products')} className="story-link text-royal">Open</Link>
+              <p className="text-slate mb-4">{t(p.desc)}</p>
+              {p.kind === 'live' ? (
+                <Link to={basePath('/products')} className="story-link text-royal">{t('cta.open')}</Link>
               ) : (
-                <WaitlistForm product={p.name} compact />
+                <WaitlistForm product={t(`products.${p.name}.name`)} compact />
               )}
             </article>
           ))}

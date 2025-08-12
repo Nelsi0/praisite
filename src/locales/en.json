@@ -7,6 +7,7 @@
   "nav.about": "About",
   "cta.book": "Book a Consult",
   "cta.seeCases": "See Case Studies",
+  "cta.open": "Open",
   "home.headline": "Automate. Scale. Ship faster.",
   "home.sub": "We build AI automations, launch SaaS, and train your team to move 10× faster.",
   "solutions.title": "Three ways we accelerate your growth",
@@ -22,5 +23,44 @@
   "waitlist.email.placeholder": "Your email",
   "waitlist.cta": "Join waitlist",
   "waitlist.success": "Thanks! We’ll notify you.",
-  "waitlist.error": "Couldn’t submit. Please try again."
+  "waitlist.error": "Couldn’t submit. Please try again.",
+
+  "status.live": "Live",
+  "status.beta": "Beta",
+  "status.indev": "In‑dev",
+
+  "products.opsCopilot.name": "Ops Copilot",
+  "products.opsCopilot.desc": "Agentic triage, approvals, analytics",
+  "products.dataMeshSync.name": "Data Mesh Sync",
+  "products.dataMeshSync.desc": "Unified data model & sync jobs",
+  "products.runbooksAi.name": "Runbooks AI",
+  "products.runbooksAi.desc": "SOPs from actions with approvals",
+
+  "blog.posts.guardrails.title": "Designing agentic assistants with guardrails",
+  "blog.posts.velocity.title": "SaaS velocity: balancing speed and quality",
+  "blog.posts.dataMesh.title": "From silos to sync: your data mesh starter",
+  "blog.read": "Read",
+
+  "cases.salesOps.title": "Sales Ops Automation",
+  "cases.salesOps.subtitle": "B2B SaaS",
+  "cases.salesOps.kpi": "↑ +37% qualified demos",
+  "cases.supportTriage.title": "Support Triage Agent",
+  "cases.supportTriage.subtitle": "Fintech",
+  "cases.supportTriage.kpi": "↓ -83% first response time",
+  "cases.billingRecon.title": "Billing Reconciliation",
+  "cases.billingRecon.subtitle": "Marketplace",
+  "cases.billingRecon.kpi": "↓ -90% manual hours",
+  "cases.leadEnrichment.title": "Lead Enrichment",
+  "cases.leadEnrichment.subtitle": "Developer Tools",
+  "cases.leadEnrichment.kpi": "↑ +24% SQLs",
+  "cases.revOps.title": "RevOps Dashboards",
+  "cases.revOps.subtitle": "E-commerce",
+  "cases.revOps.kpi": "↑ +18% LTV",
+  "cases.npsInsights.title": "NPS Insights",
+  "cases.npsInsights.subtitle": "EdTech",
+  "cases.npsInsights.kpi": "↓ -60% churn risk",
+
+  "notFound.title": "404 — Page not found",
+  "notFound.subtitle": "Oops! The page you requested doesn’t exist.",
+  "notFound.backHome": "Return to Home"
 }

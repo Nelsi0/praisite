@@ -12,12 +12,12 @@ const CaseStudies: React.FC = () => {
   const canonical = `https://prai.tech${pathname}`;
   const { t } = useI18n();
   const cases = [
-    { title: 'Sales Ops Automation', subtitle: 'B2B SaaS', kpi: '↑ +37% qualified demos' },
-    { title: 'Support Triage Agent', subtitle: 'Fintech', kpi: '↓ -83% first response time' },
-    { title: 'Billing Reconciliation', subtitle: 'Marketplace', kpi: '↓ -90% manual hours' },
-    { title: 'Lead Enrichment', subtitle: 'Developer Tools', kpi: '↑ +24% SQLs' },
-    { title: 'RevOps Dashboards', subtitle: 'E-commerce', kpi: '↑ +18% LTV' },
-    { title: 'NPS Insights', subtitle: 'EdTech', kpi: '↓ -60% churn risk' },
+    { title: t('cases.salesOps.title'), subtitle: t('cases.salesOps.subtitle'), kpi: t('cases.salesOps.kpi') },
+    { title: t('cases.supportTriage.title'), subtitle: t('cases.supportTriage.subtitle'), kpi: t('cases.supportTriage.kpi') },
+    { title: t('cases.billingRecon.title'), subtitle: t('cases.billingRecon.subtitle'), kpi: t('cases.billingRecon.kpi') },
+    { title: t('cases.leadEnrichment.title'), subtitle: t('cases.leadEnrichment.subtitle'), kpi: t('cases.leadEnrichment.kpi') },
+    { title: t('cases.revOps.title'), subtitle: t('cases.revOps.subtitle'), kpi: t('cases.revOps.kpi') },
+    { title: t('cases.npsInsights.title'), subtitle: t('cases.npsInsights.subtitle'), kpi: t('cases.npsInsights.kpi') },
   ];
   const categories = ['All', ...Array.from(new Set(cases.map(c => c.subtitle)))];
   const [filter, setFilter] = React.useState<string>('All');
@@ -35,6 +35,17 @@ const CaseStudies: React.FC = () => {
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={`PRAI Tech — ${t('nav.caseStudies')}`} />
         <meta name="twitter:description" content="Real outcomes: before/after KPIs, constraints, stacks, and solutions." />
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            itemListElement: cases.map((c, i) => ({
+              "@type": "ListItem",
+              position: i + 1,
+              item: { "@type": "CreativeWork", headline: c.title, about: c.subtitle, description: c.kpi }
+            }))
+          })}
+        </script>
       </Helmet>
       <HreflangLinks />
       <Navigation />

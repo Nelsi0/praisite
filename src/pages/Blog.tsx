@@ -10,9 +10,9 @@ const Blog: React.FC = () => {
   const canonical = `https://prai.tech${pathname}`;
   const { t } = useI18n();
   const posts = [
-    { title: 'Designing agentic assistants with guardrails', date: '2024-07-12', url: 'https://prai.tech/blog/agents-guardrails' },
-    { title: 'SaaS velocity: balancing speed and quality', date: '2024-06-28', url: 'https://prai.tech/blog/saas-velocity' },
-    { title: 'From silos to sync: your data mesh starter', date: '2024-06-10', url: 'https://prai.tech/blog/data-mesh-starter' },
+    { title: t('blog.posts.guardrails.title'), date: '2024-07-12', url: 'https://prai.tech/blog/agents-guardrails' },
+    { title: t('blog.posts.velocity.title'), date: '2024-06-28', url: 'https://prai.tech/blog/saas-velocity' },
+    { title: t('blog.posts.dataMesh.title'), date: '2024-06-10', url: 'https://prai.tech/blog/data-mesh-starter' },
   ];
   return (
     <>

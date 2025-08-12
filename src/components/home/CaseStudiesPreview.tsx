@@ -5,12 +5,12 @@ import { Link } from 'react-router-dom';
 import { useI18n } from '@/i18n/i18n';
 
 const CaseStudiesPreview: React.FC = () => {
-  const cases = [
-    { title: 'Sales Ops Automation', subtitle: 'B2B SaaS', kpi: '↑ +37% qualified demos' },
-    { title: 'Support Triage Agent', subtitle: 'Fintech', kpi: '↓ -83% first response time' },
-    { title: 'Billing Reconciliation', subtitle: 'Marketplace', kpi: '↓ -90% manual hours' },
-  ];
   const { basePath, t } = useI18n();
+  const cases = [
+    { title: t('cases.salesOps.title'), subtitle: t('cases.salesOps.subtitle'), kpi: t('cases.salesOps.kpi') },
+    { title: t('cases.supportTriage.title'), subtitle: t('cases.supportTriage.subtitle'), kpi: t('cases.supportTriage.kpi') },
+    { title: t('cases.billingRecon.title'), subtitle: t('cases.billingRecon.subtitle'), kpi: t('cases.billingRecon.kpi') },
+  ];
   return (
     <section className="py-20">
       <div className="container mx-auto px-6">
