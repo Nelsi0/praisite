@@ -115,7 +115,10 @@
   "showcase.links.products": "Продукты",
   "showcase.links.blog": "Блог",
   "showcase.video.alt": "Промо‑видео об AI‑автоматизациях и SaaS‑продуктах",
-
+  
+  "blog.posts.agents-guardrails.title": "Проектирование агентных ассистентов с гардрейлами",
+  "blog.posts.saas-velocity.title": "Скорость SaaS: баланс скорости и качества",
+  
   "pains.title": "От трения к потоку",
   "pains.badge": "ДО → ПОСЛЕ",
   "pains.before": "До",

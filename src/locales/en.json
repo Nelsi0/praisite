@@ -139,7 +139,9 @@
   "products.runbooksAi.features.2": "Versioned approvals",
 
   "blog.posts.guardrails.title": "Designing agentic assistants with guardrails",
+  "blog.posts.agents-guardrails.title": "Designing agentic assistants with guardrails",
   "blog.posts.velocity.title": "SaaS velocity: balancing speed and quality",
+  "blog.posts.saas-velocity.title": "SaaS velocity: balancing speed and quality",
   "blog.posts.dataMesh.title": "From silos to sync: your data mesh starter",
   "pains.title": "From friction to flow",
   "pains.badge": "BEFORE → AFTER",

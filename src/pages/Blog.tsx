@@ -50,8 +50,10 @@ const Blog: React.FC = () => {
           {posts.map((p) => (
             <article key={p.slug} className="rounded-2xl border border-lime/10 p-6 bg-midnight/40 shadow-card card-hover">
               <time className="text-slate/70 text-xs" dateTime={p.date}>{p.date}</time>
-              <h2 className="text-white mt-2 text-lg font-semibold">{p.title}</h2>
-              <a href={basePath(`/blog/${p.slug}`)} className="text-royal hover:underline text-sm mt-3 inline-block" aria-label={`Read: ${p.title}`}>
+              <h2 className="text-white mt-2 text-lg font-semibold">
+                {t(`blog.posts.${p.slug}.title`) !== `blog.posts.${p.slug}.title` ? t(`blog.posts.${p.slug}.title`) : p.title}
+              </h2>
+              <a href={basePath(`/blog/${p.slug}`)} className="text-royal hover:underline text-sm mt-3 inline-block" aria-label={`${t('blog.read')}: ${t(`blog.posts.${p.slug}.title`) !== `blog.posts.${p.slug}.title` ? t(`blog.posts.${p.slug}.title`) : p.title}`}>
                 {t('blog.read')}
               </a>
             </article>

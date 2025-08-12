@@ -115,7 +115,10 @@
   "showcase.links.products": "Продукти",
   "showcase.links.blog": "Блог",
   "showcase.video.alt": "Промо‑відео про AI‑автоматизації та SaaS‑продукти",
-
+  
+  "blog.posts.agents-guardrails.title": "Проєктування агентних асистентів із запобіжниками",
+  "blog.posts.saas-velocity.title": "Швидкість SaaS: баланс швидкості та якості",
+  
   "pains.title": "Від тертя до потоку",
   "pains.badge": "ДО → ПІСЛЯ",
   "pains.before": "До",
