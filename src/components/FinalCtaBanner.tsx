@@ -30,9 +30,9 @@ const FinalCtaBanner: React.FC = () => {
           <div className="absolute left-6 top-6 text-lime text-2xl" aria-hidden>[</div>
           <div className="absolute right-6 bottom-6 text-lime text-2xl" aria-hidden>]</div>
           <h2 className="text-display-2 mb-4">
-            <span className="text-white">Ready to</span> <span className="text-gradient-lime">move 10× faster</span>?
+            <span className="text-white">{t('finalCta.title.part1')}</span> <span className="text-gradient-lime">{t('finalCta.title.part2')}</span>?
           </h2>
-          <p className="text-slate max-w-2xl mx-auto mb-8">Book a consult and get a concrete plan with timelines, KPIs, and stack recommendations.</p>
+          <p className="text-slate max-w-2xl mx-auto mb-8">{t('finalCta.subtitle')}</p>
           <Link to={basePath('/contact')}>
             <MagneticButton variant="primary" size="lg" className="group">
               {t('cta.book')}
