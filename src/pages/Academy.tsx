@@ -4,7 +4,7 @@ import { useLocation } from 'react-router-dom';
 import Navigation from '@/components/Navigation';
 import HreflangLinks from '@/components/seo/HreflangLinks';
 import { useI18n } from '@/i18n/i18n';
-import { useSpotlight } from '@/hooks/useSpotlight';
+
 import { Button } from '@/components/ui/button';
 import AcademyEnrollDialog from '@/components/academy/AcademyEnrollDialog';
 
@@ -12,7 +12,7 @@ const Academy: React.FC = () => {
   const { pathname } = useLocation();
   const canonical = `https://prai.tech${pathname}`;
   const { t } = useI18n();
-  const onMouseMove = useSpotlight();
+  
   const [open, setOpen] = useState(false);
   const [selectedCourse, setSelectedCourse] = useState<string | null>(null);
   const onEnrollClick = (title: string) => { setSelectedCourse(title); setOpen(true); };
@@ -35,8 +35,7 @@ const Academy: React.FC = () => {
       </Helmet>
       <HreflangLinks />
       <Navigation />
-      <main id="main-content" className="container mx-auto px-6 py-24 relative" onMouseMove={onMouseMove}>
-        <div className="spotlight-overlay" aria-hidden />
+      <main id="main-content" className="container mx-auto px-6 py-24 relative">
         <header className="mb-10">
           <h1 className="text-display-1 mb-3">{t('nav.academy')}</h1>
           <p className="text-slate max-w-3xl">{t('academy.subtitle')}</p>

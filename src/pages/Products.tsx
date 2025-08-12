@@ -7,13 +7,13 @@ import WaitlistDialog from '@/components/WaitlistDialog';
 import { useI18n } from '@/i18n/i18n';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { useSpotlight } from '@/hooks/useSpotlight';
+
 
 const Products: React.FC = () => {
   const { pathname } = useLocation();
   const canonical = `https://prai.tech${pathname}`;
   const { t } = useI18n();
-  const onMouseMove = useSpotlight();
+  
   return (
     <>
       <Helmet>
@@ -43,8 +43,7 @@ const Products: React.FC = () => {
       </Helmet>
       <HreflangLinks />
       <Navigation />
-      <main id="main-content" className="container mx-auto px-6 py-24 relative" onMouseMove={onMouseMove}>
-        <div className="spotlight-overlay" aria-hidden />
+      <main id="main-content" className="container mx-auto px-6 py-24 relative">
         <h1 className="text-display-1 mb-6">{t('nav.products')}</h1>
         <div className="grid md:grid-cols-3 gap-6 auto-rows-fr items-stretch">
           <article className="rounded-2xl border border-lime/10 p-6 bg-midnight/40 shadow-card card-hover flex flex-col h-full">

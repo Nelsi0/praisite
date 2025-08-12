@@ -16,7 +16,7 @@ import Academy from '@/pages/Academy';
 import Contact from '@/pages/Contact';
 import NotFound from '@/pages/NotFound';
 import BlogPost from '@/pages/BlogPost';
-
+import GlobalSpotlight from '@/components/GlobalSpotlight';
 const LangLayout: React.FC = () => {
   return (
     <I18nProvider>
@@ -29,6 +29,7 @@ const LangLayout: React.FC = () => {
         </Helmet>
         {/* Global breadcrumbs JSON-LD for current path */}
         <SeoBreadcrumbs />
+        <GlobalSpotlight />
         <Outlet />
       </>
     </I18nProvider>

@@ -6,7 +6,7 @@ import CaseStudyCard from '@/components/CaseStudyCard';
 import HreflangLinks from '@/components/seo/HreflangLinks';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useI18n } from '@/i18n/i18n';
-import { useSpotlight } from '@/hooks/useSpotlight';
+
 
 const CaseStudies: React.FC = () => {
   const { pathname } = useLocation();
@@ -24,7 +24,7 @@ const CaseStudies: React.FC = () => {
   const [filter, setFilter] = React.useState<string>(t('filters.all'))
   React.useEffect(() => { setFilter(t('filters.all')); }, [lang, t]);
   const visible = filter === t('filters.all') ? cases : cases.filter(c => c.subtitle === filter)
-  const onMouseMove = useSpotlight();
+  
   return (
     <>
       <Helmet>
@@ -54,8 +54,7 @@ const CaseStudies: React.FC = () => {
       </Helmet>
       <HreflangLinks />
       <Navigation />
-      <main id="main-content" className="container mx-auto px-6 py-24 relative" onMouseMove={onMouseMove}>
-        <div className="spotlight-overlay" aria-hidden />
+      <main id="main-content" className="container mx-auto px-6 py-24 relative">
         <h1 className="text-display-1 mb-6">{t('nav.caseStudies')}</h1>
         <p className="text-slate max-w-3xl">{t('home.casePreview.subtitle')}</p>
         <div className="mt-6">

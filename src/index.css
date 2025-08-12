@@ -168,6 +168,13 @@
     mix-blend-mode: screen;
   }
 
+  .spotlight-screen {
+    pointer-events: none;
+    position: fixed; inset: 0;
+    background: radial-gradient(240px circle at var(--mx, 50vw) var(--my, 50vh), hsl(var(--royal) / 0.2), transparent 60%);
+    mix-blend-mode: screen;
+  }
+
   .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   .no-scrollbar::-webkit-scrollbar { display: none; }
 

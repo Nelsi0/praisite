@@ -62,15 +62,6 @@ const Blog: React.FC = () => {
   const filtered = activeTag ? restPosts.filter((p) => p.tags?.includes((activeTag || '').toLowerCase())) : restPosts;
 
   // Spotlight vars handler
-  const prefersReduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const onMouseMove = (e: React.MouseEvent<HTMLElement>) => {
-    if (prefersReduced) return;
-    const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
-    const mx = e.clientX - rect.left;
-    const my = e.clientY - rect.top;
-    (e.currentTarget as HTMLElement).style.setProperty('--mx', `${mx}px`);
-    (e.currentTarget as HTMLElement).style.setProperty('--my', `${my}px`);
-  };
 
   const setTag = (tag: string | null) => {
     const url = new URL(window.location.href);
@@ -108,8 +99,7 @@ const Blog: React.FC = () => {
       </Helmet>
       <HreflangLinks />
       <Navigation />
-      <main id="main-content" className="container mx-auto px-6 py-24 relative" onMouseMove={onMouseMove}>
-        <div className="spotlight-overlay" aria-hidden />
+      <main id="main-content" className="container mx-auto px-6 py-24 relative">
         <h1 className="text-display-1 mb-8">{t('nav.blog')}</h1>
 
         {featuredPost && (
