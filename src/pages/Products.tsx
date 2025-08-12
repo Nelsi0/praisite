@@ -16,7 +16,7 @@ const Products: React.FC = () => {
       </Helmet>
       <HreflangLinks />
       <Navigation />
-      <main className="container mx-auto px-6 py-24">
+      <main id="main-content" className="container mx-auto px-6 py-24">
         <h1 className="text-display-1 mb-6">Products</h1>
         <div className="grid md:grid-cols-3 gap-6">
           {/* Live */}

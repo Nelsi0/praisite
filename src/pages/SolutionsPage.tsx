@@ -29,7 +29,7 @@ const SolutionsPage: React.FC = () => {
       </Helmet>
       <HreflangLinks />
       <Navigation />
-      <main className="container mx-auto px-6 py-24">
+      <main id="main-content" className="container mx-auto px-6 py-24">
         <h1 className="text-display-1 mb-10">Solutions</h1>
 
         <Tabs defaultValue="automations" className="w-full">

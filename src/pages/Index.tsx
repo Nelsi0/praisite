@@ -38,12 +38,14 @@ const Index = () => {
       </Helmet>
       <HreflangLinks />
       <Navigation />
-      <Hero />
-      <TrustStrip />
-      <Solutions />
-      <PainsSolutionsMapper />
-      <Process />
-      <FinalCtaBanner />
+      <main id="main-content">
+        <Hero />
+        <TrustStrip />
+        <Solutions />
+        <PainsSolutionsMapper />
+        <Process />
+        <FinalCtaBanner />
+      </main>
       
       {/* Footer */}
       <footer className="py-16 border-t border-lime/10">

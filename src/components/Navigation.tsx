@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import MagneticButton from '@/components/MagneticButton';
 import { Menu, X } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useI18n } from '@/i18n/i18n';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
 
@@ -19,11 +19,17 @@ const Navigation = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const { pathname } = useLocation();
+  const isActive = (path: string) => pathname.startsWith(basePath(path));
+
   return (
     <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${
       scrolled ? 'bg-midnight/90 backdrop-blur-md border-b border-lime/10' : 'bg-transparent'
     }`}>
       <div className="container mx-auto px-6">
+        <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:bg-background focus:text-foreground focus:border focus:border-lime px-4 py-2 rounded-md shadow-card z-[60]">
+          Skip to content
+        </a>
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
           <Link to={basePath('/')} className="flex items-center space-x-2">
@@ -35,25 +41,45 @@ const Navigation = () => {
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
-            <Link to={basePath('/solutions')} className="text-white hover:text-lime transition-colors duration-200 relative group">
+            <Link
+              to={basePath('/solutions')}
+              className={`text-white transition-colors duration-200 relative group ${isActive('/solutions') ? 'text-lime' : 'hover:text-lime'}`}
+              aria-current={isActive('/solutions') ? 'page' : undefined}
+            >
               {t('nav.solutions')}
-              <div className="absolute -bottom-1 left-0 w-0 h-0.5 bg-lime transition-all duration-300 group-hover:w-full"></div>
+              <div className={`absolute -bottom-1 left-0 h-0.5 bg-royal transition-all duration-300 ${isActive('/solutions') ? 'w-full' : 'w-0 group-hover:w-full'}`}></div>
             </Link>
-            <Link to={basePath('/products')} className="text-white hover:text-lime transition-colors duration-200 relative group">
+            <Link
+              to={basePath('/products')}
+              className={`text-white transition-colors duration-200 relative group ${isActive('/products') ? 'text-lime' : 'hover:text-lime'}`}
+              aria-current={isActive('/products') ? 'page' : undefined}
+            >
               {t('nav.products')}
-              <div className="absolute -bottom-1 left-0 w-0 h-0.5 bg-lime transition-all duration-300 group-hover:w-full"></div>
+              <div className={`absolute -bottom-1 left-0 h-0.5 bg-royal transition-all duration-300 ${isActive('/products') ? 'w-full' : 'w-0 group-hover:w-full'}`}></div>
             </Link>
-            <Link to={basePath('/case-studies')} className="text-white hover:text-lime transition-colors duration-200 relative group">
+            <Link
+              to={basePath('/case-studies')}
+              className={`text-white transition-colors duration-200 relative group ${isActive('/case-studies') ? 'text-lime' : 'hover:text-lime'}`}
+              aria-current={isActive('/case-studies') ? 'page' : undefined}
+            >
               {t('nav.caseStudies')}
-              <div className="absolute -bottom-1 left-0 w-0 h-0.5 bg-lime transition-all duration-300 group-hover:w-full"></div>
+              <div className={`absolute -bottom-1 left-0 h-0.5 bg-royal transition-all duration-300 ${isActive('/case-studies') ? 'w-full' : 'w-0 group-hover:w-full'}`}></div>
             </Link>
-            <Link to={basePath('/academy')} className="text-white hover:text-lime transition-colors duration-200 relative group">
+            <Link
+              to={basePath('/academy')}
+              className={`text-white transition-colors duration-200 relative group ${isActive('/academy') ? 'text-lime' : 'hover:text-lime'}`}
+              aria-current={isActive('/academy') ? 'page' : undefined}
+            >
               {t('nav.academy')}
-              <div className="absolute -bottom-1 left-0 w-0 h-0.5 bg-lime transition-all duration-300 group-hover:w-full"></div>
+              <div className={`absolute -bottom-1 left-0 h-0.5 bg-royal transition-all duration-300 ${isActive('/academy') ? 'w-full' : 'w-0 group-hover:w-full'}`}></div>
             </Link>
-            <Link to={basePath('/blog')} className="text-white hover:text-lime transition-colors duration-200 relative group">
+            <Link
+              to={basePath('/blog')}
+              className={`text-white transition-colors duration-200 relative group ${isActive('/blog') ? 'text-lime' : 'hover:text-lime'}`}
+              aria-current={isActive('/blog') ? 'page' : undefined}
+            >
               {t('nav.blog')}
-              <div className="absolute -bottom-1 left-0 w-0 h-0.5 bg-lime transition-all duration-300 group-hover:w-full"></div>
+              <div className={`absolute -bottom-1 left-0 h-0.5 bg-royal transition-all duration-300 ${isActive('/blog') ? 'w-full' : 'w-0 group-hover:w-full'}`}></div>
             </Link>
           </div>
 

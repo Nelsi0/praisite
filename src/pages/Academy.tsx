@@ -16,7 +16,7 @@ const Academy: React.FC = () => {
       </Helmet>
       <HreflangLinks />
       <Navigation />
-      <main className="container mx-auto px-6 py-24">
+      <main id="main-content" className="container mx-auto px-6 py-24">
         <h1 className="text-display-1 mb-6">Academy</h1>
         <p className="text-slate max-w-3xl">Course grid and details coming soon.</p>
       </main>

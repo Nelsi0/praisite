@@ -65,7 +65,7 @@ const Contact: React.FC = () => {
       </Helmet>
       <HreflangLinks />
       <Navigation />
-      <main className="container mx-auto px-6 py-24">
+      <main id="main-content" className="container mx-auto px-6 py-24">
         <h1 className="text-display-1 mb-6">Contact</h1>
         <form onSubmit={handleSubmit(onSubmit)} className="grid md:grid-cols-2 gap-6 max-w-3xl">
           <div>

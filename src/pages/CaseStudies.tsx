@@ -25,7 +25,7 @@ const CaseStudies: React.FC = () => {
       </Helmet>
       <HreflangLinks />
       <Navigation />
-      <main className="container mx-auto px-6 py-24">
+      <main id="main-content" className="container mx-auto px-6 py-24">
         <h1 className="text-display-1 mb-6">Case Studies</h1>
         <p className="text-slate max-w-3xl">Before/after KPIs, constraints, stacks, and solutions.</p>
         <div className="grid md:grid-cols-3 gap-6 mt-10">

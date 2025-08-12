@@ -16,7 +16,7 @@ const About: React.FC = () => {
       </Helmet>
       <HreflangLinks />
       <Navigation />
-      <main className="container mx-auto px-6 py-24">
+      <main id="main-content" className="container mx-auto px-6 py-24">
         <h1 className="text-display-1 mb-6">About PRAI Tech</h1>
         <p className="text-slate max-w-3xl">We build AI automations and SaaS with a focus on outcomes over output. Principles: simplicity, scalability, speed, measurable ROI.</p>
       </main>
