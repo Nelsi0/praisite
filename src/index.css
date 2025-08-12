@@ -164,7 +164,7 @@
   .spotlight-overlay {
     pointer-events: none;
     position: absolute; inset: 0;
-    background: radial-gradient(600px circle at var(--mx, 50%) var(--my, 50%), hsl(var(--royal) / 0.18), transparent 60%);
+    background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), hsl(var(--royal) / 0.18), transparent 60%);
     mix-blend-mode: screen;
   }
 
