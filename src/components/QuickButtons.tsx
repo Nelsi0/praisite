@@ -14,7 +14,7 @@ const QuickButtons: React.FC = () => {
         <Send className="w-5 h-5" />
       </a>
       <a
-        href="https://wa.me/"
+        href="https://wa.me/1234567890?text=Hello%20PRAI%20Tech"
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat on WhatsApp"

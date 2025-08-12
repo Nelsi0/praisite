@@ -4,6 +4,7 @@ import { Routes, Route, Navigate, Outlet } from 'react-router-dom';
 import { I18nProvider } from '@/i18n/i18n';
 import SeoBreadcrumbs from '@/components/SeoBreadcrumbs';
 import HreflangLinks from '@/components/seo/HreflangLinks';
+import OrganizationJsonLd from '@/components/seo/OrganizationJsonLd';
 import Index from '@/pages/Index';
 import About from '@/pages/About';
 import SolutionsPage from '@/pages/SolutionsPage';
@@ -21,6 +22,7 @@ const LangLayout: React.FC = () => {
     <I18nProvider>
       <>
         <HreflangLinks />
+        <OrganizationJsonLd />
         {/* Global breadcrumbs JSON-LD for current path */}
         <SeoBreadcrumbs />
         <Outlet />

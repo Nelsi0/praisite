@@ -22,5 +22,11 @@
   "waitlist.email.placeholder": "Ваш email",
   "waitlist.cta": "Записаться в лист ожидания",
   "waitlist.success": "Готово! Мы уведомим вас.",
-  "waitlist.error": "Не удалось отправить. Попробуйте позже."
+  "waitlist.error": "Не удалось отправить. Попробуйте позже.",
+
+  "blog.read": "Читать",
+
+  "notFound.title": "404 — Страница не найдена",
+  "notFound.subtitle": "Упс! Запрошенная страница не существует.",
+  "notFound.backHome": "Вернуться на главную"
 }

@@ -1,10 +1,13 @@
-import React from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { useLocation, useParams } from 'react-router-dom';
+import { useLocation, useParams, Link } from 'react-router-dom';
 import Navigation from '@/components/Navigation';
 import { useI18n } from '@/i18n/i18n';
+import ToC, { TocItem } from '@/components/blog/ToC';
+import ShareButtons from '@/components/blog/ShareButtons';
 
-type MDXModule = {
+// Types for MDX modules
+ type MDXModule = {
   default: React.ComponentType;
   meta: {
     slug: string;
@@ -16,29 +19,48 @@ type MDXModule = {
 
 const modules = import.meta.glob('/src/content/blog/*.mdx', { eager: true }) as Record<string, MDXModule>;
 
-const posts = Object.values(modules).map((m) => ({
-  Component: m.default,
-  meta: m.meta,
-}));
+const allPosts = Object.values(modules).map((m) => ({ Component: m.default, meta: m.meta }));
 
 const BlogPost: React.FC = () => {
   const { slug } = useParams();
   const { pathname } = useLocation();
   const canonical = `https://prai.tech${pathname}`;
-  const { t } = useI18n();
+  const { t, basePath } = useI18n();
 
-  const post = posts.find((p) => p.meta.slug === slug);
+  const posts = useMemo(() =>
+    [...allPosts].sort((a, b) => (a.meta.date < b.meta.date ? 1 : -1)), []);
+
+  const index = posts.findIndex((p) => p.meta.slug === slug);
+  const post = posts[index];
+
+  const articleRef = useRef<HTMLElement | null>(null);
+  const [toc, setToc] = useState<TocItem[]>([]);
+
+  useEffect(() => {
+    const el = articleRef.current;
+    if (!el) return;
+    const headings = Array.from(el.querySelectorAll('h2, h3')) as HTMLElement[];
+    const items: TocItem[] = headings.map((h) => {
+      const text = h.textContent?.trim() || '';
+      const id = (text || '').toLowerCase().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-');
+      if (!h.id) h.id = id;
+      return { id, text, level: h.tagName === 'H3' ? 3 : 2 };
+    });
+    setToc(items);
+  }, [slug]);
 
   if (!post) {
     return (
       <main className="container mx-auto px-6 py-24">
         <h1 className="text-display-2">{t('notFound.title')}</h1>
-        <p className="text-slate mt-2">{t('notFound.description')}</p>
+        <p className="text-slate mt-2">{t('notFound.subtitle')}</p>
       </main>
     );
   }
 
   const { Component, meta } = post;
+  const prev = index > 0 ? posts[index - 1] : null;
+  const next = index < posts.length - 1 ? posts[index + 1] : null;
 
   return (
     <>
@@ -65,13 +87,32 @@ const BlogPost: React.FC = () => {
       </Helmet>
       <Navigation />
       <main id="main-content" className="container mx-auto px-6 py-24">
-        <article className="max-w-3xl">
-          <header className="mb-6">
-            <h1 className="text-display-1 mb-2">{meta.title}</h1>
-            <time className="text-slate text-sm" dateTime={meta.date}>{meta.date}</time>
-          </header>
-          <Component />
-        </article>
+        <div className="flex gap-10">
+          <ToC items={toc} />
+          <article ref={articleRef as any} className="max-w-3xl">
+            <header className="mb-6">
+              <h1 className="text-display-1 mb-2">{meta.title}</h1>
+              <time className="text-slate text-sm" dateTime={meta.date}>{meta.date}</time>
+            </header>
+            <Component />
+            <hr className="my-8 border-lime/10" />
+            <div className="flex items-center justify-between flex-wrap gap-4">
+              <ShareButtons url={canonical} title={meta.title} />
+              <nav className="flex items-center gap-4 text-sm">
+                {prev && (
+                  <Link to={basePath(`/blog/${prev.meta.slug}`)} className="text-slate hover:text-white story-link">
+                    ← {prev.meta.title}
+                  </Link>
+                )}
+                {next && (
+                  <Link to={basePath(`/blog/${next.meta.slug}`)} className="text-slate hover:text-white story-link">
+                    {next.meta.title} →
+                  </Link>
+                )}
+              </nav>
+            </div>
+          </article>
+        </div>
       </main>
     </>
   );

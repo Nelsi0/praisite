@@ -22,5 +22,11 @@
   "waitlist.email.placeholder": "Ваш email",
   "waitlist.cta": "Стати в лист очікування",
   "waitlist.success": "Готово! Ми повідомимо вас.",
-  "waitlist.error": "Не вдалося надіслати. Спробуйте пізніше."
+  "waitlist.error": "Не вдалося надіслати. Спробуйте пізніше.",
+
+  "blog.read": "Читати",
+
+  "notFound.title": "404 — Сторінку не знайдено",
+  "notFound.subtitle": "От халепа! Запитаної сторінки не існує.",
+  "notFound.backHome": "Повернутися на головну"
 }
