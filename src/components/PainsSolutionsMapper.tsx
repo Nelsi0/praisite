@@ -14,7 +14,7 @@ interface Row {
 const rows: Row[] = [
   { label: 'Lead response', before: 24, after: 2, unit: 'h→m' },
   { label: 'Manual tasks', before: 120, after: 0, unit: '/day' },
-  { label: 'Deployment cycle', before: 3, after: 3, unit: 'wk→day' },
+  { label: 'Deployment cycle', before: 3, after: 2, unit: 'wk→day' },
   { label: 'Cost per ticket', before: 12, after: 2, unit: '$' },
   { label: 'Time-to-insight', before: 48, after: 1, unit: 'h' },
 ];
