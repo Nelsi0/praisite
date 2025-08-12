@@ -42,7 +42,7 @@ const Solutions = () => {
             {useI18n().t('solutions.title')}
           </h2>
           <p className="text-xl text-slate max-w-2xl mx-auto">
-            From idea to implementation, we handle the complexity so you can focus on what matters most.
+            {useI18n().t('solutions.subtitle')}
           </p>
         </div>
 
