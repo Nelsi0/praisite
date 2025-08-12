@@ -3,10 +3,11 @@ import { Button } from '@/components/ui/button';
 import MagneticButton from '@/components/MagneticButton';
 import { ArrowRight, Zap, Rocket, GraduationCap } from 'lucide-react';
 import { useI18n } from '@/i18n/i18n';
+import { Link } from 'react-router-dom';
 import { useBookingDialog } from '@/components/BookingDialogProvider';
 
 const Solutions = () => {
-  const { t } = useI18n();
+  const { t, basePath } = useI18n();
   const booking = useBookingDialog();
   const solutions = [
     {
@@ -89,9 +90,11 @@ const Solutions = () => {
                 ))}
               </ul>
 
-              <Button variant="secondary" className="w-full mt-auto group">
-                {t('cta.learnMore')}
-                <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+              <Button asChild variant="secondary" className="w-full mt-auto group">
+                <Link to={index === 0 ? basePath('/solutions') : index === 1 ? basePath('/products') : basePath('/academy')}>
+                  {t('cta.learnMore')}
+                  <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+                </Link>
               </Button>
 
               {/* Subtle glow effect */}
