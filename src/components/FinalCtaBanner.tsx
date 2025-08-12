@@ -2,12 +2,13 @@ import React, { useEffect, useRef } from 'react';
 import { animate } from 'motion';
 import MagneticButton from '@/components/MagneticButton';
 import { ArrowRight } from 'lucide-react';
-import { Link } from 'react-router-dom';
 import { useI18n } from '@/i18n/i18n';
+import { useBookingDialog } from '@/components/BookingDialogProvider';
 
 const FinalCtaBanner: React.FC = () => {
   const glowRef = useRef<HTMLDivElement>(null);
   const { basePath, t } = useI18n();
+  const booking = useBookingDialog();
 
   useEffect(() => {
     const el = glowRef.current;
@@ -33,12 +34,10 @@ const FinalCtaBanner: React.FC = () => {
             <span className="text-white">{t('finalCta.title.part1')}</span> <span className="text-gradient-lime text-glow-lime pulse">{t('finalCta.title.part2')}</span>?
           </h2>
           <p className="text-slate max-w-2xl mx-auto mb-8">{t('finalCta.subtitle')}</p>
-          <Link to={basePath('/contact')}>
-            <MagneticButton variant="primary" size="lg" className="group">
-              {t('cta.book')}
-              <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" size={18} />
-            </MagneticButton>
-          </Link>
+          <MagneticButton onClick={booking.open} variant="primary" size="lg" className="group">
+            {t('cta.book')}
+            <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" size={18} />
+          </MagneticButton>
         </div>
       </div>
     </section>

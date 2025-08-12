@@ -3,9 +3,11 @@ import { Link } from 'react-router-dom';
 import { useI18n } from '@/i18n/i18n';
 import MagneticButton from '@/components/MagneticButton';
 import { Button } from '@/components/ui/button';
+import { useBookingDialog } from '@/components/BookingDialogProvider';
 
 const Showcase: React.FC = () => {
   const { basePath, t } = useI18n();
+  const booking = useBookingDialog();
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [canAutoplay, setCanAutoplay] = useState(true);
 
@@ -67,11 +69,9 @@ const Showcase: React.FC = () => {
             </h2>
             <p className="text-slate max-w-2xl mx-auto mb-8">{t('showcase.subtitle')}</p>
             <div className="flex items-center justify-center gap-3">
-              <Link to={basePath('/contact')}>
-                <MagneticButton size="lg" variant="primary" className="group">
-                  {t('cta.book')}
-                </MagneticButton>
-              </Link>
+              <MagneticButton onClick={booking.open} size="lg" variant="primary" className="group">
+                {t('cta.book')}
+              </MagneticButton>
               <Link to={basePath('/case-studies')} className="inline-block">
                 <Button size="lg" variant="secondary" className="hover-scale">
                   {t('cta.seeCases')}

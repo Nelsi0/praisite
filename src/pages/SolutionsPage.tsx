@@ -7,6 +7,7 @@ import { Check, Clock, Cpu, BarChart3, Network } from 'lucide-react';
 import HreflangLinks from '@/components/seo/HreflangLinks';
 import { useI18n } from '@/i18n/i18n';
 import MagneticButton from '@/components/MagneticButton';
+import { useBookingDialog } from '@/components/BookingDialogProvider';
 
 
 const Section: React.FC<{ title: string; children: React.ReactNode }> = ({ title, children }) => (
@@ -121,6 +122,7 @@ const SolutionsPage: React.FC = () => {
 
   // Controlled tabs to avoid remounting layout; only text changes
   const [tab, setTab] = useState<TabKey>('automations');
+  const booking = useBookingDialog();
   const raw = contentByTab[tab];
   const c = {
     problems: raw.problems.map((key) => t(key)),
@@ -198,7 +200,7 @@ const SolutionsPage: React.FC = () => {
             <h2 className="text-display-3">{t('solutionsPage.cta.title')}</h2>
             <p className="text-slate">{t('solutionsPage.cta.subtitle')}</p>
           </div>
-          <a href={basePath('/contact')}><MagneticButton>{t('cta.book')}</MagneticButton></a>
+          <MagneticButton onClick={booking.open}>{t('cta.book')}</MagneticButton>
         </section>
       </main>
     </>

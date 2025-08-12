@@ -8,7 +8,7 @@
   <url><loc>https://prai.tech/en/case-studies</loc></url>
   <url><loc>https://prai.tech/en/blog</loc></url>
   <url><loc>https://prai.tech/en/academy</loc></url>
-  <url><loc>https://prai.tech/en/contact</loc></url>
+  
 
   <!-- Russian -->
   <url><loc>https://prai.tech/ru</loc></url>
@@ -18,7 +18,7 @@
   <url><loc>https://prai.tech/ru/case-studies</loc></url>
   <url><loc>https://prai.tech/ru/blog</loc></url>
   <url><loc>https://prai.tech/ru/academy</loc></url>
-  <url><loc>https://prai.tech/ru/contact</loc></url>
+  
 
   <!-- Ukrainian -->
   <url><loc>https://prai.tech/ua</loc></url>
@@ -28,5 +28,5 @@
   <url><loc>https://prai.tech/ua/case-studies</loc></url>
   <url><loc>https://prai.tech/ua/blog</loc></url>
   <url><loc>https://prai.tech/ua/academy</loc></url>
-  <url><loc>https://prai.tech/ua/contact</loc></url>
+  
 </urlset>
