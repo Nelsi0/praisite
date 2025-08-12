@@ -87,7 +87,7 @@ const Hero = () => {
 
     // Tracer particles
     let trailTimer: number | undefined;
-    let tracing = true;
+    let tracing = false;
     const spawnTrail = () => {
       if (!tracing) return;
       const gr = ghost.getBoundingClientRect();
@@ -120,10 +120,8 @@ const Hero = () => {
 
       trailTimer = window.setTimeout(spawnTrail, 60) as unknown as number;
     };
-    spawnTrail();
-
-    // Morph to paper plane and fly away
-    const flight = animate(
+    // Morph into plane at center, pause, then fly off-screen
+    await animate(
       ghost,
       {
         clipPath: [
@@ -132,10 +130,28 @@ const Hero = () => {
         ] as any,
         transform: [
           'translate3d(0,0,0) scale(1) rotate(0deg)',
+          'translate3d(0,0,0) scale(0.9) rotate(-2deg)',
+        ],
+      } as any,
+      { duration: 0.45 }
+    ).finished;
+
+    // Hold to showcase the transformation
+    await new Promise((r) => setTimeout(r, 350));
+
+    // Start trail only during the flight phase
+    tracing = true;
+    spawnTrail();
+
+    const flight = animate(
+      ghost,
+      {
+        transform: [
+          'translate3d(0,0,0) scale(0.9) rotate(-2deg)',
           `translate3d(${window.innerWidth * 0.6}px, ${-window.innerHeight * 0.5}px, 0) scale(0.6) rotate(-18deg)`,
         ],
       } as any,
-      { duration: 0.9 }
+      { duration: 0.7 }
     );
 
     await flight.finished;
