@@ -7,7 +7,8 @@ import CaseHero from '@/components/case/CaseHero';
 import KpiGrid from '@/components/case/KpiGrid';
 import StackBadges from '@/components/case/StackBadges';
 import MediaGallery from '@/components/case/MediaGallery';
-type MDXModule = {
+import SectionNav from '@/components/case/SectionNav';
+ type MDXModule = {
   default: React.ComponentType;
   meta: {
     slug: string;
@@ -84,13 +85,20 @@ const modulesByLang: Record<string, Record<string, MDXModule>> = { en: modulesEn
       </Helmet>
       <Navigation />
       <main id="main-content" className="container mx-auto px-6 py-24">
-        <div className="max-w-5xl mx-auto">
+        <div className="max-w-6xl mx-auto">
           <CaseHero meta={meta as any} />
           <KpiGrid kpis={meta.kpis} />
           <StackBadges stack={meta.stack} />
-          <article className="case-prose">
-            <Component />
-          </article>
+
+          <div className="grid gap-10 lg:grid-cols-12">
+            <aside className="lg:col-span-3">
+              <SectionNav />
+            </aside>
+            <article className="lg:col-span-9 post-prose">
+              <Component />
+            </article>
+          </div>
+
           <MediaGallery images={meta.images} videoUrl={meta.videoUrl} title={meta.title} />
         </div>
       </main>
