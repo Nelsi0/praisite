@@ -20,14 +20,14 @@ const LangRoutes: React.FC = () => {
         {/* Global breadcrumbs JSON-LD for current path */}
         <SeoBreadcrumbs />
         <Routes>
-          <Route path="/" element={<Index />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/solutions" element={<SolutionsPage />} />
-          <Route path="/products" element={<Products />} />
-          <Route path="/case-studies" element={<CaseStudies />} />
-          <Route path="/blog" element={<Blog />} />
-          <Route path="/academy" element={<Academy />} />
-          <Route path="/contact" element={<Contact />} />
+          <Route path="/:lang" element={<Index />} />
+          <Route path="/:lang/about" element={<About />} />
+          <Route path="/:lang/solutions" element={<SolutionsPage />} />
+          <Route path="/:lang/products" element={<Products />} />
+          <Route path="/:lang/case-studies" element={<CaseStudies />} />
+          <Route path="/:lang/blog" element={<Blog />} />
+          <Route path="/:lang/academy" element={<Academy />} />
+          <Route path="/:lang/contact" element={<Contact />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
         
