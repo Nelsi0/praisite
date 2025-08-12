@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
+import { animate } from 'motion';
 import { Search, Palette, Code, Link, RotateCw } from 'lucide-react';
-
 const Process = () => {
   const steps = [
     {
@@ -35,6 +35,21 @@ const Process = () => {
     }
   ];
 
+  const highlightRef = useRef<HTMLDivElement>(null);
+  const prefersReducedMotion = () =>
+    typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  useEffect(() => {
+    const el = highlightRef.current;
+    if (!el || prefersReducedMotion()) return;
+    const controls = animate(
+      el,
+      { transform: ['translateX(-30%)', 'translateX(130%)'] } as any,
+      { duration: 4, repeat: Infinity }
+    );
+    return () => { try { (controls as any)?.cancel?.(); } catch {} };
+  }, []);
+
   return (
     <section className="py-24 relative">
       <div className="container mx-auto px-6">
@@ -53,7 +68,12 @@ const Process = () => {
           </p>
         </div>
 
-        <div className="relative">
+        <div className="relative overflow-hidden">
+          <div
+            ref={highlightRef}
+            aria-hidden
+            className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 bg-gradient-to-r from-transparent via-lime/15 to-transparent blur-md -z-20"
+          />
           <div className="grid lg:grid-cols-5 gap-8">
             {steps.map((step, index) => (
               <div key={index} data-reveal="up" data-reveal-delay={`${index * 100}`} className="relative group">
