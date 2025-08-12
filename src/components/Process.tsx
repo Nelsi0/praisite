@@ -3,36 +3,62 @@ import { animate } from 'motion';
 import { Search, Palette, Code, Link, RotateCw } from 'lucide-react';
 import { useI18n } from '@/i18n/i18n';
 const Process = () => {
+  const { t } = useI18n();
   const steps = [
     {
       icon: Search,
-      title: "Discover",
-      description: "Deep dive into your business challenges, goals, and technical requirements.",
-      details: ["Business Analysis", "Technical Audit", "Goal Setting", "Success Metrics"]
+      title: t('process.steps.discover.title'),
+      description: t('process.steps.discover.desc'),
+      details: [
+        t('process.steps.discover.details.0'),
+        t('process.steps.discover.details.1'),
+        t('process.steps.discover.details.2'),
+        t('process.steps.discover.details.3'),
+      ]
     },
     {
       icon: Palette,
-      title: "Design", 
-      description: "Craft user-centered solutions with modern design principles and best practices.",
-      details: ["User Experience", "System Architecture", "Technical Specs", "Prototyping"]
+      title: t('process.steps.design.title'),
+      description: t('process.steps.design.desc'),
+      details: [
+        t('process.steps.design.details.0'),
+        t('process.steps.design.details.1'),
+        t('process.steps.design.details.2'),
+        t('process.steps.design.details.3'),
+      ]
     },
     {
       icon: Code,
-      title: "Build",
-      description: "Develop robust, scalable solutions using cutting-edge technologies and frameworks.",
-      details: ["Agile Development", "Quality Assurance", "Performance Optimization", "Security"]
+      title: t('process.steps.build.title'),
+      description: t('process.steps.build.desc'),
+      details: [
+        t('process.steps.build.details.0'),
+        t('process.steps.build.details.1'),
+        t('process.steps.build.details.2'),
+        t('process.steps.build.details.3'),
+      ]
     },
     {
       icon: Link,
-      title: "Integrate",
-      description: "Seamlessly connect with your existing systems and deploy to production.",
-      details: ["System Integration", "Data Migration", "Production Deployment", "Team Training"]
+      title: t('process.steps.integrate.title'),
+      description: t('process.steps.integrate.desc'),
+      details: [
+        t('process.steps.integrate.details.0'),
+        t('process.steps.integrate.details.1'),
+        t('process.steps.integrate.details.2'),
+        t('process.steps.integrate.details.3'),
+      ]
     },
     {
       icon: RotateCw,
-      title: "Iterate",
-      description: "Continuously optimize based on real-world usage and performance metrics.",
-      details: ["Performance Monitoring", "User Feedback", "Feature Enhancement", "Scaling"]
+      title: t('process.steps.iterate.title'),
+      description: t('process.steps.iterate.desc'),
+      details: [
+        t('process.steps.iterate.details.0'),
+        t('process.steps.iterate.details.1'),
+        t('process.steps.iterate.details.2'),
+        t('process.steps.iterate.details.3'),
+      ]
     }
   ];
 
@@ -57,14 +83,14 @@ const Process = () => {
         <div className="text-center mb-16">
           <div className="flex items-center justify-center mb-4 space-x-2">
             <div className="text-lime text-xl">[</div>
-            <span className="text-slate text-sm font-mono tracking-wider">PROCESS</span>
+            <span className="text-slate text-sm font-mono tracking-wider">{t('process.badge')}</span>
             <div className="text-lime text-xl">]</div>
           </div>
           <h2 className="text-display-2 mb-6">
-            {useI18n().t('process.title')}
+            {t('process.title')}
           </h2>
           <p className="text-xl text-slate max-w-2xl mx-auto">
-            {useI18n().t('process.subtitle')}
+            {t('process.subtitle')}
           </p>
         </div>
 
