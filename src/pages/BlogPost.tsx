@@ -24,18 +24,30 @@ import CodeBlock from '@/components/blog/CodeBlock';
   };
 };
 
-const modules = import.meta.glob('/src/content/blog/*.mdx', { eager: true }) as Record<string, MDXModule>;
+const modules = import.meta.glob('/src/content/blog/**/*.mdx', { eager: true }) as Record<string, MDXModule>;
 
-const allPosts = Object.values(modules).map((m) => ({ Component: m.default, meta: m.meta }));
+// Language-aware entries and grouping by slug
+ type Entry = { lang: 'en' | 'ru' | 'ua'; Component: React.ComponentType; meta: MDXModule['meta'] };
+ const entries: Entry[] = Object.entries(modules).map(([path, m]) => {
+   const match = path.match(/\/blog\/(en|ru|ua)\/.+\.mdx$/);
+   const lang = (match?.[1] as Entry['lang']) || 'en';
+   return { lang, Component: m.default, meta: m.meta };
+ });
+ const grouped = entries.reduce((acc, e) => {
+   (acc[e.meta.slug] ||= {} as Record<Entry['lang'], Entry>)[e.lang] = e;
+   return acc;
+ }, {} as Record<string, Record<Entry['lang'], Entry>>);
 
 const BlogPost: React.FC = () => {
   const { slug } = useParams();
   const { pathname } = useLocation();
   const canonical = `https://prai.tech${pathname}`;
-  const { t, basePath } = useI18n();
+  const { t, basePath, lang } = useI18n();
 
-  const posts = useMemo(() =>
-    [...allPosts].sort((a, b) => (a.meta.date < b.meta.date ? 1 : -1)), []);
+  const posts = useMemo(() => {
+    const resolved = Object.values(grouped).map((byLang) => byLang[lang] ?? byLang['en']);
+    return resolved.filter(Boolean).sort((a, b) => (a.meta.date < b.meta.date ? 1 : -1));
+  }, [lang]);
 
   const index = posts.findIndex((p) => p.meta.slug === slug);
   const post = posts[index];
@@ -120,7 +132,7 @@ return (
       <div className="grid gap-10 lg:grid-cols-[56px_minmax(0,1fr)_256px]">
         <ShareRail url={canonical} title={meta.title} />
 
-        <article ref={articleRef as any} className="max-w-3xl content-visibility-auto">
+        <article ref={articleRef as any} className="content-visibility-auto post-prose">
           <MDXProvider
             components={{
               h2: (props: any) => <HeadingAnchor as="h2" {...props} />,

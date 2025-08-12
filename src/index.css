@@ -170,6 +170,84 @@
 
   .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   .no-scrollbar::-webkit-scrollbar { display: none; }
+
+  /* Post content typography */
+  .post-prose {
+    max-width: 70ch;
+  }
+  .post-prose p {
+    color: hsl(var(--slate) / 0.88);
+    line-height: 1.9;
+    margin: 0 0 1.1rem 0;
+    text-wrap: pretty;
+  }
+  .post-prose > p:first-of-type {
+    color: hsl(var(--slate) / 0.92);
+    font-size: 1.0625rem;
+    line-height: 1.85;
+  }
+  .post-prose h2 {
+    margin: 2.25rem 0 0.9rem 0;
+    font-size: clamp(1.375rem, 1.1rem + 1.2vw, 1.875rem);
+    font-weight: 600;
+    color: hsl(var(--white));
+  }
+  .post-prose h3 {
+    margin: 1.75rem 0 0.75rem 0;
+    font-size: clamp(1.125rem, 1rem + 0.6vw, 1.5rem);
+    font-weight: 600;
+    color: hsl(var(--white));
+  }
+  .post-prose ul,
+  .post-prose ol {
+    margin: 1rem 0 1.25rem 0;
+    padding-left: 1.25rem;
+  }
+  .post-prose li { margin: 0.25rem 0; }
+  .post-prose li::marker { color: hsl(var(--royal) / 0.7); }
+  .post-prose blockquote {
+    margin: 1.25rem 0;
+    padding-left: 1rem;
+    border-left: 2px solid hsl(var(--royal) / 0.35);
+    color: hsl(var(--slate) / 0.85);
+    font-style: italic;
+  }
+  .post-prose a {
+    color: hsl(var(--royal));
+    text-decoration: none;
+    border-bottom: 1px dotted hsl(var(--royal) / 0.4);
+  }
+  .post-prose a:hover {
+    border-bottom-style: solid;
+    border-bottom-color: hsl(var(--royal));
+  }
+  .post-prose code {
+    border-radius: 0.375rem;
+    border: 1px solid hsl(var(--lime) / 0.1);
+    background: hsl(var(--midnight) / 0.6);
+    padding: 0.125rem 0.375rem;
+    font-size: 0.95em;
+  }
+  .post-prose pre { margin: 1.25rem 0; }
+  .post-prose hr { margin: 2rem 0; border-color: hsl(var(--lime) / 0.1); }
+  .post-prose table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+    font-size: 0.95rem;
+  }
+  .post-prose th,
+  .post-prose td {
+    border: 1px solid hsl(var(--border));
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+  }
+  .post-prose th {
+    background: hsl(var(--midnight) / 0.5);
+    color: hsl(var(--white));
+  }
+  .post-prose figure { margin: 1.5rem 0; }
+  .post-prose figcaption { margin-top: 0.5rem; font-size: 0.75rem; color: hsl(var(--slate)); }
 }
 
 

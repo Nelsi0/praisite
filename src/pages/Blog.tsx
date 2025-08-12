@@ -10,21 +10,30 @@ import FiltersBar from '@/components/blog/FiltersBar';
 const Blog: React.FC = () => {
   const { pathname } = useLocation();
   const canonical = `https://prai.tech${pathname}`;
-  const { t, basePath } = useI18n();
+  const { t, basePath, lang } = useI18n();
 
   type MDXModule = { default: React.ComponentType; meta: { slug: string; title: string; date: string; description?: string; cover?: string; coverAltKey?: string; tags?: string[]; featured?: boolean } };
-  const modules = import.meta.glob('/src/content/blog/*.mdx', { eager: true }) as Record<string, MDXModule>;
-  const rawPosts = Object.values(modules)
-    .map((m) => m.meta)
+  const modules = import.meta.glob('/src/content/blog/**/*.mdx', { eager: true }) as Record<string, MDXModule>;
+
+  type Entry = { lang: 'en' | 'ru' | 'ua'; meta: MDXModule['meta'] };
+  const entries: Entry[] = Object.entries(modules).map(([path, m]) => {
+    const match = path.match(/\/blog\/(en|ru|ua)\/.+\.mdx$/);
+    const entryLang = (match?.[1] as Entry['lang']) || 'en';
+    return { lang: entryLang, meta: m.meta };
+  });
+
+  const grouped: Record<string, Record<Entry['lang'], Entry>> = {};
+  entries.forEach((e) => {
+    (grouped[e.meta.slug] ||= {} as Record<Entry['lang'], Entry>)[e.lang] = e;
+  });
+
+  const rawPosts = Object.values(grouped)
+    .map((byLang) => byLang[lang] || byLang['en'])
+    .filter(Boolean)
+    .map((e) => e!.meta)
     .sort((a, b) => (a.date < b.date ? 1 : -1));
 
-  const i18nTitle = (slug: string, fallback: string) => {
-    const key = `blog.posts.${slug}.title`;
-    const translated = t(key);
-    return translated !== key ? translated : fallback;
-  };
-
-  const computeAlt = (slug: string, coverAltKey?: string, title?: string) => {
+  const computeAlt = (coverAltKey?: string, title?: string) => {
     if (!coverAltKey) return title || '';
     const translated = t(coverAltKey);
     return translated !== coverAltKey ? translated : (title || '');
@@ -32,11 +41,11 @@ const Blog: React.FC = () => {
 
   const posts = rawPosts.map((p) => ({
     slug: p.slug,
-    title: i18nTitle(p.slug, p.title),
+    title: p.title,
     date: p.date,
     description: p.description,
     cover: p.cover,
-    alt: computeAlt(p.slug, p.coverAltKey, i18nTitle(p.slug, p.title)),
+    alt: computeAlt(p.coverAltKey, p.title),
     tags: (p.tags || []).map((x) => x.toLowerCase()),
     featured: p.featured === true,
     href: basePath(`/blog/${p.slug}`),
