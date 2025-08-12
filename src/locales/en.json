@@ -282,6 +282,7 @@
   "academy.enroll.cta.back": "Back",
   "academy.enroll.cta.submit": "Submit",
   "academy.enroll.toast.success": "Thanks! We’ll reach out shortly.",
-  "academy.enroll.toast.error": "Couldn’t submit. Please try again."
+  "academy.enroll.toast.error": "Couldn’t submit. Please try again.",
+  "academy.enroll.dialogDesc": "Fill out a short multi-step form so we can tailor the program."
 }
 

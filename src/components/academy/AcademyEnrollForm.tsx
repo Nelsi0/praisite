@@ -49,7 +49,7 @@ const AcademyEnrollForm: React.FC<AcademyEnrollFormProps> = ({ course, onSuccess
       consent: false,
       website: "",
     },
-    mode: "onChange",
+    mode: "onSubmit",
   });
 
   const steps = useMemo(() => [
@@ -60,17 +60,8 @@ const AcademyEnrollForm: React.FC<AcademyEnrollFormProps> = ({ course, onSuccess
   ], [t]);
 
   const next = async () => {
-    // Validate current step's required fields
     if (step === 0) {
       const valid = await form.trigger(["name", "email", "consent"]);
-      if (!valid) return;
-    }
-    if (step === 1) {
-      const valid = await form.trigger(["experience_level", "background"]);
-      if (!valid) return;
-    }
-    if (step === 2) {
-      const valid = await form.trigger(["goals", "availability"]);
       if (!valid) return;
     }
     setStep((s) => Math.min(s + 1, steps.length - 1));

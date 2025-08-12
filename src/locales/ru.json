@@ -281,6 +281,7 @@
   "academy.enroll.cta.back": "Назад",
   "academy.enroll.cta.submit": "Отправить",
   "academy.enroll.toast.success": "Спасибо! Мы скоро свяжемся.",
-  "academy.enroll.toast.error": "Не удалось отправить. Попробуйте ещё раз."
+  "academy.enroll.toast.error": "Не удалось отправить. Попробуйте ещё раз.",
+  "academy.enroll.dialogDesc": "Заполните короткую многошаговую форму — подберём программу под вас."
 }
 

@@ -1,5 +1,5 @@
 import React from "react";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { useI18n } from "@/i18n/i18n";
 import AcademyEnrollForm from "./AcademyEnrollForm";
 
@@ -19,6 +19,9 @@ const AcademyEnrollDialog: React.FC<AcademyEnrollDialogProps> = ({ open, onOpenC
           <DialogTitle>
             {t("academy.enroll.dialogTitle")} {course ? `— ${course}` : ""}
           </DialogTitle>
+          <DialogDescription>
+            {t("academy.enroll.dialogDesc")}
+          </DialogDescription>
         </DialogHeader>
         <AcademyEnrollForm
           course={course}
