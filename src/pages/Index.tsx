@@ -53,10 +53,10 @@ const Index = () => {
               <p className="text-slate mb-6 max-w-md">
                 Building AI automations, SaaS products, and training teams to move 10× faster.
               </p>
-              <div className="flex space-x-4">
-                <a href="#" className="text-slate hover:text-lime transition-colors">LinkedIn</a>
-                <a href="#" className="text-slate hover:text-lime transition-colors">Twitter</a>
-                <a href="#" className="text-slate hover:text-lime transition-colors">GitHub</a>
+              <div className="flex space-x-4" aria-label="Social links">
+                <a href="#" className="text-slate hover:text-lime transition-colors" aria-label="LinkedIn (coming soon)">LinkedIn</a>
+                <a href="#" className="text-slate hover:text-lime transition-colors" aria-label="Twitter (coming soon)">Twitter</a>
+                <a href="#" className="text-slate hover:text-lime transition-colors" aria-label="GitHub (coming soon)">GitHub</a>
               </div>
             </div>
             
