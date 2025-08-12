@@ -16,7 +16,7 @@ interface CaseStudyCardProps {
 
 const CaseStudyCard: React.FC<CaseStudyCardProps> = ({ title, subtitle, kpi, slug }) => {
   const ref = useRef<HTMLDivElement>(null);
-  const { basePath } = useI18n();
+  const { basePath, t } = useI18n();
 
   useEffect(() => {
     const el = ref.current;
@@ -68,17 +68,17 @@ const CaseStudyCard: React.FC<CaseStudyCardProps> = ({ title, subtitle, kpi, slu
       </div>
       <div className="flex items-center justify-between">
         <div>
-          <div className="text-slate text-xs">Outcome</div>
+          <div className="text-slate text-xs">{t('cases.outcome')}</div>
           <div className="text-lime text-lg font-semibold">{kpi}</div>
         </div>
         {slug ? (
-          <Link to={basePath(`/case-studies/${slug}`)} className="inline-flex items-center text-royal hover:text-lime transition-colors group" aria-label={`Read case: ${title}`}>
-            Read case
+          <Link to={basePath(`/case-studies/${slug}`)} className="inline-flex items-center text-royal hover:text-lime transition-colors group" aria-label={`${t('cases.read')}: ${title}`}>
+            {t('cases.read')}
             <ArrowRight className="ml-1 transition-transform group-hover:translate-x-1" size={16} />
           </Link>
         ) : (
           <span className="inline-flex items-center text-royal/60 cursor-default">
-            Read case
+            {t('cases.read')}
             <ArrowRight className="ml-1" size={16} />
           </span>
         )}

@@ -161,7 +161,9 @@
   "cases.npsInsights.title": "NPS Insights",
   "cases.npsInsights.subtitle": "EdTech",
   "cases.npsInsights.kpi": "↓ -60% churn risk",
-
+  "cases.outcome": "Outcome",
+  "cases.read": "Read case",
+ 
   "notFound.title": "404 — Page not found",
   "notFound.subtitle": "Oops! The page you requested doesn’t exist.",
   "notFound.backHome": "Return to Home",
