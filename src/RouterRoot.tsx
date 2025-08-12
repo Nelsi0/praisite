@@ -12,7 +12,6 @@ import Blog from '@/pages/Blog';
 import Academy from '@/pages/Academy';
 import Contact from '@/pages/Contact';
 import NotFound from '@/pages/NotFound';
-import QuickButtons from '@/components/QuickButtons';
 
 const LangRoutes: React.FC = () => {
   return (
@@ -31,7 +30,7 @@ const LangRoutes: React.FC = () => {
           <Route path="/contact" element={<Contact />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
-        <QuickButtons />
+        
       </>
     </I18nProvider>
   );

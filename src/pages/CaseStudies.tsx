@@ -26,6 +26,13 @@ const CaseStudies: React.FC = () => {
         <title>PRAI Tech — Case Studies</title>
         <meta name="description" content="Real outcomes: before/after KPIs, constraints, stacks, and solutions." />
         <link rel="canonical" href={canonical} />
+        <meta property="og:title" content="PRAI Tech — Case Studies" />
+        <meta property="og:description" content="Real outcomes: before/after KPIs, constraints, stacks, and solutions." />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={canonical} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="PRAI Tech — Case Studies" />
+        <meta name="twitter:description" content="Real outcomes: before/after KPIs, constraints, stacks, and solutions." />
       </Helmet>
       <HreflangLinks />
       <Navigation />

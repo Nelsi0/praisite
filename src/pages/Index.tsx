@@ -26,6 +26,13 @@ const Index = () => {
         <title>PRAI Tech — Automate. Scale. Ship faster.</title>
         <meta name="description" content="We build AI automations, launch SaaS, and train your team to move 10× faster." />
         <link rel="canonical" href={canonical} />
+        <meta property="og:title" content="PRAI Tech — Automate. Scale. Ship faster." />
+        <meta property="og:description" content="We build AI automations, launch SaaS, and train your team to move 10× faster." />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={canonical} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="PRAI Tech — Automate. Scale. Ship faster." />
+        <meta name="twitter:description" content="We build AI automations, launch SaaS, and train your team to move 10× faster." />
         <script type="application/ld+json">
           {JSON.stringify({
             "@context": "https://schema.org",

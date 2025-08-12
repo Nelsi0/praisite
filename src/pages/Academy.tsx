@@ -13,6 +13,13 @@ const Academy: React.FC = () => {
         <title>PRAI Tech — Academy</title>
         <meta name="description" content="Courses and workshops: syllabus, levels, outcomes, enroll CTA." />
         <link rel="canonical" href={canonical} />
+        <meta property="og:title" content="PRAI Tech — Academy" />
+        <meta property="og:description" content="Courses and workshops: syllabus, levels, outcomes, enroll CTA." />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={canonical} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="PRAI Tech — Academy" />
+        <meta name="twitter:description" content="Courses and workshops: syllabus, levels, outcomes, enroll CTA." />
       </Helmet>
       <HreflangLinks />
       <Navigation />

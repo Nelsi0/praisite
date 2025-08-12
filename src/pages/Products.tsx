@@ -14,6 +14,13 @@ const Products: React.FC = () => {
         <title>PRAI Tech — Products</title>
         <meta name="description" content="SaaS products: Live, Beta, In‑dev — join waitlists and get early access." />
         <link rel="canonical" href={canonical} />
+        <meta property="og:title" content="PRAI Tech — Products" />
+        <meta property="og:description" content="SaaS products: Live, Beta, In‑dev — join waitlists and get early access." />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={canonical} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="PRAI Tech — Products" />
+        <meta name="twitter:description" content="SaaS products: Live, Beta, In‑dev — join waitlists and get early access." />
         <script type="application/ld+json">
           {JSON.stringify({
             "@context": "https://schema.org",

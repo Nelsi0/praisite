@@ -18,6 +18,13 @@ const Blog: React.FC = () => {
         <title>PRAI Tech — Blog</title>
         <meta name="description" content="Insights on AI automations, product building, and growth." />
         <link rel="canonical" href={canonical} />
+        <meta property="og:title" content="PRAI Tech — Blog" />
+        <meta property="og:description" content="Insights on AI automations, product building, and growth." />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={canonical} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="PRAI Tech — Blog" />
+        <meta name="twitter:description" content="Insights on AI automations, product building, and growth." />
         <script type="application/ld+json">
           {JSON.stringify({
             "@context": "https://schema.org",

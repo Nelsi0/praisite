@@ -26,6 +26,13 @@ const SolutionsPage: React.FC = () => {
         <title>PRAI Tech — Solutions</title>
         <meta name="description" content="AI Automations, Integrations, Agentic Assistants, Reporting — tailored to your KPIs." />
         <link rel="canonical" href={canonical} />
+        <meta property="og:title" content="PRAI Tech — Solutions" />
+        <meta property="og:description" content="AI Automations, Integrations, Agentic Assistants, Reporting — tailored to your KPIs." />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={canonical} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="PRAI Tech — Solutions" />
+        <meta name="twitter:description" content="AI Automations, Integrations, Agentic Assistants, Reporting — tailored to your KPIs." />
       </Helmet>
       <HreflangLinks />
       <Navigation />

@@ -13,6 +13,13 @@ const About: React.FC = () => {
         <title>PRAI Tech — About</title>
         <meta name="description" content="Mission, values, and principles: simplicity, scalability, speed, measurable ROI." />
         <link rel="canonical" href={canonical} />
+        <meta property="og:title" content="PRAI Tech — About" />
+        <meta property="og:description" content="Mission, values, and principles: simplicity, scalability, speed, measurable ROI." />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={canonical} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="PRAI Tech — About" />
+        <meta name="twitter:description" content="Mission, values, and principles: simplicity, scalability, speed, measurable ROI." />
       </Helmet>
       <HreflangLinks />
       <Navigation />
