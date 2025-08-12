@@ -3,10 +3,11 @@ import { ArrowRight, Play, Cpu, Database, Cloud, Zap, Layers } from 'lucide-reac
 import MagneticButton from '@/components/MagneticButton';
 import { Button } from '@/components/ui/button';
 import { useI18n } from '@/i18n/i18n';
+import { Link } from 'react-router-dom';
 import { useBookingDialog } from '@/components/BookingDialogProvider';
 const Hero = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const { t } = useI18n();
+  const { t, basePath } = useI18n();
   const booking = useBookingDialog();
 
   useEffect(() => {
@@ -122,9 +123,11 @@ const Hero = () => {
               {t('cta.book')}
               <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" size={18} />
             </MagneticButton>
-            <Button variant="secondary" size="lg" className="group">
-              <Play size={18} />
-              {t('cta.seeCases')}
+            <Button asChild variant="secondary" size="lg" className="group">
+              <Link to={basePath('/case-studies')} aria-label={t('nav.caseStudies')}>
+                <Play size={18} />
+                {t('cta.seeCases')}
+              </Link>
             </Button>
           </div>
 
