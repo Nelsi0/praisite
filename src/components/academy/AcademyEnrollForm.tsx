@@ -11,14 +11,17 @@ import { supabase } from "@/integrations/supabase/client";
 import { useI18n } from "@/i18n/i18n";
 import { toast } from "@/hooks/use-toast";
 
+const emptyToUndefined = (schema: z.ZodTypeAny) =>
+  z.preprocess((v) => (typeof v === "string" && v.trim() === "" ? undefined : v), schema);
+
 const enrollmentSchema = z.object({
   name: z.string().min(2),
   email: z.string().email(),
   phone: z.string().optional().or(z.literal("")),
-  experience_level: z.enum(["beginner", "intermediate", "advanced"]).optional(),
-  background: z.string().min(10).optional(),
-  goals: z.string().min(10).optional(),
-  availability: z.enum(["weekdays", "evenings", "weekends"]).optional(),
+  experience_level: emptyToUndefined(z.enum(["beginner", "intermediate", "advanced"])).optional(),
+  background: emptyToUndefined(z.string().min(10)).optional(),
+  goals: emptyToUndefined(z.string().min(10)).optional(),
+  availability: emptyToUndefined(z.enum(["weekdays", "evenings", "weekends"])).optional(),
   quiz: z.string().optional(),
   consent: z.boolean().refine((v) => v === true, { message: "Required" }),
   website: z.string().optional(), // honeypot
@@ -187,7 +190,7 @@ const AcademyEnrollForm: React.FC<AcademyEnrollFormProps> = ({ course, onSuccess
                     <FormControl>
                       <RadioGroup
                         onValueChange={field.onChange}
-                        defaultValue={field.value}
+                        value={(field.value as string | undefined)}
                         className="grid grid-cols-1 md:grid-cols-3 gap-3"
                       >
                         <div className="flex items-center space-x-2">
@@ -221,8 +224,14 @@ const AcademyEnrollForm: React.FC<AcademyEnrollFormProps> = ({ course, onSuccess
                   <FormItem>
                     <FormLabel>{t("academy.enroll.labels.background")}</FormLabel>
                     <FormControl>
-                      <Textarea rows={4} placeholder={t("academy.enroll.placeholders.background")}
-                        {...field}
+                      <Textarea
+                        rows={4}
+                        placeholder={t("academy.enroll.placeholders.background")}
+                        value={(field.value as string) ?? ""}
+                        onChange={field.onChange}
+                        onBlur={field.onBlur}
+                        name={field.name}
+                        ref={field.ref}
                       />
                     </FormControl>
                     <FormMessage />
@@ -254,7 +263,7 @@ const AcademyEnrollForm: React.FC<AcademyEnrollFormProps> = ({ course, onSuccess
                   <FormItem>
                     <FormLabel>{t("academy.enroll.labels.goals")}</FormLabel>
                     <FormControl>
-                      <Textarea rows={4} placeholder={t("academy.enroll.placeholders.goals")} {...field} />
+                      <Textarea rows={4} placeholder={t("academy.enroll.placeholders.goals")} value={(field.value as string) ?? ""} onChange={field.onChange} onBlur={field.onBlur} name={field.name} ref={field.ref} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -269,7 +278,7 @@ const AcademyEnrollForm: React.FC<AcademyEnrollFormProps> = ({ course, onSuccess
                     <FormControl>
                       <RadioGroup
                         onValueChange={field.onChange}
-                        defaultValue={field.value}
+                        value={(field.value as string | undefined)}
                         className="grid grid-cols-1 md:grid-cols-3 gap-3"
                       >
                         <div className="flex items-center space-x-2">
@@ -302,14 +311,14 @@ const AcademyEnrollForm: React.FC<AcademyEnrollFormProps> = ({ course, onSuccess
           {step === 3 && (
             <div className="space-y-2 text-sm text-muted-foreground">
               <div><strong>Course:</strong> {course || "—"}</div>
-              <div><strong>{t("academy.enroll.labels.name")}:</strong> {form.getValues("name")}</div>
-              <div><strong>{t("academy.enroll.labels.email")}:</strong> {form.getValues("email")}</div>
-              <div><strong>{t("academy.enroll.labels.phone")}:</strong> {form.getValues("phone") || "—"}</div>
-              <div><strong>{t("academy.enroll.labels.experience")}:</strong> {form.getValues("experience_level") || "—"}</div>
-              <div><strong>{t("academy.enroll.labels.background")}:</strong> {form.getValues("background") || "—"}</div>
-              <div><strong>{t("academy.enroll.labels.goals")}:</strong> {form.getValues("goals") || "—"}</div>
-              <div><strong>{t("academy.enroll.labels.availability")}:</strong> {form.getValues("availability") || "—"}</div>
-              <div><strong>{t("academy.enroll.labels.quiz")}:</strong> {form.getValues("quiz") || "—"}</div>
+              <div><strong>{t("academy.enroll.labels.name")}:</strong> {String(form.getValues("name") ?? "—")}</div>
+              <div><strong>{t("academy.enroll.labels.email")}:</strong> {String(form.getValues("email") ?? "—")}</div>
+              <div><strong>{t("academy.enroll.labels.phone")}:</strong> {String(form.getValues("phone") ?? "—")}</div>
+              <div><strong>{t("academy.enroll.labels.experience")}:</strong> {String(form.getValues("experience_level") ?? "—")}</div>
+              <div><strong>{t("academy.enroll.labels.background")}:</strong> {String(form.getValues("background") ?? "—")}</div>
+              <div><strong>{t("academy.enroll.labels.goals")}:</strong> {String(form.getValues("goals") ?? "—")}</div>
+              <div><strong>{t("academy.enroll.labels.availability")}:</strong> {String(form.getValues("availability") ?? "—")}</div>
+              <div><strong>{t("academy.enroll.labels.quiz")}:</strong> {String(form.getValues("quiz") ?? "—")}</div>
             </div>
           )}
 
