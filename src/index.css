@@ -92,6 +92,10 @@
     background-clip: text;
     color: transparent;
   }
+  /* Text glow utility using brand lime color */
+  .text-glow-lime {
+    text-shadow: 0 0 8px hsl(var(--lime) / 0.4), 0 0 18px hsl(var(--lime) / 0.25);
+  }
   
   .text-gradient-royal {
     background: linear-gradient(to right, hsl(var(--royal)), hsl(235 80% 65%));
