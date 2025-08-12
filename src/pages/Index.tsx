@@ -72,7 +72,7 @@ const Index = () => {
                 <div className="text-lime text-2xl font-bold">]</div>
               </div>
               <p className="text-slate mb-6 max-w-md">
-                Building AI automations, SaaS products, and training teams to move 10× faster.
+                {t('footer.about')}
               </p>
               <div className="flex space-x-4" aria-label="Social links">
                 <a href="https://instagram.com/praitech" className="text-slate hover:text-lime transition-colors" aria-label="Instagram" target="_blank" rel="noopener noreferrer">Instagram</a>
@@ -83,22 +83,22 @@ const Index = () => {
             </div>
             
             <div>
-              <h3 className="text-white font-semibold mb-4">Services</h3>
+              <h3 className="text-white font-semibold mb-4">{t('footer.services')}</h3>
               <ul className="space-y-2">
-                <li><a href="#" className="text-slate hover:text-lime transition-colors">AI Automations</a></li>
-                <li><a href="#" className="text-slate hover:text-lime transition-colors">SaaS Development</a></li>
-                <li><a href="#" className="text-slate hover:text-lime transition-colors">Team Training</a></li>
-                <li><a href="#" className="text-slate hover:text-lime transition-colors">Consulting</a></li>
+                <li><a href="#" className="text-slate hover:text-lime transition-colors">{t('footer.services.ai')}</a></li>
+                <li><a href="#" className="text-slate hover:text-lime transition-colors">{t('footer.services.saas')}</a></li>
+                <li><a href="#" className="text-slate hover:text-lime transition-colors">{t('footer.services.training')}</a></li>
+                <li><a href="#" className="text-slate hover:text-lime transition-colors">{t('footer.services.consulting')}</a></li>
               </ul>
             </div>
             
             <div>
-              <h3 className="text-white font-semibold mb-4">Company</h3>
+              <h3 className="text-white font-semibold mb-4">{t('footer.company')}</h3>
               <ul className="space-y-2">
-                <li><a href="#" className="text-slate hover:text-lime transition-colors">About</a></li>
-                <li><a href="#" className="text-slate hover:text-lime transition-colors">Case Studies</a></li>
-                <li><a href="#" className="text-slate hover:text-lime transition-colors">Blog</a></li>
-                <li><a href="#" className="text-slate hover:text-lime transition-colors">Contact</a></li>
+                <li><a href="#" className="text-slate hover:text-lime transition-colors">{t('footer.company.about')}</a></li>
+                <li><a href="#" className="text-slate hover:text-lime transition-colors">{t('footer.company.cases')}</a></li>
+                <li><a href="#" className="text-slate hover:text-lime transition-colors">{t('footer.company.blog')}</a></li>
+                <li><a href="#" className="text-slate hover:text-lime transition-colors">{t('footer.company.contact')}</a></li>
               </ul>
             </div>
           </div>
