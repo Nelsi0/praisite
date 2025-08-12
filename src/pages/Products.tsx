@@ -73,7 +73,7 @@ const Products: React.FC = () => {
               <li>{t('products.dataMeshSync.features.1')}</li>
               <li>{t('products.dataMeshSync.features.2')}</li>
             </ul>
-            <div className="mt-auto w-full"><WaitlistDialog product={t('products.dataMeshSync.name')} size="sm" /></div>
+            <WaitlistDialog product={t('products.dataMeshSync.name')} size="sm" className="mt-auto w-full sm:w-auto shrink-0" />
           </article>
 
           <article className="rounded-2xl border border-lime/10 p-6 bg-midnight/40 shadow-card card-hover flex flex-col h-full">
@@ -88,7 +88,7 @@ const Products: React.FC = () => {
               <li>{t('products.runbooksAi.features.1')}</li>
               <li>{t('products.runbooksAi.features.2')}</li>
             </ul>
-            <div className="mt-auto w-full"><WaitlistDialog product={t('products.runbooksAi.name')} size="sm" /></div>
+            <WaitlistDialog product={t('products.runbooksAi.name')} size="sm" className="mt-auto w-full sm:w-auto shrink-0" />
           </article>
         </div>
       </main>
