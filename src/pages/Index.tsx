@@ -7,6 +7,9 @@ import Solutions from '@/components/Solutions';
 import Process from '@/components/Process';
 import PainsSolutionsMapper from '@/components/PainsSolutionsMapper';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
+import HreflangLinks from '@/components/seo/HreflangLinks';
+import TrustStrip from '@/components/TrustStrip';
+import FinalCtaBanner from '@/components/FinalCtaBanner';
 
 const Index = () => {
   useScrollReveal();
@@ -33,11 +36,14 @@ const Index = () => {
           })}
         </script>
       </Helmet>
+      <HreflangLinks />
       <Navigation />
       <Hero />
+      <TrustStrip />
       <Solutions />
       <PainsSolutionsMapper />
       <Process />
+      <FinalCtaBanner />
       
       {/* Footer */}
       <footer className="py-16 border-t border-lime/10">

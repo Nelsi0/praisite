@@ -4,6 +4,7 @@ import { useLocation } from 'react-router-dom';
 import Navigation from '@/components/Navigation';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { Check, Clock, Cpu, BarChart3, Network } from 'lucide-react';
+import HreflangLinks from '@/components/seo/HreflangLinks';
 
 const Section: React.FC<{ title: string; children: React.ReactNode }> = ({ title, children }) => (
   <section className="rounded-2xl border border-lime/10 p-6 md:p-8 bg-midnight/40 shadow-card card-hover">
@@ -26,6 +27,7 @@ const SolutionsPage: React.FC = () => {
         <meta name="description" content="AI Automations, Integrations, Agentic Assistants, Reporting — tailored to your KPIs." />
         <link rel="canonical" href={canonical} />
       </Helmet>
+      <HreflangLinks />
       <Navigation />
       <main className="container mx-auto px-6 py-24">
         <h1 className="text-display-1 mb-10">Solutions</h1>

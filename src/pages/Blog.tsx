@@ -2,6 +2,7 @@ import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useLocation } from 'react-router-dom';
 import Navigation from '@/components/Navigation';
+import HreflangLinks from '@/components/seo/HreflangLinks';
 
 const Blog: React.FC = () => {
   const { pathname } = useLocation();
@@ -13,6 +14,7 @@ const Blog: React.FC = () => {
         <meta name="description" content="Insights on AI automations, product building, and growth." />
         <link rel="canonical" href={canonical} />
       </Helmet>
+      <HreflangLinks />
       <Navigation />
       <main className="container mx-auto px-6 py-24">
         <h1 className="text-display-1 mb-6">Blog</h1>

@@ -3,16 +3,18 @@ import { ArrowRight, Play, Cpu, Database, Cloud, Zap, Layers } from 'lucide-reac
 import { animate, inView } from 'motion';
 import MagneticButton from '@/components/MagneticButton';
 import { Button } from '@/components/ui/button';
-
+import { useI18n } from '@/i18n/i18n';
 const Hero = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-
+  const { t } = useI18n();
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // Set canvas size
     const resizeCanvas = () => {
@@ -23,17 +25,21 @@ const Hero = () => {
     resizeCanvas();
     window.addEventListener('resize', resizeCanvas);
 
+    if (prefersReduced) {
+      // Draw a single static pass
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = 'rgba(152,244,67,0.15)';
+      ctx.fillRect(0, canvas.height * 0.4, canvas.width * 0.5, 2);
+      ctx.fillRect(canvas.width * 0.2, canvas.height * 0.7, canvas.width * 0.3, 2);
+      return () => {
+        window.removeEventListener('resize', resizeCanvas);
+      };
+    }
+
     // Animation variables
     let animationId: number;
-    const dataLines: Array<{
-      x: number;
-      y: number;
-      width: number;
-      speed: number;
-      opacity: number;
-    }> = [];
+    const dataLines: Array<{ x: number; y: number; width: number; speed: number; opacity: number; }> = [];
 
-    // Create data lines
     for (let i = 0; i < 5; i++) {
       dataLines.push({
         x: -200,
@@ -44,33 +50,34 @@ const Hero = () => {
       });
     }
 
-    const animate = () => {
+    const tick = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      // Draw data flow lines
+      const parallax = (window.scrollY || 0) * 0.05;
+
       dataLines.forEach((line) => {
         ctx.save();
+        ctx.translate(0, parallax);
         const gradient = ctx.createLinearGradient(line.x, 0, line.x + line.width, 0);
         gradient.addColorStop(0, `rgba(152, 244, 67, 0)`);
         gradient.addColorStop(0.5, `rgba(152, 244, 67, ${line.opacity})`);
         gradient.addColorStop(1, `rgba(152, 244, 67, 0)`);
-        
         ctx.fillStyle = gradient;
         ctx.fillRect(line.x, line.y, line.width, 2);
-        
+        ctx.restore();
+
         // Update position
         line.x += line.speed;
         if (line.x > canvas.width) {
           line.x = -line.width;
           line.y = Math.random() * canvas.height;
         }
-        ctx.restore();
       });
 
-      animationId = requestAnimationFrame(animate);
+      animationId = requestAnimationFrame(tick);
     };
 
-    animate();
+    tick();
 
     return () => {
       window.removeEventListener('resize', resizeCanvas);
@@ -99,26 +106,23 @@ const Hero = () => {
 
           {/* Main Headline */}
           <h1 className="text-display-1 mb-6 animate-fade-in">
-            <span className="text-white">Automate.</span>{' '}
-            <span className="text-gradient-lime">Scale.</span>{' '}
-            <span className="text-white">Ship faster.</span>
+            {t('home.headline')}
           </h1>
 
           {/* Subheadline */}
           <p className="text-xl md:text-2xl text-slate mb-12 max-w-3xl mx-auto leading-relaxed animate-fade-in" style={{ animationDelay: '0.2s' }}>
-            We build AI automations, launch SaaS, and train your team to move{' '}
-            <span className="text-gradient-royal font-semibold">10× faster</span>.
+            {t('home.sub')}
           </p>
 
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center animate-fade-in" style={{ animationDelay: '0.4s' }}>
             <MagneticButton variant="primary" size="lg" className="group">
-              Book a Consult
+              {t('cta.book')}
               <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" size={18} />
             </MagneticButton>
             <Button variant="secondary" size="lg" className="group">
               <Play size={18} />
-              See Case Studies
+              {t('cta.seeCases')}
             </Button>
           </div>
 

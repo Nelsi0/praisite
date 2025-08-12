@@ -3,6 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import { useLocation } from 'react-router-dom';
 import Navigation from '@/components/Navigation';
 import CaseStudyCard from '@/components/CaseStudyCard';
+import HreflangLinks from '@/components/seo/HreflangLinks';
 
 const CaseStudies: React.FC = () => {
   const { pathname } = useLocation();
@@ -22,6 +23,7 @@ const CaseStudies: React.FC = () => {
         <meta name="description" content="Real outcomes: before/after KPIs, constraints, stacks, and solutions." />
         <link rel="canonical" href={canonical} />
       </Helmet>
+      <HreflangLinks />
       <Navigation />
       <main className="container mx-auto px-6 py-24">
         <h1 className="text-display-1 mb-6">Case Studies</h1>

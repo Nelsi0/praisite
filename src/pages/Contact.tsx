@@ -8,6 +8,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from '@/components/ui/sonner';
+import HreflangLinks from '@/components/seo/HreflangLinks';
 
 const LeadSchema = z.object({
   name: z.string().min(2),
@@ -62,6 +63,7 @@ const Contact: React.FC = () => {
         <meta name="description" content="Book a consult. Tell us about your project and KPIs." />
         <link rel="canonical" href={canonical} />
       </Helmet>
+      <HreflangLinks />
       <Navigation />
       <main className="container mx-auto px-6 py-24">
         <h1 className="text-display-1 mb-6">Contact</h1>
