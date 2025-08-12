@@ -111,6 +111,11 @@
   "pains.rows.costPerTicket": "Стоимость тикета",
   "pains.rows.timeToInsight": "Время до инсайта",
  
+  "pains.units.h_to_m": "ч→мин",
+  "pains.units.per_day": "/день",
+  "pains.units.wk_to_day": "нед→день",
+  "pains.units.currency": "$",
+  "pains.units.h": "ч",
   "blog.read": "Читать",
 
   "notFound.title": "404 — Страница не найдена",

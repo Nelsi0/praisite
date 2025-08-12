@@ -13,11 +13,11 @@ interface Row {
 }
 
 const rows: Row[] = [
-  { label: 'pains.rows.leadResponse', before: 24, after: 2, unit: 'h→m' },
-  { label: 'pains.rows.manualTasks', before: 120, after: 0, unit: '/day' },
-  { label: 'pains.rows.deployment', before: 3, after: 2, unit: 'wk→day' },
-  { label: 'pains.rows.costPerTicket', before: 12, after: 2, unit: '$' },
-  { label: 'pains.rows.timeToInsight', before: 48, after: 1, unit: 'h' },
+  { label: 'pains.rows.leadResponse', before: 24, after: 2, unit: 'pains.units.h_to_m' },
+  { label: 'pains.rows.manualTasks', before: 120, after: 0, unit: 'pains.units.per_day' },
+  { label: 'pains.rows.deployment', before: 3, after: 2, unit: 'pains.units.wk_to_day' },
+  { label: 'pains.rows.costPerTicket', before: 12, after: 2, unit: 'pains.units.currency' },
+  { label: 'pains.rows.timeToInsight', before: 48, after: 1, unit: 'pains.units.h' },
 ];
 
 const PainsSolutionsMapper: React.FC = () => {
@@ -96,7 +96,7 @@ const PainsSolutionsMapper: React.FC = () => {
                     <span data-before data-target={typeof r.before === 'number' ? String(r.before) : undefined} className="text-2xl md:text-3xl font-semibold text-slate">
                       {typeof r.before === 'number' ? r.before : r.before}
                     </span>
-                    {r.unit && <span className="text-slate/60 text-sm">{r.unit}</span>}
+                    {r.unit && <span className="text-slate/60 text-sm">{t(r.unit)}</span>}
                   </div>
                 </div>
                 <div className="col-span-6 md:col-span-4">
@@ -105,7 +105,7 @@ const PainsSolutionsMapper: React.FC = () => {
                     <span data-after data-target={typeof r.after === 'number' ? String(r.after) : undefined} className="text-2xl md:text-3xl font-semibold text-lime">
                       {typeof r.after === 'number' ? r.after : r.after}
                     </span>
-                    {r.unit && <span className="text-lime/70 text-sm">{r.unit}</span>}
+                    {r.unit && <span className="text-lime/70 text-sm">{t(r.unit)}</span>}
                   </div>
                 </div>
               </div>
