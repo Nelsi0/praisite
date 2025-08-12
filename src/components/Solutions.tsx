@@ -5,26 +5,42 @@ import { ArrowRight, Zap, Rocket, GraduationCap } from 'lucide-react';
 import { useI18n } from '@/i18n/i18n';
 
 const Solutions = () => {
+  const { t } = useI18n();
   const solutions = [
     {
       icon: Zap,
-      title: "AI Automations",
-      description: "Custom AI workflows that eliminate repetitive tasks and accelerate your business operations.",
-      features: ["Process Automation", "Data Integration", "Custom AI Models", "ROI Tracking"],
+      title: t('solutions.cards.ai.title'),
+      description: t('solutions.cards.ai.desc'),
+      features: [
+        t('solutions.cards.ai.features.0'),
+        t('solutions.cards.ai.features.1'),
+        t('solutions.cards.ai.features.2'),
+        t('solutions.cards.ai.features.3'),
+      ],
       gradient: "from-lime/10 to-lime/5"
     },
     {
       icon: Rocket,
-      title: "SaaS Products",
-      description: "End-to-end SaaS development from MVP to scale, built with modern tech and best practices.",
-      features: ["MVP Development", "Cloud Architecture", "User Analytics", "Growth Optimization"],
+      title: t('solutions.cards.saas.title'),
+      description: t('solutions.cards.saas.desc'),
+      features: [
+        t('solutions.cards.saas.features.0'),
+        t('solutions.cards.saas.features.1'),
+        t('solutions.cards.saas.features.2'),
+        t('solutions.cards.saas.features.3'),
+      ],
       gradient: "from-royal/10 to-royal/5"
     },
     {
       icon: GraduationCap,
-      title: "Academy",
-      description: "Upskill your team with hands-on training in AI, automation, and modern development practices.",
-      features: ["Team Training", "Custom Workshops", "Certification Programs", "Ongoing Support"],
+      title: t('solutions.cards.academy.title'),
+      description: t('solutions.cards.academy.desc'),
+      features: [
+        t('solutions.cards.academy.features.0'),
+        t('solutions.cards.academy.features.1'),
+        t('solutions.cards.academy.features.2'),
+        t('solutions.cards.academy.features.3'),
+      ],
       gradient: "from-slate/10 to-slate/5"
     }
   ];
@@ -39,10 +55,10 @@ const Solutions = () => {
             <div className="text-lime text-xl">]</div>
           </div>
           <h2 className="text-display-2 mb-6">
-            {useI18n().t('solutions.title')}
+            {t('solutions.title')}
           </h2>
           <p className="text-xl text-slate max-w-2xl mx-auto">
-            {useI18n().t('solutions.subtitle')}
+            {t('solutions.subtitle')}
           </p>
         </div>
 
@@ -72,7 +88,7 @@ const Solutions = () => {
               </ul>
 
               <Button variant="secondary" className="w-full group">
-                Learn More
+                {t('cta.learnMore')}
                 <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
               </Button>
 
@@ -85,7 +101,7 @@ const Solutions = () => {
         {/* CTA */}
         <div className="text-center">
           <MagneticButton variant="primary" size="lg" className="group">
-            Discuss Your Project
+            {t('cta.discussProject')}
             <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" size={18} />
           </MagneticButton>
         </div>
