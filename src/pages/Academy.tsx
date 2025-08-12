@@ -30,7 +30,7 @@ const Academy: React.FC = () => {
       <main id="main-content" className="container mx-auto px-6 py-24">
         <header className="mb-10">
           <h1 className="text-display-1 mb-3">{t('nav.academy')}</h1>
-          <p className="text-slate max-w-3xl">Courses and workshops focused on building with AI, automation, and product velocity.</p>
+          <p className="text-slate max-w-3xl">{t('academy.subtitle')}</p>
         </header>
         <section aria-labelledby="courses">
           <h2 id="courses" className="text-display-3 mb-6">Courses</h2>
