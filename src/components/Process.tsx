@@ -54,9 +54,6 @@ const Process = () => {
         </div>
 
         <div className="relative">
-          {/* Connection Lines */}
-          <div className="hidden lg:block absolute top-20 left-0 w-full h-0.5 bg-gradient-to-r from-transparent via-lime/20 to-transparent"></div>
-          
           <div className="grid lg:grid-cols-5 gap-8">
             {steps.map((step, index) => (
               <div key={index} data-reveal="up" data-reveal-delay={`${index * 100}`} className="relative group">
