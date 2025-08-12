@@ -57,7 +57,7 @@ const PainsSolutionsMapper: React.FC = () => {
           } as any);
         }
 
-        return (s?: any) => s && s();
+        return undefined;
       }, { margin: '-20% 0px -20% 0px' } as any);
 
       stops.push(() => stop && (stop as any)());

@@ -22,7 +22,7 @@ const CaseStudyCard: React.FC<CaseStudyCardProps> = ({ title, subtitle, kpi }) =
       // Reveal on scroll
       const stop = inView(el, () => {
         animate(el, { opacity: [0, 1], transform: 'scale(1)' } as any, { duration: 0.5 });
-        return (s?: any) => s && s();
+        return undefined;
       });
 
       // Hover tilt

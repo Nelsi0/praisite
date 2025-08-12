@@ -31,8 +31,8 @@ export function useScrollReveal() {
           { opacity: [0, 1], transform: 'translate(0,0)' } as any,
           { duration: 0.5, delay: delay / 1000 }
         );
-        // run once
-        return (stopInner?: any) => stopInner && stopInner();
+        // run once: no exit handler needed
+        return undefined;
       });
 
       cleanupFns.push(() => stop && (stop as any)());

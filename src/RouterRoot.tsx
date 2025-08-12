@@ -3,6 +3,7 @@ import { Helmet, HelmetProvider } from 'react-helmet-async';
 import { Routes, Route, Navigate, Outlet } from 'react-router-dom';
 import { I18nProvider } from '@/i18n/i18n';
 import SeoBreadcrumbs from '@/components/SeoBreadcrumbs';
+import HreflangLinks from '@/components/seo/HreflangLinks';
 import Index from '@/pages/Index';
 import About from '@/pages/About';
 import SolutionsPage from '@/pages/SolutionsPage';
@@ -17,6 +18,7 @@ const LangLayout: React.FC = () => {
   return (
     <I18nProvider>
       <>
+        <HreflangLinks />
         {/* Global breadcrumbs JSON-LD for current path */}
         <SeoBreadcrumbs />
         <Outlet />
