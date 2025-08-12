@@ -1,10 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Menu, X } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { useI18n } from '@/i18n/i18n';
+import LanguageSwitcher from '@/components/LanguageSwitcher';
 
 const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const { basePath, t } = useI18n();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -22,42 +26,45 @@ const Navigation = () => {
       <div className="container mx-auto px-6">
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
-          <div className="flex items-center space-x-2">
+          <Link to={basePath('/')} className="flex items-center space-x-2">
             <div className="text-lime text-2xl font-bold">[</div>
             <span className="text-white text-xl font-bold tracking-tight">PRAI</span>
             <span className="text-slate text-xl font-bold tracking-tight">TECH</span>
             <div className="text-lime text-2xl font-bold">]</div>
-          </div>
+          </Link>
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
-            <a href="#solutions" className="text-white hover:text-lime transition-colors duration-200 relative group">
-              Solutions
+            <Link to={basePath('/solutions')} className="text-white hover:text-lime transition-colors duration-200 relative group">
+              {t('nav.solutions')}
               <div className="absolute -bottom-1 left-0 w-0 h-0.5 bg-lime transition-all duration-300 group-hover:w-full"></div>
-            </a>
-            <a href="#products" className="text-white hover:text-lime transition-colors duration-200 relative group">
-              Products
+            </Link>
+            <Link to={basePath('/products')} className="text-white hover:text-lime transition-colors duration-200 relative group">
+              {t('nav.products')}
               <div className="absolute -bottom-1 left-0 w-0 h-0.5 bg-lime transition-all duration-300 group-hover:w-full"></div>
-            </a>
-            <a href="#case-studies" className="text-white hover:text-lime transition-colors duration-200 relative group">
-              Case Studies
+            </Link>
+            <Link to={basePath('/case-studies')} className="text-white hover:text-lime transition-colors duration-200 relative group">
+              {t('nav.caseStudies')}
               <div className="absolute -bottom-1 left-0 w-0 h-0.5 bg-lime transition-all duration-300 group-hover:w-full"></div>
-            </a>
-            <a href="#academy" className="text-white hover:text-lime transition-colors duration-200 relative group">
-              Academy
+            </Link>
+            <Link to={basePath('/academy')} className="text-white hover:text-lime transition-colors duration-200 relative group">
+              {t('nav.academy')}
               <div className="absolute -bottom-1 left-0 w-0 h-0.5 bg-lime transition-all duration-300 group-hover:w-full"></div>
-            </a>
-            <a href="#blog" className="text-white hover:text-lime transition-colors duration-200 relative group">
-              Blog
+            </Link>
+            <Link to={basePath('/blog')} className="text-white hover:text-lime transition-colors duration-200 relative group">
+              {t('nav.blog')}
               <div className="absolute -bottom-1 left-0 w-0 h-0.5 bg-lime transition-all duration-300 group-hover:w-full"></div>
-            </a>
+            </Link>
           </div>
 
-          {/* CTA Button */}
-          <div className="hidden md:block">
-            <Button variant="primary" size="default">
-              Book a Consult
-            </Button>
+          <div className="hidden md:flex items-center space-x-4">
+            <LanguageSwitcher />
+            {/* CTA Button */}
+            <Link to={basePath('/contact')}>
+              <Button variant="primary" size="default">
+                {t('cta.book')}
+              </Button>
+            </Link>
           </div>
 
           {/* Mobile Menu Toggle */}
@@ -73,15 +80,18 @@ const Navigation = () => {
         {isOpen && (
           <div className="md:hidden absolute top-20 left-0 w-full bg-midnight/95 backdrop-blur-md border-b border-lime/10">
             <div className="px-6 py-6 space-y-6">
-              <a href="#solutions" className="block text-white hover:text-lime transition-colors">Solutions</a>
-              <a href="#products" className="block text-white hover:text-lime transition-colors">Products</a>
-              <a href="#case-studies" className="block text-white hover:text-lime transition-colors">Case Studies</a>
-              <a href="#academy" className="block text-white hover:text-lime transition-colors">Academy</a>
-              <a href="#blog" className="block text-white hover:text-lime transition-colors">Blog</a>
-              <div className="pt-4">
-                <Button variant="primary" size="default" className="w-full">
-                  Book a Consult
-                </Button>
+              <Link to={basePath('/solutions')} className="block text-white hover:text-lime transition-colors" onClick={() => setIsOpen(false)}>{t('nav.solutions')}</Link>
+              <Link to={basePath('/products')} className="block text-white hover:text-lime transition-colors" onClick={() => setIsOpen(false)}>{t('nav.products')}</Link>
+              <Link to={basePath('/case-studies')} className="block text-white hover:text-lime transition-colors" onClick={() => setIsOpen(false)}>{t('nav.caseStudies')}</Link>
+              <Link to={basePath('/academy')} className="block text-white hover:text-lime transition-colors" onClick={() => setIsOpen(false)}>{t('nav.academy')}</Link>
+              <Link to={basePath('/blog')} className="block text-white hover:text-lime transition-colors" onClick={() => setIsOpen(false)}>{t('nav.blog')}</Link>
+              <div className="pt-4 flex items-center justify-between">
+                <LanguageSwitcher />
+                <Link to={basePath('/contact')} className="w-1/2" onClick={() => setIsOpen(false)}>
+                  <Button variant="primary" size="default" className="w-full">
+                    {t('cta.book')}
+                  </Button>
+                </Link>
               </div>
             </div>
           </div>
