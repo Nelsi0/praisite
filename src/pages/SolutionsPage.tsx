@@ -7,6 +7,7 @@ import { Check, Clock, Cpu, BarChart3, Network } from 'lucide-react';
 import HreflangLinks from '@/components/seo/HreflangLinks';
 import { useI18n } from '@/i18n/i18n';
 import MagneticButton from '@/components/MagneticButton';
+import { useSpotlight } from '@/hooks/useSpotlight';
 
 const Section: React.FC<{ title: string; children: React.ReactNode }> = ({ title, children }) => (
   <section className="rounded-2xl border border-lime/10 p-6 md:p-8 bg-midnight/40 shadow-card card-hover">
@@ -127,6 +128,7 @@ const SolutionsPage: React.FC = () => {
     timeline: raw.timeline.map((key) => t(key)),
     stack: raw.stack.map((key) => t(key)),
   };
+  const onMouseMove = useSpotlight();
   return (
     <>
       <Helmet>
@@ -145,7 +147,8 @@ const SolutionsPage: React.FC = () => {
       </Helmet>
       <HreflangLinks />
       <Navigation />
-      <main id="main-content" className="container mx-auto px-6 py-24">
+      <main id="main-content" className="container mx-auto px-6 py-24 relative" onMouseMove={onMouseMove}>
+        <div className="spotlight-overlay" aria-hidden />
         <h1 className="text-display-1 mb-10">{t('nav.solutions')}</h1>
 
         <Tabs value={tab} onValueChange={(v) => setTab(v as TabKey)} className="w-full">
