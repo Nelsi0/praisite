@@ -82,6 +82,13 @@
   "waitlist.success": "Готово! Ми повідомимо вас.",
   "waitlist.error": "Не вдалося надіслати. Спробуйте пізніше.",
 
+  "showcase.title": "Що можливо з AI‑автоматизаціями",
+  "showcase.subtitle": "Коротке відео з результатами та прикладами процесів.",
+  "showcase.links.cases": "Кейси",
+  "showcase.links.products": "Продукти",
+  "showcase.links.blog": "Блог",
+  "showcase.video.alt": "Промо‑відео про AI‑автоматизації та SaaS‑продукти",
+
   "pains.title": "Від тертя до потоку",
   "pains.badge": "ДО → ПІСЛЯ",
   "pains.before": "До",

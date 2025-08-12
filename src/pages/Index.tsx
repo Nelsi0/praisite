@@ -10,9 +10,7 @@ import { useScrollReveal } from '@/hooks/useScrollReveal';
 import HreflangLinks from '@/components/seo/HreflangLinks';
 import TrustStrip from '@/components/TrustStrip';
 import FinalCtaBanner from '@/components/FinalCtaBanner';
-import CaseStudiesPreview from '@/components/home/CaseStudiesPreview';
-import ProductsTeaser from '@/components/home/ProductsTeaser';
-import BlogTeaser from '@/components/home/BlogTeaser';
+import Showcase from '@/components/home/Showcase';
 import { useI18n } from '@/i18n/i18n';
 
 const Index = () => {
@@ -57,9 +55,7 @@ const Index = () => {
         <TrustStrip />
         <Solutions />
         <PainsSolutionsMapper />
-        <CaseStudiesPreview />
-        <ProductsTeaser />
-        <BlogTeaser />
+        <Showcase />
         <Process />
         <FinalCtaBanner />
       </main>

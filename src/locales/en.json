@@ -83,6 +83,13 @@
   "waitlist.success": "Thanks! We’ll notify you.",
   "waitlist.error": "Couldn’t submit. Please try again.",
 
+  "showcase.title": "See what's possible with AI automations",
+  "showcase.subtitle": "A quick video overview of outcomes and workflows.",
+  "showcase.links.cases": "Case Studies",
+  "showcase.links.products": "Products",
+  "showcase.links.blog": "Blog",
+  "showcase.video.alt": "Showcase video of AI automations and SaaS products",
+
   "status.live": "Live",
   "status.beta": "Beta",
   "status.indev": "In‑dev",

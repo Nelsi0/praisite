@@ -82,6 +82,13 @@
   "waitlist.success": "Готово! Мы уведомим вас.",
   "waitlist.error": "Не удалось отправить. Попробуйте позже.",
 
+  "showcase.title": "Что может AI‑автоматизация для вашего бизнеса",
+  "showcase.subtitle": "Короткое видео с результатами и примерами процессов.",
+  "showcase.links.cases": "Кейсы",
+  "showcase.links.products": "Продукты",
+  "showcase.links.blog": "Блог",
+  "showcase.video.alt": "Промо‑видео об AI‑автоматизациях и SaaS‑продуктах",
+
   "pains.title": "От трения к потоку",
   "pains.badge": "ДО → ПОСЛЕ",
   "pains.before": "До",
