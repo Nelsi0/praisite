@@ -45,8 +45,8 @@ const AcademyEnrollForm: React.FC<AcademyEnrollFormProps> = ({ course, onSuccess
       email: "",
       phone: "",
       experience_level: undefined,
-      background: "",
-      goals: "",
+      background: undefined,
+      goals: undefined,
       availability: undefined,
       quiz: "",
       consent: false,
@@ -63,11 +63,15 @@ const AcademyEnrollForm: React.FC<AcademyEnrollFormProps> = ({ course, onSuccess
   ], [t]);
 
   const next = async () => {
-    if (step === 0) {
-      const valid = await form.trigger(["name", "email", "consent"]);
-      if (!valid) return;
+    try {
+      if (step === 0) {
+        const valid = await form.trigger(["name", "email", "consent"], { shouldFocus: true });
+        if (!valid) return;
+      }
+      setStep((s) => Math.min(s + 1, steps.length - 1));
+    } catch (err) {
+      console.error("Validation error:", err);
     }
-    setStep((s) => Math.min(s + 1, steps.length - 1));
   };
 
   const back = () => setStep((s) => Math.max(s - 1, 0));
@@ -166,10 +170,18 @@ const AcademyEnrollForm: React.FC<AcademyEnrollFormProps> = ({ course, onSuccess
                 name="consent"
                 render={({ field }) => (
                   <FormItem className="md:col-span-2">
-                    <div className="flex items-center gap-3">
-                      <input id="consent" type="checkbox" className="h-4 w-4" checked={field.value} onChange={field.onChange} />
-                      <label htmlFor="consent" className="text-sm">{t("academy.enroll.labels.consent")}</label>
-                    </div>
+                      <div className="flex items-center gap-3">
+                        <input
+                          id="consent"
+                          type="checkbox"
+                          className="h-4 w-4"
+                          checked={field.value}
+                          onChange={(e) => field.onChange((e.target as HTMLInputElement).checked)}
+                          name={field.name}
+                          ref={field.ref}
+                        />
+                        <label htmlFor="consent" className="text-sm">{t("academy.enroll.labels.consent")}</label>
+                      </div>
                     <FormMessage />
                   </FormItem>
                 )}
