@@ -3,9 +3,11 @@ import { Button } from '@/components/ui/button';
 import MagneticButton from '@/components/MagneticButton';
 import { ArrowRight, Zap, Rocket, GraduationCap } from 'lucide-react';
 import { useI18n } from '@/i18n/i18n';
+import { useBookingDialog } from '@/components/BookingDialogProvider';
 
 const Solutions = () => {
   const { t } = useI18n();
+  const booking = useBookingDialog();
   const solutions = [
     {
       icon: Zap,
@@ -100,7 +102,7 @@ const Solutions = () => {
 
         {/* CTA */}
         <div className="text-center">
-          <MagneticButton variant="primary" size="lg" className="group">
+          <MagneticButton onClick={booking.open} variant="primary" size="lg" className="group">
             {t('cta.discussProject')}
             <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" size={18} />
           </MagneticButton>
