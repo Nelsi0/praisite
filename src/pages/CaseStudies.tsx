@@ -19,9 +19,9 @@ const CaseStudies: React.FC = () => {
     { title: t('cases.revOps.title'), subtitle: t('cases.revOps.subtitle'), kpi: t('cases.revOps.kpi'), slug: 'rev-ops' },
     { title: t('cases.npsInsights.title'), subtitle: t('cases.npsInsights.subtitle'), kpi: t('cases.npsInsights.kpi'), slug: 'nps-insights' },
   ];
-  const categories = ['All', ...Array.from(new Set(cases.map(c => c.subtitle)))];
-  const [filter, setFilter] = React.useState<string>('All');
-  const visible = filter === 'All' ? cases : cases.filter(c => c.subtitle === filter);
+  const categories = [t('filters.all'), ...Array.from(new Set(cases.map(c => c.subtitle)))]
+  const [filter, setFilter] = React.useState<string>(t('filters.all'))
+  const visible = filter === t('filters.all') ? cases : cases.filter(c => c.subtitle === filter)
   return (
     <>
       <Helmet>

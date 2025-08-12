@@ -105,6 +105,7 @@
   "status.live": "Live",
   "status.beta": "Beta",
   "status.indev": "In‑dev",
+  "filters.all": "All",
 
   "products.meta.description": "SaaS products: Live, Beta, In‑dev — join waitlists and get early access.",
   "products.opsCopilot.name": "Ops Copilot",
