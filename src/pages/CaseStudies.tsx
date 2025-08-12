@@ -4,6 +4,7 @@ import { useLocation } from 'react-router-dom';
 import Navigation from '@/components/Navigation';
 import CaseStudyCard from '@/components/CaseStudyCard';
 import HreflangLinks from '@/components/seo/HreflangLinks';
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 const CaseStudies: React.FC = () => {
   const { pathname } = useLocation();
@@ -16,6 +17,9 @@ const CaseStudies: React.FC = () => {
     { title: 'RevOps Dashboards', subtitle: 'E-commerce', kpi: '↑ +18% LTV' },
     { title: 'NPS Insights', subtitle: 'EdTech', kpi: '↓ -60% churn risk' },
   ];
+  const categories = ['All', ...Array.from(new Set(cases.map(c => c.subtitle)))];
+  const [filter, setFilter] = React.useState<string>('All');
+  const visible = filter === 'All' ? cases : cases.filter(c => c.subtitle === filter);
   return (
     <>
       <Helmet>
@@ -28,8 +32,19 @@ const CaseStudies: React.FC = () => {
       <main id="main-content" className="container mx-auto px-6 py-24">
         <h1 className="text-display-1 mb-6">Case Studies</h1>
         <p className="text-slate max-w-3xl">Before/after KPIs, constraints, stacks, and solutions.</p>
+        <div className="mt-6">
+          <Tabs value={filter} onValueChange={setFilter}>
+            <TabsList className="bg-midnight/60 border border-lime/10 rounded-2xl p-1 flex flex-wrap gap-2">
+              {categories.map((cat) => (
+                <TabsTrigger key={cat} value={cat} className="rounded-xl data-[state=active]:bg-primary data-[state=active]:text-primary-foreground text-sm">
+                  {cat}
+                </TabsTrigger>
+              ))}
+            </TabsList>
+          </Tabs>
+        </div>
         <div className="grid md:grid-cols-3 gap-6 mt-10">
-          {cases.map((c, i) => (
+          {visible.map((c, i) => (
             <CaseStudyCard key={i} title={c.title} subtitle={c.subtitle} kpi={c.kpi} />
           ))}
         </div>

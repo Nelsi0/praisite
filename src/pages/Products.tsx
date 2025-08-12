@@ -14,6 +14,17 @@ const Products: React.FC = () => {
         <title>PRAI Tech — Products</title>
         <meta name="description" content="SaaS products: Live, Beta, In‑dev — join waitlists and get early access." />
         <link rel="canonical" href={canonical} />
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, item: { "@type": "SoftwareApplication", name: "Ops Copilot", applicationCategory: "BusinessApplication", operatingSystem: "Web", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } } },
+              { "@type": "ListItem", position: 2, item: { "@type": "SoftwareApplication", name: "Data Mesh Sync", applicationCategory: "BusinessApplication", operatingSystem: "Web" } },
+              { "@type": "ListItem", position: 3, item: { "@type": "SoftwareApplication", name: "Runbooks AI", applicationCategory: "BusinessApplication", operatingSystem: "Web" } }
+            ]
+          })}
+        </script>
       </Helmet>
       <HreflangLinks />
       <Navigation />

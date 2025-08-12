@@ -2,6 +2,7 @@ import React from 'react';
 import { Badge } from '@/components/ui/badge';
 import { Link } from 'react-router-dom';
 import { useI18n } from '@/i18n/i18n';
+import WaitlistForm from '@/components/WaitlistForm';
 
 const products = [
   { name: 'Ops Copilot', status: 'Live', desc: 'Agentic triage, approvals, analytics', cta: 'Open' },
@@ -29,7 +30,11 @@ const ProductsTeaser: React.FC = () => {
                 <Badge variant="secondary">{p.status}</Badge>
               </div>
               <p className="text-slate mb-4">{p.desc}</p>
-              <span className="text-royal hover:underline text-sm">{p.cta}</span>
+              {p.status === 'Live' ? (
+                <Link to={basePath('/products')} className="story-link text-royal">Open</Link>
+              ) : (
+                <WaitlistForm product={p.name} compact />
+              )}
             </article>
           ))}
         </div>
