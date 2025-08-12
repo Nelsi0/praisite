@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowRight, Play, Cpu, Database, Cloud, Zap, Layers } from 'lucide-react';
+import { ArrowRight, Play, Cpu, Database, Cloud, Zap, Layers, Send } from 'lucide-react';
 import { animate, inView } from 'motion';
 import MagneticButton from '@/components/MagneticButton';
 import { Button } from '@/components/ui/button';
@@ -13,14 +13,56 @@ const Hero = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const { t } = useI18n();
   const [open, setOpen] = useState(false);
+  const [animating, setAnimating] = useState(false);
+  const dialogContentRef = useRef<HTMLDivElement | null>(null);
+  const planeRef = useRef<HTMLDivElement | null>(null);
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (animating) return;
+    setAnimating(true);
+
+    if (dialogContentRef.current) {
+      await animate(
+        dialogContentRef.current,
+        { scale: 0.92, borderRadius: '16px' } as any,
+        { duration: 0.25 }
+      ).finished;
+    }
+
+    if (planeRef.current) {
+      planeRef.current.style.opacity = '1';
+      await animate(
+        planeRef.current,
+        {
+          translateX: ['0px', '320px'],
+          translateY: ['0px', '-220px'],
+          scale: [0.8, 0.9],
+          rotate: ['-8deg', '-15deg'],
+          opacity: [1, 0],
+        } as any,
+        { duration: 0.7 }
+      ).finished;
+    }
+
     toast({
       title: t('cta.book'),
       description: 'Спасибо! Мы свяжемся с вами в ближайшее время.',
     });
     setOpen(false);
+
+    // Reset styles
+    requestAnimationFrame(() => {
+      if (dialogContentRef.current) {
+        (dialogContentRef.current as any).style.transform = '';
+        (dialogContentRef.current as any).style.borderRadius = '';
+      }
+      if (planeRef.current) {
+        planeRef.current.style.opacity = '0';
+        (planeRef.current as any).style.transform = '';
+      }
+      setAnimating(false);
+    });
   };
 
   useEffect(() => {
@@ -139,11 +181,15 @@ const Hero = () => {
                   <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" size={18} />
                 </MagneticButton>
               </DialogTrigger>
-              <DialogContent aria-labelledby="booking-title">
+              <DialogContent ref={dialogContentRef} className={`relative ${animating ? 'pointer-events-none' : ''}`} aria-labelledby="booking-title">
                 <DialogHeader>
                   <DialogTitle id="booking-title">{t('cta.book')}</DialogTitle>
-                  {/* <DialogDescription>{t('home.sub')}</DialogDescription> */}
                 </DialogHeader>
+                {animating && (
+                  <div ref={planeRef} className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-50 opacity-0">
+                    <Send className="w-10 h-10 text-lime" />
+                  </div>
+                )}
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div className="grid gap-2">
                     <Label htmlFor="name">Имя</Label>
@@ -163,9 +209,9 @@ const Hero = () => {
                   </div>
                   <DialogFooter>
                     <DialogClose asChild>
-                      <Button type="button" variant="secondary">Отмена</Button>
+                      <Button type="button" variant="secondary" disabled={animating}>Отмена</Button>
                     </DialogClose>
-                    <Button type="submit" variant="primary">Отправить</Button>
+                    <Button type="submit" variant="primary" disabled={animating}>Отправить</Button>
                   </DialogFooter>
                 </form>
               </DialogContent>
