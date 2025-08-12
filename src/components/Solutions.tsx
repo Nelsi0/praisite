@@ -90,7 +90,7 @@ const Solutions = () => {
                 ))}
               </ul>
 
-              <Button asChild variant="secondary" className="w-full mt-auto group">
+              <Button asChild variant="secondary" className="w-full mt-auto group btn-hover-fill-lime">
                 <Link to={index === 0 ? basePath('/solutions') : index === 1 ? basePath('/products') : basePath('/academy')}>
                   {t('cta.learnMore')}
                   <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
@@ -98,7 +98,7 @@ const Solutions = () => {
               </Button>
 
               {/* Subtle glow effect */}
-              <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-lime-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+              <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-lime-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
             </div>
           ))}
         </div>
