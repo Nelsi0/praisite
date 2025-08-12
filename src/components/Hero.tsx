@@ -181,39 +181,42 @@ const Hero = () => {
                   <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" size={18} />
                 </MagneticButton>
               </DialogTrigger>
-              <DialogContent ref={dialogContentRef} className={`relative ${animating ? 'pointer-events-none' : ''}`} aria-labelledby="booking-title">
+              <DialogContent ref={dialogContentRef} className={`${animating ? 'pointer-events-none' : ''}`} aria-labelledby="booking-title">
                 <DialogHeader>
                   <DialogTitle id="booking-title">{t('cta.book')}</DialogTitle>
+                  <DialogDescription>Заполните форму, и мы свяжемся с вами.</DialogDescription>
                 </DialogHeader>
-                {animating && (
-                  <div ref={planeRef} className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-50 opacity-0">
-                    <Send className="w-10 h-10 text-lime" />
-                  </div>
-                )}
-                <form onSubmit={handleSubmit} className="space-y-4">
-                  <div className="grid gap-2">
-                    <Label htmlFor="name">Имя</Label>
-                    <Input id="name" name="name" required placeholder="Ваше имя" />
-                  </div>
-                  <div className="grid gap-2">
-                    <Label htmlFor="email">Email</Label>
-                    <Input id="email" name="email" type="email" required placeholder="you@example.com" />
-                  </div>
-                  <div className="grid gap-2">
-                    <Label htmlFor="company">Компания</Label>
-                    <Input id="company" name="company" placeholder="Название компании" />
-                  </div>
-                  <div className="grid gap-2">
-                    <Label htmlFor="details">Детали</Label>
-                    <Textarea id="details" name="details" rows={4} placeholder="Опишите ваш запрос" />
-                  </div>
-                  <DialogFooter>
-                    <DialogClose asChild>
-                      <Button type="button" variant="secondary" disabled={animating}>Отмена</Button>
-                    </DialogClose>
-                    <Button type="submit" variant="primary" disabled={animating}>Отправить</Button>
-                  </DialogFooter>
-                </form>
+                <div className="relative">
+                  {animating && (
+                    <div ref={planeRef} className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-50 opacity-0">
+                      <Send className="w-10 h-10 text-lime" />
+                    </div>
+                  )}
+                  <form onSubmit={handleSubmit} className="space-y-4">
+                    <div className="grid gap-2">
+                      <Label htmlFor="name">Имя</Label>
+                      <Input id="name" name="name" required placeholder="Ваше имя" />
+                    </div>
+                    <div className="grid gap-2">
+                      <Label htmlFor="email">Email</Label>
+                      <Input id="email" name="email" type="email" required placeholder="you@example.com" />
+                    </div>
+                    <div className="grid gap-2">
+                      <Label htmlFor="company">Компания</Label>
+                      <Input id="company" name="company" placeholder="Название компании" />
+                    </div>
+                    <div className="grid gap-2">
+                      <Label htmlFor="details">Детали</Label>
+                      <Textarea id="details" name="details" rows={4} placeholder="Опишите ваш запрос" />
+                    </div>
+                    <DialogFooter>
+                      <DialogClose asChild>
+                        <Button type="button" variant="secondary" disabled={animating}>Отмена</Button>
+                      </DialogClose>
+                      <Button type="submit" variant="primary" disabled={animating}>Отправить</Button>
+                    </DialogFooter>
+                  </form>
+                </div>
               </DialogContent>
             </Dialog>
             <Button variant="secondary" size="lg" className="group">
