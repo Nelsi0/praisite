@@ -56,7 +56,7 @@ const Products: React.FC = () => {
               <li>{t('products.opsCopilot.features.1')}</li>
               <li>{t('products.opsCopilot.features.2')}</li>
             </ul>
-            <Button asChild variant="royal" className="mt-auto w-full">
+            <Button asChild variant="royal" size="sm" className="mt-auto w-full sm:w-auto shrink-0">
               <a href="#" aria-label={`${t('cta.open')} ${t('products.opsCopilot.name')}`}>{t('cta.open')}</a>
             </Button>
           </article>
