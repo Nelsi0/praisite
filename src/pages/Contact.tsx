@@ -6,6 +6,8 @@ import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Button } from '@/components/ui/button';
+import { supabase } from '@/integrations/supabase/client';
+import { toast } from '@/components/ui/sonner';
 
 const LeadSchema = z.object({
   name: z.string().min(2),
@@ -26,9 +28,31 @@ const Contact: React.FC = () => {
   });
 
   const onSubmit = async (values: LeadValues) => {
-    console.log('Lead submit (stub until Supabase connected):', values);
-    alert('Thanks! We\'ll get back to you shortly.');
-    reset();
+    try {
+      const searchParams = new URLSearchParams(window.location.search);
+      const payload = {
+        name: values.name,
+        email: values.email,
+        company: values.company ?? null,
+        phone: values.phone ?? null,
+        message: values.message,
+        source: 'website_contact',
+        utm_source: searchParams.get('utm_source'),
+        utm_medium: searchParams.get('utm_medium'),
+        utm_campaign: searchParams.get('utm_campaign'),
+        utm_term: searchParams.get('utm_term'),
+        utm_content: searchParams.get('utm_content'),
+      } as const;
+
+      const { error } = await supabase.from('crm_leads').insert([payload]);
+      if (error) throw error;
+
+      toast.success("Thanks! We'll get back to you shortly.");
+      reset();
+    } catch (err) {
+      console.error('Lead submit error:', err);
+      toast.error('Submission failed. Please try again.');
+    }
   };
 
   return (

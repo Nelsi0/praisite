@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- English -->
+  <url><loc>https://prai.tech/en</loc></url>
+  <url><loc>https://prai.tech/en/about</loc></url>
+  <url><loc>https://prai.tech/en/solutions</loc></url>
+  <url><loc>https://prai.tech/en/products</loc></url>
+  <url><loc>https://prai.tech/en/case-studies</loc></url>
+  <url><loc>https://prai.tech/en/blog</loc></url>
+  <url><loc>https://prai.tech/en/academy</loc></url>
+  <url><loc>https://prai.tech/en/contact</loc></url>
+
+  <!-- Russian -->
+  <url><loc>https://prai.tech/ru</loc></url>
+  <url><loc>https://prai.tech/ru/about</loc></url>
+  <url><loc>https://prai.tech/ru/solutions</loc></url>
+  <url><loc>https://prai.tech/ru/products</loc></url>
+  <url><loc>https://prai.tech/ru/case-studies</loc></url>
+  <url><loc>https://prai.tech/ru/blog</loc></url>
+  <url><loc>https://prai.tech/ru/academy</loc></url>
+  <url><loc>https://prai.tech/ru/contact</loc></url>
+
+  <!-- Ukrainian -->
+  <url><loc>https://prai.tech/ua</loc></url>
+  <url><loc>https://prai.tech/ua/about</loc></url>
+  <url><loc>https://prai.tech/ua/solutions</loc></url>
+  <url><loc>https://prai.tech/ua/products</loc></url>
+  <url><loc>https://prai.tech/ua/case-studies</loc></url>
+  <url><loc>https://prai.tech/ua/blog</loc></url>
+  <url><loc>https://prai.tech/ua/academy</loc></url>
+  <url><loc>https://prai.tech/ua/contact</loc></url>
+</urlset>

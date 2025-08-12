@@ -18,6 +18,20 @@ const Index = () => {
         <title>PRAI Tech — Automate. Scale. Ship faster.</title>
         <meta name="description" content="We build AI automations, launch SaaS, and train your team to move 10× faster." />
         <link rel="canonical" href={canonical} />
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            name: "PRAI Tech",
+            url: "https://prai.tech",
+            logo: "https://prai.tech/favicon.ico",
+            sameAs: [
+              "https://twitter.com/",
+              "https://www.linkedin.com/",
+              "https://github.com/"
+            ]
+          })}
+        </script>
       </Helmet>
       <Navigation />
       <Hero />
