@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowRight, Play, Cpu, Database, Cloud, Zap, Layers, Send } from 'lucide-react';
-import { animate, inView } from 'motion';
+import { ArrowRight, Play, Cpu, Database, Cloud, Zap, Layers } from 'lucide-react';
+import { animate } from 'motion';
 import MagneticButton from '@/components/MagneticButton';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -15,35 +15,136 @@ const Hero = () => {
   const [open, setOpen] = useState(false);
   const [animating, setAnimating] = useState(false);
   const dialogContentRef = useRef<HTMLDivElement | null>(null);
-  const planeRef = useRef<HTMLDivElement | null>(null);
+  
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (animating) return;
     setAnimating(true);
 
-    if (dialogContentRef.current) {
-      await animate(
-        dialogContentRef.current,
-        { scale: 0.92, borderRadius: '16px' } as any,
-        { duration: 0.25 }
-      ).finished;
+    const content = dialogContentRef.current;
+    if (!content) {
+      setAnimating(false);
+      return;
     }
 
-    if (planeRef.current) {
-      planeRef.current.style.opacity = '1';
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReduced) {
       await animate(
-        planeRef.current,
-        {
-          translateX: ['0px', '320px'],
-          translateY: ['0px', '-220px'],
-          scale: [0.8, 0.9],
-          rotate: ['-8deg', '-15deg'],
-          opacity: [1, 0],
-        } as any,
-        { duration: 0.7 }
+        content,
+        { scale: 0.95, opacity: [1, 0] } as any,
+        { duration: 0.2 }
       ).finished;
+
+      toast({
+        title: t('cta.book'),
+        description: 'Спасибо! Мы свяжемся с вами в ближайшее время.',
+      });
+      setOpen(false);
+      requestAnimationFrame(() => {
+        (content as any).style.transform = '';
+        setAnimating(false);
+      });
+      return;
     }
+
+    // Press effect
+    await animate(content, { scale: 0.97 } as any, { duration: 0.15 }).finished;
+
+    // Measure and prepare ghost
+    const rect = content.getBoundingClientRect();
+    const cs = window.getComputedStyle(content);
+
+    // Hide real dialog content while animating
+    (content as any).style.opacity = '0';
+
+    // Trail layer
+    const trailLayer = document.createElement('div');
+    Object.assign(trailLayer.style, {
+      position: 'fixed', left: '0', top: '0', width: '100vw', height: '100vh',
+      pointerEvents: 'none', zIndex: '9998'
+    } as CSSStyleDeclaration);
+    document.body.appendChild(trailLayer);
+
+    // Ghost element (morphing modal)
+    const ghost = document.createElement('div');
+    Object.assign(ghost.style, {
+      position: 'fixed',
+      left: `${rect.left}px`,
+      top: `${rect.top}px`,
+      width: `${rect.width}px`,
+      height: `${rect.height}px`,
+      background: cs.backgroundColor || 'hsl(var(--background))',
+      borderRadius: cs.borderRadius || 'var(--radius)',
+      boxShadow: cs.boxShadow || 'var(--shadow-card)',
+      border: `1px solid hsl(var(--border))`,
+      zIndex: '9999',
+      transformOrigin: 'center',
+      clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)'
+    } as CSSStyleDeclaration);
+    document.body.appendChild(ghost);
+
+    // Tracer particles
+    let trailTimer: number | undefined;
+    let tracing = true;
+    const spawnTrail = () => {
+      if (!tracing) return;
+      const gr = ghost.getBoundingClientRect();
+      const size = Math.random() * 6 + 4;
+      const dot = document.createElement('div');
+      Object.assign(dot.style, {
+        position: 'fixed',
+        left: `${gr.left + Math.max(6, size)}px`, // near tail
+        top: `${gr.top + gr.height / 2}px`,
+        width: `${size}px`,
+        height: `${size}px`,
+        borderRadius: '9999px',
+        background: 'hsl(var(--lime))',
+        filter: 'blur(1px)',
+        opacity: '0.85',
+        zIndex: '9997',
+      } as CSSStyleDeclaration);
+      trailLayer.appendChild(dot);
+      animate(
+        dot,
+        {
+          transform: [
+            `translate3d(0,0,0) scale(1)`,
+            `translate3d(${-40 - Math.random() * 20}px, ${10 - Math.random() * 20}px, 0) scale(0.2)`
+          ],
+          opacity: [0.85, 0],
+        } as any,
+        { duration: 0.8 }
+      ).finished.then(() => dot.remove());
+
+      trailTimer = window.setTimeout(spawnTrail, 60) as unknown as number;
+    };
+    spawnTrail();
+
+    // Morph to paper plane and fly away
+    const flight = animate(
+      ghost,
+      {
+        clipPath: [
+          'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)', // rectangle
+          'polygon(10% 15%, 100% 50%, 10% 85%, 30% 50%)', // plane-like
+        ] as any,
+        transform: [
+          'translate3d(0,0,0) scale(1) rotate(0deg)',
+          `translate3d(${window.innerWidth * 0.6}px, ${-window.innerHeight * 0.5}px, 0) scale(0.6) rotate(-18deg)`,
+        ],
+      } as any,
+      { duration: 0.9 }
+    );
+
+    await flight.finished;
+
+    tracing = false;
+    if (trailTimer) clearTimeout(trailTimer);
+
+    ghost.remove();
+    trailLayer.remove();
 
     toast({
       title: t('cta.book'),
@@ -53,14 +154,9 @@ const Hero = () => {
 
     // Reset styles
     requestAnimationFrame(() => {
-      if (dialogContentRef.current) {
-        (dialogContentRef.current as any).style.transform = '';
-        (dialogContentRef.current as any).style.borderRadius = '';
-      }
-      if (planeRef.current) {
-        planeRef.current.style.opacity = '0';
-        (planeRef.current as any).style.transform = '';
-      }
+      (content as any).style.opacity = '';
+      (content as any).style.transform = '';
+      (content as any).style.borderRadius = '';
       setAnimating(false);
     });
   };
@@ -187,11 +283,6 @@ const Hero = () => {
                   <DialogDescription>Заполните форму, и мы свяжемся с вами.</DialogDescription>
                 </DialogHeader>
                 <div className="relative">
-                  {animating && (
-                    <div ref={planeRef} className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-50 opacity-0">
-                      <Send className="w-10 h-10 text-lime" />
-                    </div>
-                  )}
                   <form onSubmit={handleSubmit} className="space-y-4">
                     <div className="grid gap-2">
                       <Label htmlFor="name">Имя</Label>
