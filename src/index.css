@@ -84,11 +84,17 @@
   
   /* Custom utility classes */
   .text-gradient-lime {
-    @apply bg-gradient-to-r from-lime-400 to-lime-300 bg-clip-text text-transparent;
+    background: linear-gradient(to right, hsl(var(--lime)), hsl(84 80% 70%));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
   
   .text-gradient-royal {
-    @apply bg-gradient-to-r from-royal-400 to-royal-300 bg-clip-text text-transparent;
+    background: linear-gradient(to right, hsl(var(--royal)), hsl(235 80% 65%));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
   
   .border-glow {
