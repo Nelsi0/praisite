@@ -6,6 +6,7 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { Check, Clock, Cpu, BarChart3, Network } from 'lucide-react';
 import HreflangLinks from '@/components/seo/HreflangLinks';
 import { useI18n } from '@/i18n/i18n';
+import MagneticButton from '@/components/MagneticButton';
 
 const Section: React.FC<{ title: string; children: React.ReactNode }> = ({ title, children }) => (
   <section className="rounded-2xl border border-lime/10 p-6 md:p-8 bg-midnight/40 shadow-card card-hover">
@@ -21,7 +22,7 @@ const Bullet: React.FC<{ children: React.ReactNode }> = ({ children }) => (
 const SolutionsPage: React.FC = () => {
   const { pathname } = useLocation();
   const canonical = `https://prai.tech${pathname}`;
-  const { t } = useI18n();
+  const { t, basePath } = useI18n();
   return (
     <>
       <Helmet>
@@ -32,9 +33,11 @@ const SolutionsPage: React.FC = () => {
         <meta property="og:description" content="AI Automations, Integrations, Agentic Assistants, Reporting — tailored to your KPIs." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={canonical} />
+        <meta property="og:image" content="https://prai.tech/placeholder.svg" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={`PRAI Tech — ${t('nav.solutions')}`} />
         <meta name="twitter:description" content="AI Automations, Integrations, Agentic Assistants, Reporting — tailored to your KPIs." />
+        <meta name="twitter:image" content="https://prai.tech/placeholder.svg" />
       </Helmet>
       <HreflangLinks />
       <Navigation />
@@ -181,6 +184,13 @@ const SolutionsPage: React.FC = () => {
             </Section>
           </TabsContent>
         </Tabs>
+        <section className="mt-12 rounded-2xl border border-lime/10 p-8 bg-midnight/40 shadow-card flex items-center justify-between flex-wrap gap-4">
+          <div>
+            <h2 className="text-display-3">Ready to map KPIs → solutions?</h2>
+            <p className="text-slate">We’ll scope a thin-slice pilot and ship in 2–4 weeks.</p>
+          </div>
+          <a href={basePath('/contact')}><MagneticButton>{t('cta.book')}</MagneticButton></a>
+        </section>
       </main>
     </>
   );

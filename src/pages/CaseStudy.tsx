@@ -50,9 +50,11 @@ const CaseStudy: React.FC = () => {
         <meta property="og:description" content={meta.description || ''} />
         <meta property="og:type" content="article" />
         <meta property="og:url" content={canonical} />
+        <meta property="og:image" content="https://prai.tech/placeholder.svg" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={`PRAI Tech — Case Study: ${meta.title}`} />
         <meta name="twitter:description" content={meta.description || ''} />
+        <meta name="twitter:image" content="https://prai.tech/placeholder.svg" />
         <script type="application/ld+json">{JSON.stringify({
           '@context': 'https://schema.org',
           '@type': 'CaseStudy',

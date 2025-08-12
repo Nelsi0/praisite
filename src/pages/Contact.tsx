@@ -68,9 +68,11 @@ const Contact: React.FC = () => {
         <meta property="og:description" content="Book a consult. Tell us about your project and KPIs." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={canonical} />
+        <meta property="og:image" content="https://prai.tech/placeholder.svg" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={`PRAI Tech — ${t('contact.title')}`} />
         <meta name="twitter:description" content="Book a consult. Tell us about your project and KPIs." />
+        <meta name="twitter:image" content="https://prai.tech/placeholder.svg" />
       </Helmet>
       <HreflangLinks />
       <Navigation />

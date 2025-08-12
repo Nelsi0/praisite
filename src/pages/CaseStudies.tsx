@@ -32,9 +32,11 @@ const CaseStudies: React.FC = () => {
         <meta property="og:description" content="Real outcomes: before/after KPIs, constraints, stacks, and solutions." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={canonical} />
+        <meta property="og:image" content="https://prai.tech/placeholder.svg" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={`PRAI Tech — ${t('nav.caseStudies')}`} />
         <meta name="twitter:description" content="Real outcomes: before/after KPIs, constraints, stacks, and solutions." />
+        <meta name="twitter:image" content="https://prai.tech/placeholder.svg" />
         <script type="application/ld+json">
           {JSON.stringify({
             "@context": "https://schema.org",

@@ -19,9 +19,11 @@ const Academy: React.FC = () => {
         <meta property="og:description" content="Courses and workshops: syllabus, levels, outcomes, enroll CTA." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={canonical} />
+        <meta property="og:image" content="https://prai.tech/placeholder.svg" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={`PRAI Tech — ${t('nav.academy')}`} />
         <meta name="twitter:description" content="Courses and workshops: syllabus, levels, outcomes, enroll CTA." />
+        <meta name="twitter:image" content="https://prai.tech/placeholder.svg" />
       </Helmet>
       <HreflangLinks />
       <Navigation />

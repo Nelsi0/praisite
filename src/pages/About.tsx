@@ -19,9 +19,11 @@ const About: React.FC = () => {
         <meta property="og:description" content="Mission, values, and principles: simplicity, scalability, speed, measurable ROI." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={canonical} />
+        <meta property="og:image" content="https://prai.tech/placeholder.svg" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={`PRAI Tech — ${t('nav.about')}`} />
         <meta name="twitter:description" content="Mission, values, and principles: simplicity, scalability, speed, measurable ROI." />
+        <meta name="twitter:image" content="https://prai.tech/placeholder.svg" />
       </Helmet>
       <HreflangLinks />
       <Navigation />

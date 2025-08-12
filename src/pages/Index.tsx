@@ -30,9 +30,11 @@ const Index = () => {
         <meta property="og:description" content={t('home.sub')} />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={canonical} />
+        <meta property="og:image" content="https://prai.tech/placeholder.svg" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={`PRAI Tech — ${t('home.headline')}`} />
         <meta name="twitter:description" content={t('home.sub')} />
+        <meta name="twitter:image" content="https://prai.tech/placeholder.svg" />
         <script type="application/ld+json">
           {JSON.stringify({
             "@context": "https://schema.org",
