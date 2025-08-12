@@ -14,6 +14,60 @@ export type Database = {
   }
   public: {
     Tables: {
+      academy_enrollments: {
+        Row: {
+          availability: string | null
+          background: string | null
+          consent: boolean
+          course: string
+          created_at: string
+          email: string
+          experience_level: string | null
+          goals: string | null
+          id: string
+          lang: string
+          name: string
+          phone: string | null
+          quiz: string | null
+          source_path: string | null
+          updated_at: string
+        }
+        Insert: {
+          availability?: string | null
+          background?: string | null
+          consent?: boolean
+          course: string
+          created_at?: string
+          email: string
+          experience_level?: string | null
+          goals?: string | null
+          id?: string
+          lang?: string
+          name: string
+          phone?: string | null
+          quiz?: string | null
+          source_path?: string | null
+          updated_at?: string
+        }
+        Update: {
+          availability?: string | null
+          background?: string | null
+          consent?: boolean
+          course?: string
+          created_at?: string
+          email?: string
+          experience_level?: string | null
+          goals?: string | null
+          id?: string
+          lang?: string
+          name?: string
+          phone?: string | null
+          quiz?: string | null
+          source_path?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       crm_leads: {
         Row: {
           company: string | null

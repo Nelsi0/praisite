@@ -1,16 +1,22 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useLocation } from 'react-router-dom';
 import Navigation from '@/components/Navigation';
 import HreflangLinks from '@/components/seo/HreflangLinks';
 import { useI18n } from '@/i18n/i18n';
 import { useSpotlight } from '@/hooks/useSpotlight';
+import { Button } from '@/components/ui/button';
+import AcademyEnrollDialog from '@/components/academy/AcademyEnrollDialog';
 
 const Academy: React.FC = () => {
   const { pathname } = useLocation();
   const canonical = `https://prai.tech${pathname}`;
   const { t } = useI18n();
   const onMouseMove = useSpotlight();
+  const [open, setOpen] = useState(false);
+  const [selectedCourse, setSelectedCourse] = useState<string | null>(null);
+  const onEnrollClick = (title: string) => { setSelectedCourse(title); setOpen(true); };
+
   return (
     <>
       <Helmet>
@@ -47,12 +53,15 @@ const Academy: React.FC = () => {
                 <h3 className="text-white font-semibold text-lg">{c.title}</h3>
                 <p className="text-slate text-sm mt-1">{t('academy.labels.level')}: {c.level}</p>
                 <p className="text-slate text-sm mt-2">{t('academy.labels.outcome')}: {c.outcome}</p>
-                <a href="#" className="text-royal story-link text-sm mt-auto inline-block">{t('academy.cta.enroll')}</a>
+                <Button variant="ghost" className="text-royal story-link text-sm mt-auto inline-block p-0 h-auto" onClick={() => onEnrollClick(c.title)}>
+                  {t('academy.cta.enroll')}
+                </Button>
               </article>
             ))}
           </div>
         </section>
       </main>
+      <AcademyEnrollDialog open={open} onOpenChange={setOpen} course={selectedCourse ?? ''} />
     </>
   );
 };

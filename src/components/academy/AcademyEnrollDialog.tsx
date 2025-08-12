@@ -1,0 +1,32 @@
+import React from "react";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { useI18n } from "@/i18n/i18n";
+import AcademyEnrollForm from "./AcademyEnrollForm";
+
+interface AcademyEnrollDialogProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  course: string;
+}
+
+const AcademyEnrollDialog: React.FC<AcademyEnrollDialogProps> = ({ open, onOpenChange, course }) => {
+  const { t } = useI18n();
+
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent className="sm:max-w-2xl">
+        <DialogHeader>
+          <DialogTitle>
+            {t("academy.enroll.dialogTitle")} {course ? `— ${course}` : ""}
+          </DialogTitle>
+        </DialogHeader>
+        <AcademyEnrollForm
+          course={course}
+          onSuccess={() => onOpenChange(false)}
+        />
+      </DialogContent>
+    </Dialog>
+  );
+};
+
+export default AcademyEnrollDialog;
