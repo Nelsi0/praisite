@@ -23,6 +23,10 @@ const LangLayout: React.FC = () => {
       <>
         <HreflangLinks />
         <OrganizationJsonLd />
+        <Helmet>
+          <meta property="og:image" content="https://prai.tech/placeholder.svg" />
+          <meta name="twitter:image" content="https://prai.tech/placeholder.svg" />
+        </Helmet>
         {/* Global breadcrumbs JSON-LD for current path */}
         <SeoBreadcrumbs />
         <Outlet />

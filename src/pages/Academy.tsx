@@ -26,8 +26,27 @@ const Academy: React.FC = () => {
       <HreflangLinks />
       <Navigation />
       <main id="main-content" className="container mx-auto px-6 py-24">
-        <h1 className="text-display-1 mb-6">{t('nav.academy')}</h1>
-        <p className="text-slate max-w-3xl">Course grid and details coming soon.</p>
+        <header className="mb-10">
+          <h1 className="text-display-1 mb-3">{t('nav.academy')}</h1>
+          <p className="text-slate max-w-3xl">Courses and workshops focused on building with AI, automation, and product velocity.</p>
+        </header>
+        <section aria-labelledby="courses">
+          <h2 id="courses" className="text-display-3 mb-6">Courses</h2>
+          <div className="grid md:grid-cols-3 gap-6">
+            {[
+              { title: 'Automation Sprint', level: 'Intermediate', outcome: 'Ship an internal AI automation in 1 week' },
+              { title: 'Agentic Assistants 101', level: 'Beginner', outcome: 'Design safe assistants with guardrails' },
+              { title: 'Data Mesh Basics', level: 'Intermediate', outcome: 'Set up a unified data layer + sync jobs' },
+            ].map((c) => (
+              <article key={c.title} className="rounded-2xl border border-lime/10 p-6 bg-midnight/40 shadow-card card-hover">
+                <h3 className="text-white font-semibold text-lg">{c.title}</h3>
+                <p className="text-slate text-sm mt-1">Level: {c.level}</p>
+                <p className="text-slate text-sm mt-2">Outcome: {c.outcome}</p>
+                <a href="#" className="text-royal story-link text-sm mt-3 inline-block">Enroll</a>
+              </article>
+            ))}
+          </div>
+        </section>
       </main>
     </>
   );
