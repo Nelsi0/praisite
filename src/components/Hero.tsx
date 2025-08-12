@@ -1,12 +1,28 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Play, Cpu, Database, Cloud, Zap, Layers } from 'lucide-react';
 import { animate, inView } from 'motion';
 import MagneticButton from '@/components/MagneticButton';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
+import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter, DialogClose } from '@/components/ui/dialog';
+import { toast } from '@/components/ui/use-toast';
 import { useI18n } from '@/i18n/i18n';
 const Hero = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const { t } = useI18n();
+  const [open, setOpen] = useState(false);
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    toast({
+      title: t('cta.book'),
+      description: 'Спасибо! Мы свяжемся с вами в ближайшее время.',
+    });
+    setOpen(false);
+  };
+
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -116,10 +132,44 @@ const Hero = () => {
 
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center animate-fade-in" style={{ animationDelay: '0.4s' }}>
-            <MagneticButton variant="primary" size="lg" className="group">
-              {t('cta.book')}
-              <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" size={18} />
-            </MagneticButton>
+            <Dialog open={open} onOpenChange={setOpen}>
+              <DialogTrigger asChild>
+                <MagneticButton variant="primary" size="lg" className="group">
+                  {t('cta.book')}
+                  <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" size={18} />
+                </MagneticButton>
+              </DialogTrigger>
+              <DialogContent aria-labelledby="booking-title">
+                <DialogHeader>
+                  <DialogTitle id="booking-title">{t('cta.book')}</DialogTitle>
+                  {/* <DialogDescription>{t('home.sub')}</DialogDescription> */}
+                </DialogHeader>
+                <form onSubmit={handleSubmit} className="space-y-4">
+                  <div className="grid gap-2">
+                    <Label htmlFor="name">Имя</Label>
+                    <Input id="name" name="name" required placeholder="Ваше имя" />
+                  </div>
+                  <div className="grid gap-2">
+                    <Label htmlFor="email">Email</Label>
+                    <Input id="email" name="email" type="email" required placeholder="you@example.com" />
+                  </div>
+                  <div className="grid gap-2">
+                    <Label htmlFor="company">Компания</Label>
+                    <Input id="company" name="company" placeholder="Название компании" />
+                  </div>
+                  <div className="grid gap-2">
+                    <Label htmlFor="details">Детали</Label>
+                    <Textarea id="details" name="details" rows={4} placeholder="Опишите ваш запрос" />
+                  </div>
+                  <DialogFooter>
+                    <DialogClose asChild>
+                      <Button type="button" variant="secondary">Отмена</Button>
+                    </DialogClose>
+                    <Button type="submit" variant="primary">Отправить</Button>
+                  </DialogFooter>
+                </form>
+              </DialogContent>
+            </Dialog>
             <Button variant="secondary" size="lg" className="group">
               <Play size={18} />
               {t('cta.seeCases')}
