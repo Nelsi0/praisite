@@ -75,9 +75,10 @@ const Index = () => {
                 Building AI automations, SaaS products, and training teams to move 10× faster.
               </p>
               <div className="flex space-x-4" aria-label="Social links">
-                <a href="https://instagram.com/praitech" className="text-slate hover:text-lime transition-colors" aria-label="Instagram (coming soon)" target="_blank" rel="noopener noreferrer">Instagram</a>
-                <a href="https://discord.com/invite/praitech" className="text-slate hover:text-lime transition-colors" aria-label="Discord (coming soon)" target="_blank" rel="noopener noreferrer">Discord</a>
+                <a href="https://instagram.com/praitech" className="text-slate hover:text-lime transition-colors" aria-label="Instagram" target="_blank" rel="noopener noreferrer">Instagram</a>
+                <a href="https://discord.com/invite/praitech" className="text-slate hover:text-lime transition-colors" aria-label="Discord" target="_blank" rel="noopener noreferrer">Discord</a>
                 <a href="https://t.me/praitech" className="text-slate hover:text-lime transition-colors" aria-label="Telegram" target="_blank" rel="noopener noreferrer">Telegram</a>
+                <a href="https://www.linkedin.com/company/praitech" className="text-slate hover:text-lime transition-colors" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">LinkedIn</a>
               </div>
             </div>
             
