@@ -13,6 +13,40 @@
   "solutions.title": "Three ways we accelerate your growth",
   "solutions.subtitle": "From idea to implementation, we handle the complexity so you can focus on what matters most.",
   "process.title": "Our proven 5-step approach",
+  "cta.learnMore": "Learn More",
+
+  "solutions.cards": {
+    "automations": {
+      "title": "AI Automations",
+      "desc": "Custom AI workflows that eliminate repetitive tasks and accelerate your business operations.",
+      "features": {
+        "0": "Process Automation",
+        "1": "Data Integration",
+        "2": "Custom AI Models",
+        "3": "ROI Tracking"
+      }
+    },
+    "saas": {
+      "title": "SaaS Products",
+      "desc": "End-to-end SaaS development from MVP to scale, built with modern tech and best practices.",
+      "features": {
+        "0": "MVP Development",
+        "1": "Cloud Architecture",
+        "2": "User Analytics",
+        "3": "Growth Optimization"
+      }
+    },
+    "academy": {
+      "title": "Academy",
+      "desc": "Upskill your team with hands-on training in AI, automation, and modern development practices.",
+      "features": {
+        "0": "Team Training",
+        "1": "Custom Workshops",
+        "2": "Certification Programs",
+        "3": "Ongoing Support"
+      }
+    }
+  },
   "contact.title": "Contact",
   "footer.copy": "© 2024 PRAI Tech. All rights reserved.",
   "home.casePreview.title": "Case Studies",
