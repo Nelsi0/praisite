@@ -2,104 +2,106 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+/* PRAI Tech Design System - All colors, gradients, fonts, animations defined here */
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    /* PRAI Tech Brand Colors (HSL) */
+    --midnight: 210 40% 7%;          /* #0B1220 - Main background */
+    --white: 0 0% 100%;             /* #FFFFFF - Text on dark */
+    --lime: 84 96% 63%;             /* #98F443 - Primary accent */
+    --royal: 235 100% 57%;          /* #222FFF - Secondary accent/interactive */
+    --slate: 218 14% 53%;           /* #7E8796 - Neutrals */
+    
+    /* Component tokens mapped to brand colors */
+    --background: var(--midnight);
+    --foreground: var(--white);
+    --card: 210 40% 8%;
+    --card-foreground: var(--white);
+    --popover: 210 40% 8%;
+    --popover-foreground: var(--white);
+    --primary: var(--lime);
+    --primary-foreground: var(--midnight);
+    --secondary: 210 40% 12%;
+    --secondary-foreground: var(--white);
+    --muted: 210 40% 12%;
+    --muted-foreground: var(--slate);
+    --accent: var(--royal);
+    --accent-foreground: var(--white);
+    --destructive: 0 84% 60%;
+    --destructive-foreground: var(--white);
+    --border: 210 40% 15%;
+    --input: 210 40% 12%;
+    --ring: var(--lime);
+    --radius: 1rem;
 
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
-
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
-
-    --radius: 0.5rem;
-
-    --sidebar-background: 0 0% 98%;
-
-    --sidebar-foreground: 240 5.3% 26.1%;
-
-    --sidebar-primary: 240 5.9% 10%;
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    /* PRAI Tech Custom Design Tokens */
+    --gradient-midnight: linear-gradient(135deg, hsl(var(--midnight)), hsl(210 40% 5%));
+    --gradient-lime: linear-gradient(135deg, hsl(var(--lime)), hsl(84 80% 70%));
+    --gradient-royal: linear-gradient(135deg, hsl(var(--royal)), hsl(235 80% 65%));
+    --gradient-data-flow: linear-gradient(90deg, transparent, hsl(var(--lime) / 0.1), transparent);
+    
+    /* Shadows & Glows */
+    --shadow-glow: 0 0 0 0 transparent;
+    --shadow-glow-hover: 0 0 30px 0 hsl(var(--lime) / 0.25);
+    --shadow-royal-glow: 0 0 20px 0 hsl(var(--royal) / 0.3);
+    --shadow-card: 0 4px 20px 0 hsl(210 40% 3% / 0.5);
+    
+    /* Animation easing */
+    --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    
+    /* Grid & Layout */
+    --grid-size: 2rem;
+    --container-padding: 2rem;
   }
 
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-}
-
-@layer base {
+  /* Force dark mode for PRAI Tech */
   * {
     @apply border-border;
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-midnight text-white antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+    background-image: 
+      radial-gradient(circle at 1px 1px, hsl(var(--lime) / 0.05) 1px, transparent 0);
+    background-size: var(--grid-size) var(--grid-size);
+  }
+  
+  /* Typography Scale */
+  h1, .text-display-1 {
+    @apply text-5xl md:text-7xl font-bold tracking-tight leading-none;
+  }
+  
+  h2, .text-display-2 {
+    @apply text-3xl md:text-5xl font-bold tracking-tight;
+  }
+  
+  h3, .text-display-3 {
+    @apply text-2xl md:text-3xl font-bold tracking-tight;
+  }
+  
+  /* Custom utility classes */
+  .text-gradient-lime {
+    @apply bg-gradient-to-r from-lime-400 to-lime-300 bg-clip-text text-transparent;
+  }
+  
+  .text-gradient-royal {
+    @apply bg-gradient-to-r from-royal-400 to-royal-300 bg-clip-text text-transparent;
+  }
+  
+  .border-glow {
+    border: 1px solid hsl(var(--lime) / 0.3);
+    box-shadow: 0 0 10px hsl(var(--lime) / 0.1);
+  }
+  
+  .card-hover {
+    transition: all 0.3s var(--ease-smooth);
+  }
+  
+  .card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow-hover);
   }
 }

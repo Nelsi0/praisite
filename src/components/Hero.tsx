@@ -1,0 +1,143 @@
+import React, { useEffect, useRef } from 'react';
+import { Button } from '@/components/ui/button';
+import { ArrowRight, Play } from 'lucide-react';
+
+const Hero = () => {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    // Set canvas size
+    const resizeCanvas = () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    };
+
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    // Animation variables
+    let animationId: number;
+    const dataLines: Array<{
+      x: number;
+      y: number;
+      width: number;
+      speed: number;
+      opacity: number;
+    }> = [];
+
+    // Create data lines
+    for (let i = 0; i < 5; i++) {
+      dataLines.push({
+        x: -200,
+        y: Math.random() * canvas.height,
+        width: Math.random() * 300 + 100,
+        speed: Math.random() * 0.5 + 0.2,
+        opacity: Math.random() * 0.3 + 0.1,
+      });
+    }
+
+    const animate = () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Draw data flow lines
+      dataLines.forEach((line) => {
+        ctx.save();
+        const gradient = ctx.createLinearGradient(line.x, 0, line.x + line.width, 0);
+        gradient.addColorStop(0, `rgba(152, 244, 67, 0)`);
+        gradient.addColorStop(0.5, `rgba(152, 244, 67, ${line.opacity})`);
+        gradient.addColorStop(1, `rgba(152, 244, 67, 0)`);
+        
+        ctx.fillStyle = gradient;
+        ctx.fillRect(line.x, line.y, line.width, 2);
+        
+        // Update position
+        line.x += line.speed;
+        if (line.x > canvas.width) {
+          line.x = -line.width;
+          line.y = Math.random() * canvas.height;
+        }
+        ctx.restore();
+      });
+
+      animationId = requestAnimationFrame(animate);
+    };
+
+    animate();
+
+    return () => {
+      window.removeEventListener('resize', resizeCanvas);
+      cancelAnimationFrame(animationId);
+    };
+  }, []);
+
+  return (
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+      {/* Animated Background Canvas */}
+      <canvas
+        ref={canvasRef}
+        className="absolute inset-0 pointer-events-none"
+        style={{ background: 'transparent' }}
+      />
+
+      {/* Content */}
+      <div className="relative z-10 container mx-auto px-6">
+        <div className="max-w-4xl mx-auto text-center">
+          {/* Animated Bracket Accents */}
+          <div className="flex items-center justify-center mb-8 space-x-4">
+            <div className="text-lime text-4xl font-bold animate-pulse">[</div>
+            <div className="text-slate text-sm font-mono tracking-wider">PRAI TECH</div>
+            <div className="text-lime text-4xl font-bold animate-pulse">]</div>
+          </div>
+
+          {/* Main Headline */}
+          <h1 className="text-display-1 mb-6 animate-fade-in">
+            <span className="text-white">Automate.</span>{' '}
+            <span className="text-gradient-lime">Scale.</span>{' '}
+            <span className="text-white">Ship faster.</span>
+          </h1>
+
+          {/* Subheadline */}
+          <p className="text-xl md:text-2xl text-slate mb-12 max-w-3xl mx-auto leading-relaxed animate-fade-in" style={{ animationDelay: '0.2s' }}>
+            We build AI automations, launch SaaS, and train your team to move{' '}
+            <span className="text-gradient-royal font-semibold">10× faster</span>.
+          </p>
+
+          {/* CTA Buttons */}
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center animate-fade-in" style={{ animationDelay: '0.4s' }}>
+            <Button variant="primary" size="lg" className="group">
+              Book a Consult
+              <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" size={18} />
+            </Button>
+            <Button variant="secondary" size="lg" className="group">
+              <Play size={18} />
+              See Case Studies
+            </Button>
+          </div>
+
+          {/* Trust Indicators */}
+          <div className="mt-16 animate-fade-in" style={{ animationDelay: '0.6s' }}>
+            <p className="text-slate text-sm mb-6">Trusted by fast-growing companies</p>
+            <div className="flex items-center justify-center space-x-8 opacity-40">
+              {/* Placeholder logos - these would be actual client logos */}
+              <div className="w-24 h-8 bg-slate/20 rounded"></div>
+              <div className="w-24 h-8 bg-slate/20 rounded"></div>
+              <div className="w-24 h-8 bg-slate/20 rounded"></div>
+              <div className="w-24 h-8 bg-slate/20 rounded"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom gradient fade */}
+      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-midnight to-transparent"></div>
+    </section>
+  );
+};
+
+export default Hero;

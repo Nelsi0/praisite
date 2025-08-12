@@ -19,6 +19,13 @@ export default {
 		},
 		extend: {
 			colors: {
+				// PRAI Tech Brand Colors
+				midnight: 'hsl(var(--midnight))',
+				lime: 'hsl(var(--lime))',
+				royal: 'hsl(var(--royal))',
+				slate: 'hsl(var(--slate))',
+				
+				// Component tokens
 				border: 'hsl(var(--border))',
 				input: 'hsl(var(--input))',
 				ring: 'hsl(var(--ring))',
@@ -51,17 +58,23 @@ export default {
 				card: {
 					DEFAULT: 'hsl(var(--card))',
 					foreground: 'hsl(var(--card-foreground))'
-				},
-				sidebar: {
-					DEFAULT: 'hsl(var(--sidebar-background))',
-					foreground: 'hsl(var(--sidebar-foreground))',
-					primary: 'hsl(var(--sidebar-primary))',
-					'primary-foreground': 'hsl(var(--sidebar-primary-foreground))',
-					accent: 'hsl(var(--sidebar-accent))',
-					'accent-foreground': 'hsl(var(--sidebar-accent-foreground))',
-					border: 'hsl(var(--sidebar-border))',
-					ring: 'hsl(var(--sidebar-ring))'
 				}
+			},
+			fontFamily: {
+				sans: ['Inter', 'system-ui', 'sans-serif'],
+				display: ['Inter', 'system-ui', 'sans-serif'], // Will be updated to Clash Display later
+			},
+			backgroundImage: {
+				'gradient-midnight': 'var(--gradient-midnight)',
+				'gradient-lime': 'var(--gradient-lime)',
+				'gradient-royal': 'var(--gradient-royal)',
+				'gradient-data-flow': 'var(--gradient-data-flow)',
+			},
+			boxShadow: {
+				'glow': 'var(--shadow-glow)',
+				'glow-hover': 'var(--shadow-glow-hover)',
+				'royal-glow': 'var(--shadow-royal-glow)',
+				'card': 'var(--shadow-card)',
 			},
 			borderRadius: {
 				lg: 'var(--radius)',

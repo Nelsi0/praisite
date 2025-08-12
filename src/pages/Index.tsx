@@ -1,12 +1,66 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import React from 'react';
+import Navigation from '@/components/Navigation';
+import Hero from '@/components/Hero';
+import Solutions from '@/components/Solutions';
+import Process from '@/components/Process';
 
 const Index = () => {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold mb-4">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
-      </div>
+    <div className="bg-midnight min-h-screen">
+      <Navigation />
+      <Hero />
+      <Solutions />
+      <Process />
+      
+      {/* Footer */}
+      <footer className="py-16 border-t border-lime/10">
+        <div className="container mx-auto px-6">
+          <div className="grid md:grid-cols-4 gap-8">
+            <div className="col-span-2">
+              <div className="flex items-center space-x-2 mb-4">
+                <div className="text-lime text-2xl font-bold">[</div>
+                <span className="text-white text-xl font-bold tracking-tight">PRAI</span>
+                <span className="text-slate text-xl font-bold tracking-tight">TECH</span>
+                <div className="text-lime text-2xl font-bold">]</div>
+              </div>
+              <p className="text-slate mb-6 max-w-md">
+                Building AI automations, SaaS products, and training teams to move 10× faster.
+              </p>
+              <div className="flex space-x-4">
+                <a href="#" className="text-slate hover:text-lime transition-colors">LinkedIn</a>
+                <a href="#" className="text-slate hover:text-lime transition-colors">Twitter</a>
+                <a href="#" className="text-slate hover:text-lime transition-colors">GitHub</a>
+              </div>
+            </div>
+            
+            <div>
+              <h3 className="text-white font-semibold mb-4">Services</h3>
+              <ul className="space-y-2">
+                <li><a href="#" className="text-slate hover:text-lime transition-colors">AI Automations</a></li>
+                <li><a href="#" className="text-slate hover:text-lime transition-colors">SaaS Development</a></li>
+                <li><a href="#" className="text-slate hover:text-lime transition-colors">Team Training</a></li>
+                <li><a href="#" className="text-slate hover:text-lime transition-colors">Consulting</a></li>
+              </ul>
+            </div>
+            
+            <div>
+              <h3 className="text-white font-semibold mb-4">Company</h3>
+              <ul className="space-y-2">
+                <li><a href="#" className="text-slate hover:text-lime transition-colors">About</a></li>
+                <li><a href="#" className="text-slate hover:text-lime transition-colors">Case Studies</a></li>
+                <li><a href="#" className="text-slate hover:text-lime transition-colors">Blog</a></li>
+                <li><a href="#" className="text-slate hover:text-lime transition-colors">Contact</a></li>
+              </ul>
+            </div>
+          </div>
+          
+          <div className="border-t border-lime/10 mt-12 pt-8 text-center">
+            <p className="text-slate text-sm">
+              © 2024 PRAI Tech. All rights reserved.
+            </p>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 };
