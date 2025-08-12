@@ -64,7 +64,7 @@ const Process = () => {
             {useI18n().t('process.title')}
           </h2>
           <p className="text-xl text-slate max-w-2xl mx-auto">
-            From discovery to delivery, we follow a structured process that ensures success at every stage.
+            {useI18n().t('process.subtitle')}
           </p>
         </div>
 
