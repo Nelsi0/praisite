@@ -23,16 +23,16 @@ const Index = () => {
   return (
     <div className="bg-midnight min-h-screen">
       <Helmet>
-        <title>PRAI Tech — Automate. Scale. Ship faster.</title>
-        <meta name="description" content="We build AI automations, launch SaaS, and train your team to move 10× faster." />
+        <title>{`PRAI Tech — ${t('home.headline')}`}</title>
+        <meta name="description" content={t('home.sub')} />
         <link rel="canonical" href={canonical} />
-        <meta property="og:title" content="PRAI Tech — Automate. Scale. Ship faster." />
-        <meta property="og:description" content="We build AI automations, launch SaaS, and train your team to move 10× faster." />
+        <meta property="og:title" content={`PRAI Tech — ${t('home.headline')}`} />
+        <meta property="og:description" content={t('home.sub')} />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={canonical} />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="PRAI Tech — Automate. Scale. Ship faster." />
-        <meta name="twitter:description" content="We build AI automations, launch SaaS, and train your team to move 10× faster." />
+        <meta name="twitter:title" content={`PRAI Tech — ${t('home.headline')}`} />
+        <meta name="twitter:description" content={t('home.sub')} />
         <script type="application/ld+json">
           {JSON.stringify({
             "@context": "https://schema.org",

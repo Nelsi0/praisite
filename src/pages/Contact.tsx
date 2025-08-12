@@ -61,15 +61,15 @@ const Contact: React.FC = () => {
   return (
     <>
       <Helmet>
-        <title>PRAI Tech — Contact</title>
+        <title>{`PRAI Tech — ${t('contact.title')}`}</title>
         <meta name="description" content="Book a consult. Tell us about your project and KPIs." />
         <link rel="canonical" href={canonical} />
-        <meta property="og:title" content="PRAI Tech — Contact" />
+        <meta property="og:title" content={`PRAI Tech — ${t('contact.title')}`} />
         <meta property="og:description" content="Book a consult. Tell us about your project and KPIs." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={canonical} />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="PRAI Tech — Contact" />
+        <meta name="twitter:title" content={`PRAI Tech — ${t('contact.title')}`} />
         <meta name="twitter:description" content="Book a consult. Tell us about your project and KPIs." />
       </Helmet>
       <HreflangLinks />

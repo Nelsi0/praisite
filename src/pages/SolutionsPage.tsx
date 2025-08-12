@@ -5,6 +5,7 @@ import Navigation from '@/components/Navigation';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { Check, Clock, Cpu, BarChart3, Network } from 'lucide-react';
 import HreflangLinks from '@/components/seo/HreflangLinks';
+import { useI18n } from '@/i18n/i18n';
 
 const Section: React.FC<{ title: string; children: React.ReactNode }> = ({ title, children }) => (
   <section className="rounded-2xl border border-lime/10 p-6 md:p-8 bg-midnight/40 shadow-card card-hover">
@@ -20,24 +21,25 @@ const Bullet: React.FC<{ children: React.ReactNode }> = ({ children }) => (
 const SolutionsPage: React.FC = () => {
   const { pathname } = useLocation();
   const canonical = `https://prai.tech${pathname}`;
+  const { t } = useI18n();
   return (
     <>
       <Helmet>
-        <title>PRAI Tech — Solutions</title>
+        <title>{`PRAI Tech — ${t('nav.solutions')}`}</title>
         <meta name="description" content="AI Automations, Integrations, Agentic Assistants, Reporting — tailored to your KPIs." />
         <link rel="canonical" href={canonical} />
-        <meta property="og:title" content="PRAI Tech — Solutions" />
+        <meta property="og:title" content={`PRAI Tech — ${t('nav.solutions')}`} />
         <meta property="og:description" content="AI Automations, Integrations, Agentic Assistants, Reporting — tailored to your KPIs." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={canonical} />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="PRAI Tech — Solutions" />
+        <meta name="twitter:title" content={`PRAI Tech — ${t('nav.solutions')}`} />
         <meta name="twitter:description" content="AI Automations, Integrations, Agentic Assistants, Reporting — tailored to your KPIs." />
       </Helmet>
       <HreflangLinks />
       <Navigation />
       <main id="main-content" className="container mx-auto px-6 py-24">
-        <h1 className="text-display-1 mb-10">Solutions</h1>
+        <h1 className="text-display-1 mb-10">{t('nav.solutions')}</h1>
 
         <Tabs defaultValue="automations" className="w-full">
           <TabsList className="grid grid-cols-2 md:grid-cols-4 gap-2 bg-midnight/60 border border-lime/10 rounded-2xl p-2">

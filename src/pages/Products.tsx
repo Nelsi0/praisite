@@ -4,22 +4,24 @@ import { useLocation } from 'react-router-dom';
 import Navigation from '@/components/Navigation';
 import HreflangLinks from '@/components/seo/HreflangLinks';
 import WaitlistForm from '@/components/WaitlistForm';
+import { useI18n } from '@/i18n/i18n';
 
 const Products: React.FC = () => {
   const { pathname } = useLocation();
   const canonical = `https://prai.tech${pathname}`;
+  const { t } = useI18n();
   return (
     <>
       <Helmet>
-        <title>PRAI Tech — Products</title>
+        <title>{`PRAI Tech — ${t('nav.products')}`}</title>
         <meta name="description" content="SaaS products: Live, Beta, In‑dev — join waitlists and get early access." />
         <link rel="canonical" href={canonical} />
-        <meta property="og:title" content="PRAI Tech — Products" />
+        <meta property="og:title" content={`PRAI Tech — ${t('nav.products')}`} />
         <meta property="og:description" content="SaaS products: Live, Beta, In‑dev — join waitlists and get early access." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={canonical} />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="PRAI Tech — Products" />
+        <meta name="twitter:title" content={`PRAI Tech — ${t('nav.products')}`} />
         <meta name="twitter:description" content="SaaS products: Live, Beta, In‑dev — join waitlists and get early access." />
         <script type="application/ld+json">
           {JSON.stringify({
@@ -36,7 +38,7 @@ const Products: React.FC = () => {
       <HreflangLinks />
       <Navigation />
       <main id="main-content" className="container mx-auto px-6 py-24">
-        <h1 className="text-display-1 mb-6">Products</h1>
+        <h1 className="text-display-1 mb-6">{t('nav.products')}</h1>
         <div className="grid md:grid-cols-3 gap-6">
           {/* Live */}
           <article className="rounded-2xl border border-lime/10 p-6 bg-midnight/40 shadow-card card-hover">
