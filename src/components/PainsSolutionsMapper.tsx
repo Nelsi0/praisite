@@ -74,7 +74,7 @@ const PainsSolutionsMapper: React.FC = () => {
         <div className="mb-10">
           <div className="flex items-center space-x-2 mb-3">
             <div className="text-lime">[</div>
-            <span className="text-slate text-sm font-mono tracking-wider">BEFORE → AFTER</span>
+            <span className="text-slate text-sm font-mono tracking-wider">{t('pains.badge')}</span>
             <div className="text-lime">]</div>
           </div>
           <h2 className="text-display-2 text-white">{t('pains.title')}</h2>
