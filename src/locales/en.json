@@ -35,6 +35,7 @@
   "process.title": "Our proven 5-step approach",
   "process.subtitle": "From discovery to delivery, we follow a structured process that ensures success at every stage.",
   "process.badge": "PROCESS",
+  "process.cta": "Ready to start your project?",
   "process.steps.discover.title": "Discover",
   "process.steps.discover.desc": "Deep dive into your business challenges, goals, and technical requirements.",
   "process.steps.discover.details.0": "Business Analysis",

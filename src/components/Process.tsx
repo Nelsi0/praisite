@@ -139,7 +139,7 @@ const Process = () => {
         <div className="text-center mt-16">
           <div className="inline-flex items-center space-x-2 px-6 py-3 rounded-full bg-lime/10 border border-lime/20">
             <div className="w-2 h-2 rounded-full bg-lime animate-pulse"></div>
-            <span className="text-lime text-sm font-medium">Ready to start your project?</span>
+            <span className="text-lime text-sm font-medium">{t('process.cta')}</span>
           </div>
         </div>
       </div>
