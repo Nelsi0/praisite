@@ -282,6 +282,19 @@
   "academy.enroll.cta.submit": "Надіслати",
   "academy.enroll.toast.success": "Дякуємо! Ми скоро зв'яжемось.",
   "academy.enroll.toast.error": "Не вдалося надіслати. Спробуйте ще раз.",
-  "academy.enroll.dialogDesc": "Заповніть коротку багатокрокову форму — підберемо програму під вас."
+  "academy.enroll.dialogDesc": "Заповніть коротку багатокрокову форму — підберемо програму під вас.",
+
+  "booking.description": "Заповніть форму, і ми зв’яжемося з вами.",
+  "booking.form.name": "Ім’я",
+  "booking.form.email": "Email",
+  "booking.form.company": "Компанія",
+  "booking.form.details": "Деталі",
+  "booking.placeholders.name": "Ваше ім’я",
+  "booking.placeholders.email": "you@example.com",
+  "booking.placeholders.company": "Назва компанії",
+  "booking.placeholders.details": "Опишіть ваш запит",
+  "booking.cancel": "Скасувати",
+  "booking.submit": "Надіслати",
+  "booking.success": "Дякуємо! Ми зв’яжемося з вами найближчим часом."
 }
 

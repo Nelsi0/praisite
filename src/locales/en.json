@@ -283,6 +283,20 @@
   "academy.enroll.cta.submit": "Submit",
   "academy.enroll.toast.success": "Thanks! We’ll reach out shortly.",
   "academy.enroll.toast.error": "Couldn’t submit. Please try again.",
-  "academy.enroll.dialogDesc": "Fill out a short multi-step form so we can tailor the program."
+  "academy.enroll.dialogDesc": "Fill out a short multi-step form so we can tailor the program.",
+
+  "booking.description": "Fill out the form and we’ll reach out.",
+  "booking.form.name": "Name",
+  "booking.form.email": "Email",
+  "booking.form.company": "Company",
+  "booking.form.details": "Details",
+  "booking.placeholders.name": "Your name",
+  "booking.placeholders.email": "you@example.com",
+  "booking.placeholders.company": "Company name",
+  "booking.placeholders.details": "Describe your request",
+  "booking.cancel": "Cancel",
+  "booking.submit": "Send",
+  "booking.success": "Thanks! We’ll reach out shortly."
 }
+
 

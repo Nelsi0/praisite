@@ -49,7 +49,7 @@ export const BookingDialogProvider: React.FC<{ children: React.ReactNode }> = ({
 
       toast({
         title: t('cta.book'),
-        description: 'Спасибо! Мы свяжемся с вами в ближайшее время.',
+        description: t('booking.success'),
       });
       setOpen(false);
       requestAnimationFrame(() => {
@@ -166,7 +166,7 @@ export const BookingDialogProvider: React.FC<{ children: React.ReactNode }> = ({
 
     toast({
       title: t('cta.book'),
-      description: 'Спасибо! Мы свяжемся с вами в ближайшее время.',
+      description: t('booking.success'),
     });
     setOpen(false);
 
@@ -185,31 +185,31 @@ export const BookingDialogProvider: React.FC<{ children: React.ReactNode }> = ({
         <DialogContent ref={contentRef} className={`${animating ? 'pointer-events-none' : ''}`} aria-labelledby="booking-title">
           <DialogHeader>
             <DialogTitle id="booking-title">{t('cta.book')}</DialogTitle>
-            <DialogDescription>Заполните форму, и мы свяжемся с вами.</DialogDescription>
+            <DialogDescription>{t('booking.description')}</DialogDescription>
           </DialogHeader>
           <div className="relative">
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid gap-2">
-                <Label htmlFor="name">Имя</Label>
-                <Input id="name" name="name" required placeholder="Ваше имя" />
+                <Label htmlFor="name">{t('booking.form.name')}</Label>
+                <Input id="name" name="name" required placeholder={t('booking.placeholders.name')} />
               </div>
               <div className="grid gap-2">
-                <Label htmlFor="email">Email</Label>
-                <Input id="email" name="email" type="email" required placeholder="you@example.com" />
+                <Label htmlFor="email">{t('booking.form.email')}</Label>
+                <Input id="email" name="email" type="email" required placeholder={t('booking.placeholders.email')} />
               </div>
               <div className="grid gap-2">
-                <Label htmlFor="company">Компания</Label>
-                <Input id="company" name="company" placeholder="Название компании" />
+                <Label htmlFor="company">{t('booking.form.company')}</Label>
+                <Input id="company" name="company" placeholder={t('booking.placeholders.company')} />
               </div>
               <div className="grid gap-2">
-                <Label htmlFor="details">Детали</Label>
-                <Textarea id="details" name="details" rows={4} placeholder="Опишите ваш запрос" />
+                <Label htmlFor="details">{t('booking.form.details')}</Label>
+                <Textarea id="details" name="details" rows={4} placeholder={t('booking.placeholders.details')} />
               </div>
               <DialogFooter>
                 <DialogClose asChild>
-                  <Button type="button" variant="secondary" disabled={animating}>Отмена</Button>
+                  <Button type="button" variant="secondary" disabled={animating}>{t('booking.cancel')}</Button>
                 </DialogClose>
-                <Button type="submit" variant="primary" disabled={animating}>Отправить</Button>
+                <Button type="submit" variant="primary" disabled={animating}>{t('booking.submit')}</Button>
               </DialogFooter>
             </form>
           </div>
