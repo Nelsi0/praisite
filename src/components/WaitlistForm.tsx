@@ -1,0 +1,73 @@
+import React, { useState } from 'react';
+import { Input } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
+import { useToast } from '@/hooks/use-toast';
+import { useI18n } from '@/i18n/i18n';
+import { supabase } from '@/integrations/supabase/client';
+
+interface WaitlistFormProps {
+  product: string;
+  compact?: boolean;
+}
+
+const WaitlistForm: React.FC<WaitlistFormProps> = ({ product, compact = false }) => {
+  const { toast } = useToast();
+  const { lang, t } = useI18n();
+  const [email, setEmail] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [botField, setBotField] = useState(''); // honeypot
+
+  const onSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (botField) return; // bot detected
+    if (!email) return;
+    setLoading(true);
+    try {
+      const { error } = await supabase.from('waitlist').insert({
+        email,
+        product,
+        lang,
+        source_path: window.location.pathname,
+      });
+      if (error) throw error;
+      toast({ title: t('waitlist.success') });
+      setEmail('');
+    } catch (err) {
+      console.error(err);
+      toast({ title: t('waitlist.error') });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <form onSubmit={onSubmit} className={`flex ${compact ? 'gap-2' : 'gap-3'} items-center`}>
+      <label className="sr-only" htmlFor={`email-${product}`}>{t('waitlist.email.placeholder')}</label>
+      <Input
+        id={`email-${product}`}
+        type="email"
+        inputMode="email"
+        autoComplete="email"
+        placeholder={t('waitlist.email.placeholder')}
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+        className={compact ? 'h-10' : 'h-12'}
+        required
+      />
+      {/* Honeypot field */}
+      <input
+        type="text"
+        value={botField}
+        onChange={(e) => setBotField(e.target.value)}
+        className="hidden"
+        tabIndex={-1}
+        aria-hidden="true"
+      />
+      <Button type="submit" variant="royal" size={compact ? 'sm' : 'default'} disabled={loading} aria-label={t('waitlist.cta')}>
+        {loading ? '…' : t('waitlist.cta')}
+      </Button>
+    </form>
+  );
+};
+
+export default WaitlistForm;

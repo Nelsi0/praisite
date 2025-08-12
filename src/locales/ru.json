@@ -17,5 +17,9 @@
   "home.productsTeaser.title": "Продукты",
   "home.productsTeaser.subtitle": "Наши SaaS‑инструменты — присоединяйтесь к листам ожидания.",
   "home.blogTeaser.title": "Свежие материалы блога",
-  "home.blogTeaser.subtitle": "Инсайты об автоматизации, продукте и росте."
+  "home.blogTeaser.subtitle": "Инсайты об автоматизации, продукте и росте.",
+  "waitlist.email.placeholder": "Ваш email",
+  "waitlist.cta": "Записаться в лист ожидания",
+  "waitlist.success": "Готово! Мы уведомим вас.",
+  "waitlist.error": "Не удалось отправить. Попробуйте позже."
 }

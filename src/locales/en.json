@@ -17,5 +17,9 @@
   "home.productsTeaser.title": "Products",
   "home.productsTeaser.subtitle": "SaaS tools we're building — join waitlists.",
   "home.blogTeaser.title": "Latest from the blog",
-  "home.blogTeaser.subtitle": "Insights on automation, product, and growth."
+  "home.blogTeaser.subtitle": "Insights on automation, product, and growth.",
+  "waitlist.email.placeholder": "Your email",
+  "waitlist.cta": "Join waitlist",
+  "waitlist.success": "Thanks! We’ll notify you.",
+  "waitlist.error": "Couldn’t submit. Please try again."
 }

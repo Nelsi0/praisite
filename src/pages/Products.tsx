@@ -3,6 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import { useLocation } from 'react-router-dom';
 import Navigation from '@/components/Navigation';
 import HreflangLinks from '@/components/seo/HreflangLinks';
+import WaitlistForm from '@/components/WaitlistForm';
 
 const Products: React.FC = () => {
   const { pathname } = useLocation();
@@ -44,7 +45,7 @@ const Products: React.FC = () => {
               <li>Idempotent sync jobs</li>
               <li>Schema versioning</li>
             </ul>
-            <a href="#" className="text-royal hover:underline" aria-label="Join Data Mesh Sync beta">Join beta</a>
+            <WaitlistForm product="Data Mesh Sync" />
           </article>
 
           {/* In-dev */}
@@ -58,7 +59,7 @@ const Products: React.FC = () => {
               <li>Contextual step guidance</li>
               <li>Versioned approvals</li>
             </ul>
-            <a href="#" className="text-royal hover:underline" aria-label="Join Runbooks AI waitlist">Join waitlist</a>
+            <WaitlistForm product="Runbooks AI" />
           </article>
         </div>
       </main>
