@@ -129,7 +129,7 @@ const Process = () => {
                 </div>
 
                 {/* Hover Effect */}
-                <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-lime/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity -z-10"></div>
+                <div className="absolute inset-x-0 -inset-y-4 md:-inset-y-6 rounded-2xl bg-gradient-to-br from-lime/5 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:scale-y-110 origin-center -z-10"></div>
               </div>
             ))}
           </div>
