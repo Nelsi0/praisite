@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { animate, inView } from 'motion';
+import { useI18n } from '@/i18n/i18n';
 
 const prefersReducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -21,6 +22,7 @@ const rows: Row[] = [
 
 const PainsSolutionsMapper: React.FC = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
+  const { t } = useI18n();
 
   useEffect(() => {
     const el = sectionRef.current;
@@ -75,7 +77,7 @@ const PainsSolutionsMapper: React.FC = () => {
             <span className="text-slate text-sm font-mono tracking-wider">BEFORE → AFTER</span>
             <div className="text-lime">]</div>
           </div>
-          <h2 className="text-display-2 text-white">From friction to flow</h2>
+          <h2 className="text-display-2 text-white">{t('pains.title')}</h2>
         </div>
 
         <div ref={sectionRef} className="grid gap-4">
