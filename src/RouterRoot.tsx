@@ -16,7 +16,6 @@ import Academy from '@/pages/Academy';
 
 import NotFound from '@/pages/NotFound';
 import BlogPost from '@/pages/BlogPost';
-import GlobalSpotlight from '@/components/GlobalSpotlight';
 import { BookingDialogProvider } from '@/components/BookingDialogProvider';
 const LangLayout: React.FC = () => {
   return (
@@ -31,7 +30,6 @@ const LangLayout: React.FC = () => {
           </Helmet>
           {/* Global breadcrumbs JSON-LD for current path */}
           <SeoBreadcrumbs />
-          <GlobalSpotlight />
           <Outlet />
         </>
       </BookingDialogProvider>
