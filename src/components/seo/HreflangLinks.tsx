@@ -1,11 +1,11 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useLocation } from 'react-router-dom';
-import { useI18n } from '@/i18n/i18n';
+
 
 const HreflangLinks: React.FC = () => {
   const { pathname } = useLocation();
-  const { lang } = useI18n();
+  
 
   const host = 'https://prai.tech';
   const langs: Array<'en' | 'ru' | 'ua'> = ['en', 'ru', 'ua'];
