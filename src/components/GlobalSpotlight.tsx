@@ -1,7 +1,12 @@
 import React from 'react';
+import { useLocation } from 'react-router-dom';
 
 const GlobalSpotlight: React.FC = () => {
+  const { pathname } = useLocation();
+  const disabled = /^\/(en|ru|ua)$/.test(pathname);
+
   React.useEffect(() => {
+    if (disabled) return;
     const root = document.documentElement;
     let raf = 0;
     let x = Math.round(window.innerWidth / 2);
@@ -42,8 +47,9 @@ const GlobalSpotlight: React.FC = () => {
       window.removeEventListener('touchmove', onTouch);
       if (raf) cancelAnimationFrame(raf);
     };
-  }, []);
+  }, [disabled]);
 
+  if (disabled) return null;
   return <div aria-hidden className="spotlight-screen" />;
 };
 
