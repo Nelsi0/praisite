@@ -8,9 +8,10 @@ import { supabase } from '@/integrations/supabase/client';
 interface WaitlistFormProps {
   product: string;
   compact?: boolean;
+  onSubmitted?: () => void;
 }
 
-const WaitlistForm: React.FC<WaitlistFormProps> = ({ product, compact = false }) => {
+const WaitlistForm: React.FC<WaitlistFormProps> = ({ product, compact = false, onSubmitted }) => {
   const { toast } = useToast();
   const { lang, t } = useI18n();
   const [email, setEmail] = useState('');
@@ -32,6 +33,7 @@ const WaitlistForm: React.FC<WaitlistFormProps> = ({ product, compact = false })
       if (error) throw error;
       toast({ title: t('waitlist.success') });
       setEmail('');
+      onSubmitted?.();
     } catch (err) {
       console.error(err);
       toast({ title: t('waitlist.error') });

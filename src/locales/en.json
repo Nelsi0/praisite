@@ -93,7 +93,8 @@
   "waitlist.cta": "Join waitlist",
   "waitlist.success": "Thanks! We’ll notify you.",
   "waitlist.error": "Couldn’t submit. Please try again.",
-
+  "waitlist.title": "Join the waitlist",
+  "waitlist.subtitle": "Leave your email and we’ll notify you when it’s ready.",
   "showcase.title": "See what's possible with AI automations",
   "showcase.subtitle": "A quick video overview of outcomes and workflows.",
   "showcase.links.cases": "Case Studies",

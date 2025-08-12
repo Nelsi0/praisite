@@ -3,7 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import { useLocation } from 'react-router-dom';
 import Navigation from '@/components/Navigation';
 import HreflangLinks from '@/components/seo/HreflangLinks';
-import WaitlistForm from '@/components/WaitlistForm';
+import WaitlistDialog from '@/components/WaitlistDialog';
 import { useI18n } from '@/i18n/i18n';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -73,7 +73,7 @@ const Products: React.FC = () => {
               <li>{t('products.dataMeshSync.features.1')}</li>
               <li>{t('products.dataMeshSync.features.2')}</li>
             </ul>
-            <div className="mt-auto w-full"><WaitlistForm product={t('products.dataMeshSync.name')} compact /></div>
+            <div className="mt-auto w-full"><WaitlistDialog product={t('products.dataMeshSync.name')} size="sm" /></div>
           </article>
 
           <article className="rounded-2xl border border-lime/10 p-6 bg-midnight/40 shadow-card card-hover flex flex-col h-full">
@@ -88,7 +88,7 @@ const Products: React.FC = () => {
               <li>{t('products.runbooksAi.features.1')}</li>
               <li>{t('products.runbooksAi.features.2')}</li>
             </ul>
-            <div className="mt-auto w-full"><WaitlistForm product={t('products.runbooksAi.name')} compact /></div>
+            <div className="mt-auto w-full"><WaitlistDialog product={t('products.runbooksAi.name')} size="sm" /></div>
           </article>
         </div>
       </main>
