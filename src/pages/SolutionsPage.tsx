@@ -153,17 +153,17 @@ const SolutionsPage: React.FC = () => {
         <h1 className="text-display-1 mb-10">{t('nav.solutions')}</h1>
 
         <Tabs value={tab} onValueChange={(v) => setTab(v as TabKey)} className="w-full">
-          <TabsList className="w-full inline-flex items-center justify-start gap-2 overflow-x-auto no-scrollbar whitespace-nowrap snap-x snap-mandatory bg-midnight/60 border border-lime/10 rounded-2xl px-2 py-3 md:py-4 min-h-[56px] md:justify-center md:flex-wrap md:whitespace-normal">
-            <TabsTrigger value="automations" className="rounded-xl px-3 py-2 text-sm shrink-0 whitespace-nowrap data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
+          <TabsList className="w-fit mx-auto inline-flex flex-wrap items-center content-center justify-center gap-2 bg-midnight/60 border border-lime/10 rounded-2xl px-2 py-3 md:py-4 min-h-[56px]">
+            <TabsTrigger value="automations" className="rounded-xl px-3 py-2 text-sm whitespace-normal break-words data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
               <Cpu className="w-4 h-4 mr-2" /> {t('solutionsPage.tabs.automations')}
             </TabsTrigger>
-            <TabsTrigger value="integrations" className="rounded-xl px-3 py-2 text-sm shrink-0 whitespace-nowrap data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
+            <TabsTrigger value="integrations" className="rounded-xl px-3 py-2 text-sm whitespace-normal break-words data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
               <Network className="w-4 h-4 mr-2" /> {t('solutionsPage.tabs.integrations')}
             </TabsTrigger>
-            <TabsTrigger value="agents" className="rounded-xl px-3 py-2 text-sm shrink-0 whitespace-nowrap data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
+            <TabsTrigger value="agents" className="rounded-xl px-3 py-2 text-sm whitespace-normal break-words data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
               <Clock className="w-4 h-4 mr-2" /> {t('solutionsPage.tabs.agents')}
             </TabsTrigger>
-            <TabsTrigger value="reporting" className="rounded-xl px-3 py-2 text-sm shrink-0 whitespace-nowrap data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
+            <TabsTrigger value="reporting" className="rounded-xl px-3 py-2 text-sm whitespace-normal break-words data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
               <BarChart3 className="w-4 h-4 mr-2" /> {t('solutionsPage.tabs.reporting')}
             </TabsTrigger>
           </TabsList>

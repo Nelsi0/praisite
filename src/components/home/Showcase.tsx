@@ -68,12 +68,12 @@ const Showcase: React.FC = () => {
               {t('showcase.title')}
             </h2>
             <p className="text-slate max-w-2xl mx-auto mb-8">{t('showcase.subtitle')}</p>
-            <div className="flex items-center justify-center gap-3">
-              <MagneticButton onClick={booking.open} size="lg" variant="primary" className="group">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
+              <MagneticButton onClick={booking.open} size="lg" variant="primary" className="group w-full sm:w-auto whitespace-normal sm:whitespace-nowrap">
                 {t('cta.book')}
               </MagneticButton>
-              <Link to={basePath('/case-studies')} className="inline-block">
-                <Button size="lg" variant="secondary" className="hover-scale">
+              <Link to={basePath('/case-studies')} className="w-full sm:w-auto inline-block">
+                <Button size="lg" variant="secondary" className="hover-scale w-full sm:w-auto whitespace-normal sm:whitespace-nowrap">
                   {t('cta.seeCases')}
                 </Button>
               </Link>

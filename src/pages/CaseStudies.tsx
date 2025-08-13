@@ -59,9 +59,9 @@ const CaseStudies: React.FC = () => {
         <p className="text-slate max-w-3xl">{t('home.casePreview.subtitle')}</p>
         <div className="mt-6">
           <Tabs value={filter} onValueChange={setFilter}>
-            <TabsList className="bg-midnight/60 border border-lime/10 rounded-2xl p-1 flex flex-wrap gap-2">
+            <TabsList className="w-full inline-flex items-center gap-2 overflow-x-auto no-scrollbar whitespace-nowrap snap-x snap-mandatory bg-midnight/60 border border-lime/10 rounded-2xl p-1">
               {categories.map((cat) => (
-                <TabsTrigger key={cat} value={cat} className="rounded-xl data-[state=active]:bg-primary data-[state=active]:text-primary-foreground text-sm">
+                <TabsTrigger key={cat} value={cat} className="rounded-xl px-3 py-2 text-sm shrink-0 whitespace-nowrap snap-start data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
                   {cat}
                 </TabsTrigger>
               ))}

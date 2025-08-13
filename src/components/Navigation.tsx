@@ -118,9 +118,9 @@ const Navigation = () => {
               <Link to={basePath('/case-studies')} className="block text-white hover:text-lime transition-colors py-3" onClick={() => setIsOpen(false)}>{t('nav.caseStudies')}</Link>
               <Link to={basePath('/academy')} className="block text-white hover:text-lime transition-colors py-3" onClick={() => setIsOpen(false)}>{t('nav.academy')}</Link>
               <Link to={basePath('/blog')} className="block text-white hover:text-lime transition-colors py-3" onClick={() => setIsOpen(false)}>{t('nav.blog')}</Link>
-              <div className="pt-4 flex items-center justify-between">
+              <div className="pt-4 flex flex-col gap-4 items-stretch">
                 <LanguageSwitcher />
-                <MagneticButton onClick={() => { setIsOpen(false); booking.open(); }} variant="primary" size="default" className="w-full">
+                <MagneticButton onClick={() => { setIsOpen(false); booking.open(); }} variant="primary" size="default" className="w-full whitespace-normal sm:whitespace-nowrap">
                   {t('cta.book')}
                 </MagneticButton>
               </div>
