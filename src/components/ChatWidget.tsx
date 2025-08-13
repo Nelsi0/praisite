@@ -4,6 +4,8 @@ import { Button } from '@/components/ui/button';
 import { useToast } from '@/components/ui/use-toast';
 import { supabase } from '@/integrations/supabase/client';
 import { useI18n } from '@/i18n/i18n';
+import { Drawer, DrawerContent, DrawerHeader, DrawerTitle, DrawerDescription } from '@/components/ui/drawer';
+import { useIsMobile } from '@/hooks/use-mobile';
 
 interface ChatWidgetProps {
   open: boolean;
@@ -31,6 +33,7 @@ const ChatWidget: React.FC<ChatWidgetProps> = ({ open, onClose, onFullyClose }) 
   const [loading, setLoading] = useState(false);
   const endRef = useRef<HTMLDivElement | null>(null);
 
+  const isMobile = useIsMobile();
   const canSend = useMemo(() => input.trim().length > 0 && !loading, [input, loading]);
 
   useEffect(() => {
@@ -88,7 +91,54 @@ const ChatWidget: React.FC<ChatWidgetProps> = ({ open, onClose, onFullyClose }) 
 
   if (!open) return null;
 
-  return (
+  return isMobile ? (
+    <Drawer open={open} onOpenChange={(v) => { if (!v) onClose(); }}>
+      <DrawerContent className="h-[85dvh] max-h-[85dvh] rounded-t-2xl p-0">
+        <DrawerHeader className="px-4 py-3">
+          <DrawerTitle>{t('chat.title')}</DrawerTitle>
+          <DrawerDescription>{t('chat.subtitle')}</DrawerDescription>
+        </DrawerHeader>
+
+        {/* Messages */}
+        <div className="flex-1 overflow-y-auto px-3 py-3 space-y-3 no-scrollbar">
+          {messages.map((m) => (
+            <div
+              key={m.id}
+              className={
+                m.role === 'user'
+                  ? 'ml-auto max-w-[85%] rounded-lg bg-primary text-primary-foreground px-3 py-2 text-sm shadow'
+                  : 'mr-auto max-w-[85%] rounded-lg bg-muted text-foreground px-3 py-2 text-sm shadow'
+              }
+            >
+              {m.content}
+            </div>
+          ))}
+          {loading && (
+            <div className="mr-auto max-w-[85%] rounded-lg bg-muted text-foreground px-3 py-2 text-sm shadow">
+              <span className="opacity-70">{t('chat.typing')}</span>
+            </div>
+          )}
+          <div ref={endRef} />
+        </div>
+
+        {/* Input */}
+        <form onSubmit={handleSend} className="border-t p-2 flex gap-2 sticky bottom-0 bg-background">
+          <input
+            aria-label={t('chat.inputAria')}
+            className="flex-1 bg-background border rounded-md px-3 py-2 text-base md:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            placeholder={t('chat.placeholder')}
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            disabled={loading}
+          />
+          <Button type="submit" size="sm" disabled={!canSend} className="gap-1">
+            <Send className="w-4 h-4" />
+            {t('chat.send')}
+          </Button>
+        </form>
+      </DrawerContent>
+    </Drawer>
+  ) : (
     <div className="fixed bottom-24 right-6 z-50 animate-enter">
       <div className="w-[22rem] max-w-[calc(100vw-2rem)] h-[28rem] bg-background text-foreground border rounded-xl shadow-royal-glow flex flex-col overflow-hidden">
         {/* Header */}
@@ -107,7 +157,7 @@ const ChatWidget: React.FC<ChatWidgetProps> = ({ open, onClose, onFullyClose }) 
         </div>
 
         {/* Messages */}
-        <div className="flex-1 overflow-y-auto px-3 py-3 space-y-3">
+        <div className="flex-1 overflow-y-auto px-3 py-3 space-y-3 no-scrollbar">
           {messages.map((m) => (
             <div
               key={m.id}
@@ -132,7 +182,7 @@ const ChatWidget: React.FC<ChatWidgetProps> = ({ open, onClose, onFullyClose }) 
         <form onSubmit={handleSend} className="border-t p-2 flex gap-2">
           <input
             aria-label={t('chat.inputAria')}
-            className="flex-1 bg-background border rounded-md px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="flex-1 bg-background border rounded-md px-3 py-2 text-base md:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             placeholder={t('chat.placeholder')}
             value={input}
             onChange={(e) => setInput(e.target.value)}

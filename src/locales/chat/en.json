@@ -9,5 +9,9 @@
   "chat.inputAria": "Your message",
   "chat.unavailable.title": "AI unavailable",
   "chat.unavailable.desc": "The AI service is not configured yet. Set OPENAI_API_KEY in Supabase secrets.",
-  "chat.unavailable.inline": "I cannot access the AI service right now. Please try again later. If you are the site owner, add OPENAI_API_KEY to Supabase secrets."
+  "chat.unavailable.inline": "I cannot access the AI service right now. Please try again later. If you are the site owner, add OPENAI_API_KEY to Supabase secrets.",
+  "chat.telegramAria": "Chat on Telegram",
+  "chat.whatsappAria": "Chat on WhatsApp",
+  "chat.chatAria": "Open AI chat",
+  "chat.whatsappDefaultText": "Hello! I'd like to discuss a project."
 }

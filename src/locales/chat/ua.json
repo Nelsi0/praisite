@@ -9,5 +9,9 @@
   "chat.inputAria": "Ваше повідомлення",
   "chat.unavailable.title": "ІІ недоступний",
   "chat.unavailable.desc": "Сервіс ІІ ще не налаштований. Додайте OPENAI_API_KEY у секрети Supabase.",
-  "chat.unavailable.inline": "Зараз не можу звернутися до сервісу ІІ. Спробуйте пізніше. Якщо ви власник сайту, додайте OPENAI_API_KEY у секрети Supabase."
+  "chat.unavailable.inline": "Зараз не можу звернутися до сервісу ІІ. Спробуйте пізніше. Якщо ви власник сайту, додайте OPENAI_API_KEY у секрети Supabase.",
+  "chat.telegramAria": "Чат у Telegram",
+  "chat.whatsappAria": "Чат у WhatsApp",
+  "chat.chatAria": "Відкрити ІІ‑чат",
+  "chat.whatsappDefaultText": "Вітаю! Хочу обговорити проєкт."
 }

@@ -21,6 +21,13 @@ const Navigation = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isOpen]);
+
   const { pathname } = useLocation();
   const isActive = (path: string) => pathname.startsWith(basePath(path));
 
@@ -95,7 +102,7 @@ const Navigation = () => {
 
           {/* Mobile Menu Toggle */}
           <button 
-            className="md:hidden text-white hover:text-lime transition-colors"
+            className="md:hidden text-white hover:text-lime transition-colors h-11 w-11 inline-flex items-center justify-center"
             onClick={() => setIsOpen(!isOpen)}
           >
             {isOpen ? <X size={24} /> : <Menu size={24} />}
@@ -104,13 +111,13 @@ const Navigation = () => {
 
         {/* Mobile Menu */}
         {isOpen && (
-          <div className="md:hidden absolute top-20 left-0 w-full bg-midnight/95 backdrop-blur-md border-b border-lime/10">
+          <div className="md:hidden absolute top-20 left-0 w-full bg-midnight/95 backdrop-blur-md border-b border-lime/10 pb-[calc(env(safe-area-inset-bottom,0)+1rem)]">
             <div className="px-6 py-6 space-y-6">
-              <Link to={basePath('/solutions')} className="block text-white hover:text-lime transition-colors" onClick={() => setIsOpen(false)}>{t('nav.solutions')}</Link>
-              <Link to={basePath('/products')} className="block text-white hover:text-lime transition-colors" onClick={() => setIsOpen(false)}>{t('nav.products')}</Link>
-              <Link to={basePath('/case-studies')} className="block text-white hover:text-lime transition-colors" onClick={() => setIsOpen(false)}>{t('nav.caseStudies')}</Link>
-              <Link to={basePath('/academy')} className="block text-white hover:text-lime transition-colors" onClick={() => setIsOpen(false)}>{t('nav.academy')}</Link>
-              <Link to={basePath('/blog')} className="block text-white hover:text-lime transition-colors" onClick={() => setIsOpen(false)}>{t('nav.blog')}</Link>
+              <Link to={basePath('/solutions')} className="block text-white hover:text-lime transition-colors py-3" onClick={() => setIsOpen(false)}>{t('nav.solutions')}</Link>
+              <Link to={basePath('/products')} className="block text-white hover:text-lime transition-colors py-3" onClick={() => setIsOpen(false)}>{t('nav.products')}</Link>
+              <Link to={basePath('/case-studies')} className="block text-white hover:text-lime transition-colors py-3" onClick={() => setIsOpen(false)}>{t('nav.caseStudies')}</Link>
+              <Link to={basePath('/academy')} className="block text-white hover:text-lime transition-colors py-3" onClick={() => setIsOpen(false)}>{t('nav.academy')}</Link>
+              <Link to={basePath('/blog')} className="block text-white hover:text-lime transition-colors py-3" onClick={() => setIsOpen(false)}>{t('nav.blog')}</Link>
               <div className="pt-4 flex items-center justify-between">
                 <LanguageSwitcher />
                 <MagneticButton onClick={() => { setIsOpen(false); booking.open(); }} variant="primary" size="default" className="w-full">

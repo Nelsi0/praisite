@@ -2,9 +2,9 @@ import React, { useEffect, useState } from 'react';
 import { Send, MessageCircle, Bot, X } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
 import ChatWidget from '@/components/ChatWidget';
+import { useI18n } from '@/i18n/i18n';
 
 const TELEGRAM_URL = 'https://t.me/praitech';
-const WHATSAPP_URL = 'https://wa.me/1234567890?text=Hello%20PRAI%20Tech';
 
 const QuickButtons: React.FC = () => {
   const [open, setOpen] = useState(false);
@@ -19,14 +19,15 @@ const QuickButtons: React.FC = () => {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, []);
+  const { t } = useI18n();
+  const WHATSAPP_URL = `https://wa.me/1234567890?text=${encodeURIComponent(t('chat.whatsappDefaultText'))}`;
 
   const closeAll = () => {
     setOpen(false);
     setChatOpen(false);
   };
-
   return (
-    <div className="fixed bottom-6 right-6 z-50">
+    <div className="fixed right-[calc(env(safe-area-inset-right,0)+1.5rem)] bottom-[calc(env(safe-area-inset-bottom,0)+1.5rem)] z-50">
       {/* Backdrop to close on outside click */}
       {open && (
         <button
@@ -87,7 +88,7 @@ const QuickButtons: React.FC = () => {
           type="button"
           aria-label={open ? 'Close contact menu' : 'Open contact menu'}
           onClick={() => setOpen((v) => !v)}
-          className="group inline-flex items-center justify-center w-14 h-14 rounded-full bg-primary text-primary-foreground shadow-royal-glow hover:shadow-glow-hover transition-transform duration-200 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="group inline-flex items-center justify-center w-14 h-14 rounded-full bg-primary text-primary-foreground shadow-royal-glow hover:shadow-glow-hover transition-transform duration-200 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none"
         >
           {open ? <X className="w-6 h-6" /> : <MessageCircle className="w-6 h-6" />}
         </button>
