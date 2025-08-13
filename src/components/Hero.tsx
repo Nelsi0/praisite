@@ -108,12 +108,12 @@ const Hero = () => {
           </div>
 
           {/* Main Headline */}
-          <h1 className="text-display-1 mb-6 animate-fade-in">
+          <h1 className="text-display-2 sm:text-display-1 mb-6 animate-fade-in text-center text-balance leading-tight break-words">
             {t('home.headline')}
           </h1>
 
           {/* Subheadline */}
-          <p className="text-xl md:text-2xl text-slate mb-12 max-w-3xl mx-auto leading-relaxed animate-fade-in" style={{ animationDelay: '0.2s' }}>
+          <p className="text-base sm:text-xl md:text-2xl text-slate mb-12 max-w-3xl mx-auto leading-relaxed animate-fade-in text-pretty break-words text-center" style={{ animationDelay: '0.2s' }}>
             {t('home.sub')}
           </p>
 
