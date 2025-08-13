@@ -1,0 +1,13 @@
+{
+  "chat.title": "ІІ‑асистент",
+  "chat.subtitle": "Запитайте про рішення, ціни або що завгодно",
+  "chat.welcome": "Привіт! Я ваш ІІ‑асистент. Питайте про наші продукти та послуги.",
+  "chat.placeholder": "Введіть повідомлення...",
+  "chat.typing": "Асистент друкує…",
+  "chat.send": "Надіслати",
+  "chat.closeAria": "Закрити чат",
+  "chat.inputAria": "Ваше повідомлення",
+  "chat.unavailable.title": "ІІ недоступний",
+  "chat.unavailable.desc": "Сервіс ІІ ще не налаштований. Додайте OPENAI_API_KEY у секрети Supabase.",
+  "chat.unavailable.inline": "Зараз не можу звернутися до сервісу ІІ. Спробуйте пізніше. Якщо ви власник сайту, додайте OPENAI_API_KEY у секрети Supabase."
+}

@@ -3,12 +3,16 @@ import { useParams, useNavigate, useLocation } from 'react-router-dom';
 import en from '@/locales/en.json';
 import ru from '@/locales/ru.json';
 import ua from '@/locales/ua.json';
+import chatEn from '@/locales/chat/en.json';
+import chatRu from '@/locales/chat/ru.json';
+import chatUa from '@/locales/chat/ua.json';
 
 export type Lang = 'en' | 'ru' | 'ua';
 
 type Dict = Record<string, string>;
 
 const dictionaries: Record<Lang, Dict> = { en, ru, ua };
+const chatDictionaries: Record<Lang, Dict> = { en: chatEn, ru: chatRu, ua: chatUa };
 
 interface I18nContextValue {
   lang: Lang;
@@ -31,7 +35,10 @@ export const I18nProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const location = useLocation();
   const lang = (params.lang as Lang) || 'en';
 
-  const dict = dictionaries[lang] ?? dictionaries.en;
+  const dict = useMemo(() => ({
+    ...(dictionaries[lang] ?? dictionaries.en),
+    ...(chatDictionaries[lang] ?? chatDictionaries.en),
+  }), [lang]);
 
   const value = useMemo<I18nContextValue>(() => ({
     lang,

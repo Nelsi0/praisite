@@ -3,6 +3,7 @@ import { X, Send } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/components/ui/use-toast';
 import { supabase } from '@/integrations/supabase/client';
+import { useI18n } from '@/i18n/i18n';
 
 interface ChatWidgetProps {
   open: boolean;
@@ -18,11 +19,12 @@ interface ChatMessage {
 
 const ChatWidget: React.FC<ChatWidgetProps> = ({ open, onClose, onFullyClose }) => {
   const { toast } = useToast();
+  const { t, lang } = useI18n();
   const [messages, setMessages] = useState<ChatMessage[]>(() => [
     {
       id: 'welcome',
       role: 'assistant',
-      content: "Hi! I'm your AI assistant. Ask me anything about our products and services.",
+      content: t('chat.welcome'),
     },
   ]);
   const [input, setInput] = useState('');
@@ -38,6 +40,12 @@ const ChatWidget: React.FC<ChatWidgetProps> = ({ open, onClose, onFullyClose }) 
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages]);
+
+  useEffect(() => {
+    setMessages((prev) =>
+      prev.map((m) => (m.id === 'welcome' ? { ...m, content: t('chat.welcome') } : m))
+    );
+  }, [lang, t]);
 
   const handleSend = async (e?: React.FormEvent) => {
     e?.preventDefault();
@@ -65,14 +73,12 @@ const ChatWidget: React.FC<ChatWidgetProps> = ({ open, onClose, onFullyClose }) 
       const assistantMsg: ChatMessage = {
         id: crypto.randomUUID(),
         role: 'assistant',
-        content:
-          'I cannot access the AI service right now. Please try again later. If you are the site owner, add OPENAI_API_KEY to Supabase secrets.',
+        content: t('chat.unavailable.inline'),
       };
       setMessages((prev) => [...prev, assistantMsg]);
       toast({
-        title: 'AI unavailable',
-        description:
-          err?.message || 'The AI service is not configured yet. Set OPENAI_API_KEY in Supabase secrets.',
+        title: t('chat.unavailable.title'),
+        description: err?.message || t('chat.unavailable.desc'),
         variant: 'destructive',
       });
     } finally {
@@ -88,11 +94,11 @@ const ChatWidget: React.FC<ChatWidgetProps> = ({ open, onClose, onFullyClose }) 
         {/* Header */}
         <div className="flex items-center justify-between px-4 py-3 border-b bg-card/60 backdrop-blur-sm">
           <div>
-            <h2 className="text-sm font-semibold">AI Assistant</h2>
-            <p className="text-xs text-muted-foreground">Ask about solutions, pricing, or anything else</p>
+            <h2 className="text-sm font-semibold">{t('chat.title')}</h2>
+            <p className="text-xs text-muted-foreground">{t('chat.subtitle')}</p>
           </div>
           <button
-            aria-label="Close chat"
+            aria-label={t('chat.closeAria')}
             onClick={onClose}
             className="inline-flex items-center justify-center w-8 h-8 rounded-md hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
@@ -116,7 +122,7 @@ const ChatWidget: React.FC<ChatWidgetProps> = ({ open, onClose, onFullyClose }) 
           ))}
           {loading && (
             <div className="mr-auto max-w-[85%] rounded-lg bg-muted text-foreground px-3 py-2 text-sm shadow">
-              <span className="opacity-70">Assistant is typing…</span>
+              <span className="opacity-70">{t('chat.typing')}</span>
             </div>
           )}
           <div ref={endRef} />
@@ -125,16 +131,16 @@ const ChatWidget: React.FC<ChatWidgetProps> = ({ open, onClose, onFullyClose }) 
         {/* Input */}
         <form onSubmit={handleSend} className="border-t p-2 flex gap-2">
           <input
-            aria-label="Your message"
+            aria-label={t('chat.inputAria')}
             className="flex-1 bg-background border rounded-md px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            placeholder="Type your message..."
+            placeholder={t('chat.placeholder')}
             value={input}
             onChange={(e) => setInput(e.target.value)}
             disabled={loading}
           />
           <Button type="submit" size="sm" disabled={!canSend} className="gap-1">
             <Send className="w-4 h-4" />
-            Send
+            {t('chat.send')}
           </Button>
         </form>
       </div>
