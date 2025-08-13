@@ -179,11 +179,11 @@ export const BookingDialogProvider: React.FC<{
                 <Label htmlFor="details">{t('booking.form.details')}</Label>
                 <Textarea id="details" name="details" rows={4} placeholder={t('booking.placeholders.details')} />
               </div>
-              <DialogFooter>
+              <DialogFooter className="flex-row items-center justify-end gap-2">
                 <DialogClose asChild>
-                  <Button type="button" variant="secondary" disabled={animating}>{t('booking.cancel')}</Button>
+                  <Button type="button" variant="secondary" size="lg" disabled={animating}>{t('booking.cancel')}</Button>
                 </DialogClose>
-                <Button type="submit" variant="primary" disabled={animating} className="py-0 my-[10px]">{t('booking.submit')}</Button>
+                <Button type="submit" variant="primary" size="lg" disabled={animating}>{t('booking.submit')}</Button>
               </DialogFooter>
             </form>
           </div>
