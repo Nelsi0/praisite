@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { Send, Phone, MessageCircle, Bot, X } from 'lucide-react';
+import { Send, MessageCircle, Bot, X } from 'lucide-react';
+import { FaWhatsapp } from 'react-icons/fa';
 import ChatWidget from '@/components/ChatWidget';
 
 const TELEGRAM_URL = 'https://t.me/praitech';
@@ -62,7 +63,7 @@ const QuickButtons: React.FC = () => {
           }`}
           style={{ willChange: 'transform, opacity' }}
         >
-          <Phone className="w-5 h-5" />
+          <FaWhatsapp className="w-5 h-5" />
         </a>
 
         {/* Petal: Chat */}
