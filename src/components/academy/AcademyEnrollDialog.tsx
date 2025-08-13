@@ -14,7 +14,7 @@ const AcademyEnrollDialog: React.FC<AcademyEnrollDialogProps> = ({ open, onOpenC
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="mx-4 w-[min(92vw,480px)] rounded-xl sm:max-w-2xl">
+      <DialogContent className="mx-4 w-[min(100vw-2rem,640px)] rounded-xl sm:max-w-3xl">
         <DialogHeader>
           <DialogTitle>
             {t("academy.enroll.dialogTitle")} {course ? `— ${course}` : ""}
