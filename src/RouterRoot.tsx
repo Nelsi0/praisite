@@ -13,10 +13,10 @@ import CaseStudies from '@/pages/CaseStudies';
 import CaseStudy from '@/pages/CaseStudy';
 import Blog from '@/pages/Blog';
 import Academy from '@/pages/Academy';
-
 import NotFound from '@/pages/NotFound';
 import BlogPost from '@/pages/BlogPost';
 import { BookingDialogProvider } from '@/components/BookingDialogProvider';
+import QuickButtons from '@/components/QuickButtons';
 const LangLayout: React.FC = () => {
   return (
     <I18nProvider>
@@ -31,6 +31,7 @@ const LangLayout: React.FC = () => {
           {/* Global breadcrumbs JSON-LD for current path */}
           <SeoBreadcrumbs />
           <Outlet />
+          <QuickButtons />
         </>
       </BookingDialogProvider>
     </I18nProvider>
