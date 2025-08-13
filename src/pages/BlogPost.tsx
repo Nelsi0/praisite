@@ -126,7 +126,7 @@ return (
     <Navigation />
     <ReadingProgress targetRef={articleRef as any} />
 
-    <main id="main-content" className="container mx-auto px-6 py-24 overflow-x-clip">
+    <main id="main-content" className="container mx-auto px-6 py-24">
       <PostHero title={meta.title} date={meta.date} cover={meta.cover} coverAlt={(meta as any).coverAltKey ? t((meta as any).coverAltKey) : meta.title} />
 
       <div className="grid gap-10 lg:grid-cols-[56px_minmax(0,1fr)_256px]">

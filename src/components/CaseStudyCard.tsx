@@ -64,12 +64,12 @@ const CaseStudyCard: React.FC<CaseStudyCardProps> = ({ title, subtitle, kpi, slu
     >
       <div className="mb-6">
         <div className="text-slate text-sm">{subtitle}</div>
-        <h3 className="text-white text-xl font-semibold mt-1">{title}</h3>
+        <h3 className="text-white text-xl font-semibold mt-1 break-words text-pretty">{title}</h3>
       </div>
       <div className="flex items-center justify-between">
         <div>
           <div className="text-slate text-xs">{t('cases.outcome')}</div>
-          <div className="text-lime text-lg font-semibold">{kpi}</div>
+          <div className="text-lime text-lg font-semibold break-words">{kpi}</div>
         </div>
         {slug ? (
           <Link to={basePath(`/case-studies/${slug}`)} className="inline-flex items-center text-royal hover:text-lime transition-colors group" aria-label={`${t('cases.read')}: ${title}`}>
