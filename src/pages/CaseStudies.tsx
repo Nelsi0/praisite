@@ -59,7 +59,7 @@ const CaseStudies: React.FC = () => {
         <p className="text-slate max-w-3xl">{t('home.casePreview.subtitle')}</p>
         <div className="mt-6">
           <Tabs value={filter} onValueChange={setFilter}>
-            <TabsList className="grid grid-cols-2 sm:grid-cols-3 gap-2 w-full bg-midnight/60 border border-lime/10 rounded-2xl p-2">
+            <TabsList className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 w-full bg-midnight/60 border border-lime/10 rounded-2xl p-2 mb-4 md:mb-6">
               {categories.map((cat) => (
                 <TabsTrigger key={cat} value={cat} className="w-full min-h-[40px] rounded-xl px-3 py-2 text-sm text-center data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
                   {cat}
@@ -68,7 +68,7 @@ const CaseStudies: React.FC = () => {
             </TabsList>
           </Tabs>
         </div>
-        <div className="grid md:grid-cols-3 gap-6 mt-10">
+        <div className="grid md:grid-cols-3 gap-6 mt-8 md:mt-12">
           {visible.map((c, i) => (
             <CaseStudyCard key={i} title={c.title} subtitle={c.subtitle} kpi={c.kpi} slug={c.slug} />
           ))}
