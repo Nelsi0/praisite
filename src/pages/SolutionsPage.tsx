@@ -153,7 +153,7 @@ const SolutionsPage: React.FC = () => {
         <h1 className="text-display-1 mb-10">{t('nav.solutions')}</h1>
 
           <Tabs value={tab} onValueChange={(v) => setTab(v as TabKey)} className="w-full">
-            <TabsList className="grid grid-cols-2 md:grid-cols-4 gap-2 w-full max-w-xl mx-auto bg-midnight/60 border border-lime/10 rounded-2xl p-2">
+            <TabsList className="grid grid-cols-2 md:grid-cols-4 gap-2 w-full max-w-xl mx-auto bg-midnight/60 border border-lime/10 rounded-2xl p-2 h-auto mb-4 md:mb-6">
               <TabsTrigger value="automations" className="w-full min-h-[44px] rounded-xl px-3 py-2 text-sm whitespace-normal break-words text-center data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
                 <Cpu className="w-4 h-4 mr-2" /> {t('solutionsPage.tabs.automations')}
               </TabsTrigger>
