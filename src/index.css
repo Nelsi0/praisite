@@ -196,8 +196,6 @@
   /* Post content typography */
   .post-prose {
     max-width: 70ch;
-    overflow-wrap: anywhere;
-    word-break: break-word;
   }
   .post-prose p {
     color: hsl(var(--slate) / 0.88);
