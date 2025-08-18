@@ -55,8 +55,8 @@ const Index = () => {
         <TrustStrip />
         <Solutions />
         <PainsSolutionsMapper />
-        <Showcase />
         <Process />
+        <Showcase />
         <FinalCtaBanner />
       </main>
       
