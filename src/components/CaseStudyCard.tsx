@@ -72,9 +72,9 @@ const CaseStudyCard: React.FC<CaseStudyCardProps> = ({ title, subtitle, kpi, slu
           <div className="text-lime text-lg font-semibold">{kpi}</div>
         </div>
         {slug ? (
-          <Link to={basePath(`/case-studies/${slug}`)} className="inline-flex items-center text-royal hover:text-lime transition-colors group" aria-label={`${t('cases.read')}: ${title}`}>
+          <Link to={basePath(`/case-studies/${slug}`)} className="inline-flex items-center text-royal transition-colors group" aria-label={`${t('cases.read')}: ${title}`}>
             {t('cases.read')}
-            <ArrowRight className="ml-1 transition-transform group-hover:translate-x-1" size={16} />
+            <ArrowRight className="ml-1" size={16} />
           </Link>
         ) : (
           <span className="inline-flex items-center text-royal/60 cursor-default">
@@ -85,7 +85,7 @@ const CaseStudyCard: React.FC<CaseStudyCardProps> = ({ title, subtitle, kpi, slu
       </div>
 
       {/* Glow rim */}
-      <div className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-royal/10 group-hover:ring-royal/40" />
+      <div className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-royal/10" />
     </div>
   );
 };

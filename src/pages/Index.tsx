@@ -73,30 +73,30 @@ const Index = () => {
                 {t('footer.about')}
               </p>
               <div className="flex space-x-4" aria-label="Social links">
-                <a href="https://instagram.com/praitech" className="text-slate hover:text-lime transition-colors" aria-label="Instagram" target="_blank" rel="noopener noreferrer">Instagram</a>
-                <a href="https://discord.com/invite/praitech" className="text-slate hover:text-lime transition-colors" aria-label="Discord" target="_blank" rel="noopener noreferrer">Discord</a>
-                <a href="https://t.me/praitech" className="text-slate hover:text-lime transition-colors" aria-label="Telegram" target="_blank" rel="noopener noreferrer">Telegram</a>
-                <a href="https://www.linkedin.com/company/praitech" className="text-slate hover:text-lime transition-colors" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://instagram.com/praitech" className="text-slate transition-colors" aria-label="Instagram" target="_blank" rel="noopener noreferrer">Instagram</a>
+                <a href="https://discord.com/invite/praitech" className="text-slate transition-colors" aria-label="Discord" target="_blank" rel="noopener noreferrer">Discord</a>
+                <a href="https://t.me/praitech" className="text-slate transition-colors" aria-label="Telegram" target="_blank" rel="noopener noreferrer">Telegram</a>
+                <a href="https://www.linkedin.com/company/praitech" className="text-slate transition-colors" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">LinkedIn</a>
               </div>
             </div>
             
             <div>
               <h3 className="text-white font-semibold mb-4">{t('footer.services')}</h3>
               <ul className="space-y-2">
-                <li><a href="#" className="text-slate hover:text-lime transition-colors">{t('footer.services.ai')}</a></li>
-                <li><a href="#" className="text-slate hover:text-lime transition-colors">{t('footer.services.saas')}</a></li>
-                <li><a href="#" className="text-slate hover:text-lime transition-colors">{t('footer.services.training')}</a></li>
-                <li><a href="#" className="text-slate hover:text-lime transition-colors">{t('footer.services.consulting')}</a></li>
+                <li><a href="#" className="text-slate transition-colors">{t('footer.services.ai')}</a></li>
+                <li><a href="#" className="text-slate transition-colors">{t('footer.services.saas')}</a></li>
+                <li><a href="#" className="text-slate transition-colors">{t('footer.services.training')}</a></li>
+                <li><a href="#" className="text-slate transition-colors">{t('footer.services.consulting')}</a></li>
               </ul>
             </div>
             
             <div>
               <h3 className="text-white font-semibold mb-4">{t('footer.company')}</h3>
               <ul className="space-y-2">
-                <li><a href="#" className="text-slate hover:text-lime transition-colors">{t('footer.company.about')}</a></li>
-                <li><a href="#" className="text-slate hover:text-lime transition-colors">{t('footer.company.cases')}</a></li>
-                <li><a href="#" className="text-slate hover:text-lime transition-colors">{t('footer.company.blog')}</a></li>
-                <li><a href="#" className="text-slate hover:text-lime transition-colors">{t('footer.company.contact')}</a></li>
+                <li><a href="#" className="text-slate transition-colors">{t('footer.company.about')}</a></li>
+                <li><a href="#" className="text-slate transition-colors">{t('footer.company.cases')}</a></li>
+                <li><a href="#" className="text-slate transition-colors">{t('footer.company.blog')}</a></li>
+                <li><a href="#" className="text-slate transition-colors">{t('footer.company.contact')}</a></li>
               </ul>
             </div>
           </div>

@@ -52,43 +52,43 @@ const Navigation = () => {
           <div className="hidden md:flex items-center space-x-8">
             <Link
               to={basePath('/solutions')}
-              className={`text-white transition-colors duration-200 relative group ${isActive('/solutions') ? 'text-lime' : 'hover:text-lime'}`}
+              className={`text-white transition-colors duration-200 relative group ${isActive('/solutions') ? 'text-lime' : ''}`}
               aria-current={isActive('/solutions') ? 'page' : undefined}
             >
               {t('nav.solutions')}
-              <div className={`absolute -bottom-1 left-0 h-0.5 bg-royal transition-all duration-300 ${isActive('/solutions') ? 'w-full' : 'w-0 group-hover:w-full'}`}></div>
+              <div className={`absolute -bottom-1 left-0 h-0.5 bg-royal transition-all duration-300 ${isActive('/solutions') ? 'w-full' : 'w-0'}`}></div>
             </Link>
             <Link
               to={basePath('/products')}
-              className={`text-white transition-colors duration-200 relative group ${isActive('/products') ? 'text-lime' : 'hover:text-lime'}`}
+              className={`text-white transition-colors duration-200 relative group ${isActive('/products') ? 'text-lime' : ''}`}
               aria-current={isActive('/products') ? 'page' : undefined}
             >
               {t('nav.products')}
-              <div className={`absolute -bottom-1 left-0 h-0.5 bg-royal transition-all duration-300 ${isActive('/products') ? 'w-full' : 'w-0 group-hover:w-full'}`}></div>
+              <div className={`absolute -bottom-1 left-0 h-0.5 bg-royal transition-all duration-300 ${isActive('/products') ? 'w-full' : 'w-0'}`}></div>
             </Link>
             <Link
               to={basePath('/case-studies')}
-              className={`text-white transition-colors duration-200 relative group ${isActive('/case-studies') ? 'text-lime' : 'hover:text-lime'}`}
+              className={`text-white transition-colors duration-200 relative group ${isActive('/case-studies') ? 'text-lime' : ''}`}
               aria-current={isActive('/case-studies') ? 'page' : undefined}
             >
               {t('nav.caseStudies')}
-              <div className={`absolute -bottom-1 left-0 h-0.5 bg-royal transition-all duration-300 ${isActive('/case-studies') ? 'w-full' : 'w-0 group-hover:w-full'}`}></div>
+              <div className={`absolute -bottom-1 left-0 h-0.5 bg-royal transition-all duration-300 ${isActive('/case-studies') ? 'w-full' : 'w-0'}`}></div>
             </Link>
             <Link
               to={basePath('/academy')}
-              className={`text-white transition-colors duration-200 relative group ${isActive('/academy') ? 'text-lime' : 'hover:text-lime'}`}
+              className={`text-white transition-colors duration-200 relative group ${isActive('/academy') ? 'text-lime' : ''}`}
               aria-current={isActive('/academy') ? 'page' : undefined}
             >
               {t('nav.academy')}
-              <div className={`absolute -bottom-1 left-0 h-0.5 bg-royal transition-all duration-300 ${isActive('/academy') ? 'w-full' : 'w-0 group-hover:w-full'}`}></div>
+              <div className={`absolute -bottom-1 left-0 h-0.5 bg-royal transition-all duration-300 ${isActive('/academy') ? 'w-full' : 'w-0'}`}></div>
             </Link>
             <Link
               to={basePath('/blog')}
-              className={`text-white transition-colors duration-200 relative group ${isActive('/blog') ? 'text-lime' : 'hover:text-lime'}`}
+              className={`text-white transition-colors duration-200 relative group ${isActive('/blog') ? 'text-lime' : ''}`}
               aria-current={isActive('/blog') ? 'page' : undefined}
             >
               {t('nav.blog')}
-              <div className={`absolute -bottom-1 left-0 h-0.5 bg-royal transition-all duration-300 ${isActive('/blog') ? 'w-full' : 'w-0 group-hover:w-full'}`}></div>
+              <div className={`absolute -bottom-1 left-0 h-0.5 bg-royal transition-all duration-300 ${isActive('/blog') ? 'w-full' : 'w-0'}`}></div>
             </Link>
           </div>
 
@@ -102,7 +102,7 @@ const Navigation = () => {
 
           {/* Mobile Menu Toggle */}
           <button 
-            className="md:hidden text-white hover:text-lime transition-colors h-11 w-11 inline-flex items-center justify-center"
+            className="md:hidden text-white transition-colors h-11 w-11 inline-flex items-center justify-center"
             onClick={() => setIsOpen(!isOpen)}
           >
             {isOpen ? <X size={24} /> : <Menu size={24} />}
@@ -113,11 +113,11 @@ const Navigation = () => {
         {isOpen && (
           <div className="md:hidden absolute top-20 left-0 w-full bg-midnight/95 backdrop-blur-md border-b border-lime/10 pb-[calc(env(safe-area-inset-bottom,0)+1rem)]">
             <div className="px-6 py-6 space-y-6">
-              <Link to={basePath('/solutions')} className="block text-white hover:text-lime transition-colors py-3" onClick={() => setIsOpen(false)}>{t('nav.solutions')}</Link>
-              <Link to={basePath('/products')} className="block text-white hover:text-lime transition-colors py-3" onClick={() => setIsOpen(false)}>{t('nav.products')}</Link>
-              <Link to={basePath('/case-studies')} className="block text-white hover:text-lime transition-colors py-3" onClick={() => setIsOpen(false)}>{t('nav.caseStudies')}</Link>
-              <Link to={basePath('/academy')} className="block text-white hover:text-lime transition-colors py-3" onClick={() => setIsOpen(false)}>{t('nav.academy')}</Link>
-              <Link to={basePath('/blog')} className="block text-white hover:text-lime transition-colors py-3" onClick={() => setIsOpen(false)}>{t('nav.blog')}</Link>
+              <Link to={basePath('/solutions')} className="block text-white transition-colors py-3" onClick={() => setIsOpen(false)}>{t('nav.solutions')}</Link>
+              <Link to={basePath('/products')} className="block text-white transition-colors py-3" onClick={() => setIsOpen(false)}>{t('nav.products')}</Link>
+              <Link to={basePath('/case-studies')} className="block text-white transition-colors py-3" onClick={() => setIsOpen(false)}>{t('nav.caseStudies')}</Link>
+              <Link to={basePath('/academy')} className="block text-white transition-colors py-3" onClick={() => setIsOpen(false)}>{t('nav.academy')}</Link>
+              <Link to={basePath('/blog')} className="block text-white transition-colors py-3" onClick={() => setIsOpen(false)}>{t('nav.blog')}</Link>
               <div className="pt-4 flex flex-col gap-4 items-stretch">
                 <LanguageSwitcher />
                 <MagneticButton onClick={() => { setIsOpen(false); booking.open(); }} variant="primary" size="default" className="w-full whitespace-normal sm:whitespace-nowrap">

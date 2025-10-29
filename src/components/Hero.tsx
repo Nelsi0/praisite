@@ -135,11 +135,11 @@ const Hero = () => {
           <div className="mt-16 animate-fade-in" style={{ animationDelay: '0.6s' }}>
             <p className="text-slate text-sm mb-6">{t('home.trusted')}</p>
             <div className="flex items-center justify-center gap-10">
-              <Cpu className="w-7 h-7 text-slate transition-colors hover:text-lime" aria-label="AI Compute" />
-              <Database className="w-7 h-7 text-slate transition-colors hover:text-lime" aria-label="Data Platform" />
-              <Cloud className="w-7 h-7 text-slate transition-colors hover:text-lime" aria-label="Cloud Infra" />
-              <Zap className="w-7 h-7 text-slate transition-colors hover:text-lime" aria-label="Automations" />
-              <Layers className="w-7 h-7 text-slate transition-colors hover:text-lime" aria-label="Stacks" />
+              <Cpu className="w-7 h-7 text-slate" aria-label="AI Compute" />
+              <Database className="w-7 h-7 text-slate" aria-label="Data Platform" />
+              <Cloud className="w-7 h-7 text-slate" aria-label="Cloud Infra" />
+              <Zap className="w-7 h-7 text-slate" aria-label="Automations" />
+              <Layers className="w-7 h-7 text-slate" aria-label="Stacks" />
             </div>
           </div>
         </div>

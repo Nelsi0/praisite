@@ -104,13 +104,13 @@ const Process = () => {
             {steps.map((step, index) => (
               <div key={index} data-reveal="up" data-reveal-delay={`${index * 100}`} className="relative group">
                 {/* Step Number */}
-                <div className="flex items-center justify-center w-12 h-12 rounded-full bg-lime/10 border-2 border-lime/20 mx-auto mb-6 group-hover:border-lime/40 transition-colors">
+                <div className="flex items-center justify-center w-12 h-12 rounded-full bg-lime/10 border-2 border-lime/20 mx-auto mb-6 transition-colors">
                   <span className="text-lime font-bold text-sm">{index + 1}</span>
                 </div>
 
                 {/* Icon */}
-                <div className="flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-slate/10 to-slate/5 mx-auto mb-4 group-hover:from-lime/10 group-hover:to-lime/5 transition-colors">
-                  <step.icon className="w-8 h-8 text-slate group-hover:text-lime transition-colors" />
+                <div className="flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-slate/10 to-slate/5 mx-auto mb-4 transition-colors">
+                  <step.icon className="w-8 h-8 text-slate transition-colors" />
                 </div>
 
                 {/* Content */}

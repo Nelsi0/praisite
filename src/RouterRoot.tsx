@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Helmet, HelmetProvider } from 'react-helmet-async';
-import { Routes, Route, Navigate, Outlet } from 'react-router-dom';
+import { Routes, Route, Navigate, Outlet, useLocation } from 'react-router-dom';
 import { I18nProvider } from '@/i18n/i18n';
 import SeoBreadcrumbs from '@/components/SeoBreadcrumbs';
 import HreflangLinks from '@/components/seo/HreflangLinks';
@@ -17,11 +17,23 @@ import NotFound from '@/pages/NotFound';
 import BlogPost from '@/pages/BlogPost';
 import { BookingDialogProvider } from '@/components/BookingDialogProvider';
 import QuickButtons from '@/components/QuickButtons';
+
+const ScrollToTop = () => {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  return null;
+};
+
 const LangLayout: React.FC = () => {
   return (
     <I18nProvider>
       <BookingDialogProvider>
         <>
+          <ScrollToTop />
           <HreflangLinks />
           <OrganizationJsonLd />
           <Helmet>

@@ -14,7 +14,7 @@ const buttonVariants = cva(
         secondary: "border-2 border-lime/30 text-lime hover:bg-lime/10 hover:border-lime/50 hover:shadow-glow",
         royal: "bg-gradient-royal text-white hover:shadow-royal-glow transform hover:scale-[1.02]",
         outline: "border-2 border-lime/30 text-lime hover:bg-lime/10 hover:border-lime/50",
-        ghost: "text-lime hover:bg-lime/10 hover:text-lime",
+        ghost: "text-lime hover:bg-lime/10",
         magnetic: "bg-gradient-lime text-midnight hover:shadow-glow-hover magnetic-button",
         destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
         link: "text-lime underline-offset-4 hover:underline",
