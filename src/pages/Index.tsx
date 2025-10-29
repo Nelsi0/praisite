@@ -8,7 +8,6 @@ import Process from '@/components/Process';
 import PainsSolutionsMapper from '@/components/PainsSolutionsMapper';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 import HreflangLinks from '@/components/seo/HreflangLinks';
-import TrustStrip from '@/components/TrustStrip';
 import FinalCtaBanner from '@/components/FinalCtaBanner';
 import Showcase from '@/components/home/Showcase';
 import { useI18n } from '@/i18n/i18n';
@@ -52,7 +51,6 @@ const Index = () => {
       <Navigation />
       <main id="main-content">
         <Hero />
-        <TrustStrip />
         <Solutions />
         <PainsSolutionsMapper />
         <Process />
