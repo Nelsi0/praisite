@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { animate, inView } from 'motion';
 import { useI18n } from '@/i18n/i18n';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 
 const prefersReducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -68,19 +69,36 @@ const PainsSolutionsMapper: React.FC = () => {
     return () => stops.forEach((s) => s());
   }, []);
 
+  const getTooltipKey = (unit: string): string | null => {
+    if (unit === 'pains.units.h_to_m') return 'pains.units.h_to_m_tooltip';
+    if (unit === 'pains.units.wk_to_day') return 'pains.units.wk_to_day_tooltip';
+    if (unit === 'pains.units.h') return 'pains.units.h_tooltip';
+    return null;
+  };
+
+  const getLabelTooltipKey = (label: string): string | null => {
+    if (label === 'pains.rows.leadResponse') return 'pains.rows.leadResponse_tooltip';
+    if (label === 'pains.rows.manualTasks') return 'pains.rows.manualTasks_tooltip';
+    if (label === 'pains.rows.deployment') return 'pains.rows.deployment_tooltip';
+    if (label === 'pains.rows.costPerTicket') return 'pains.rows.costPerTicket_tooltip';
+    if (label === 'pains.rows.timeToInsight') return 'pains.rows.timeToInsight_tooltip';
+    return null;
+  };
+
   return (
     <section className="py-24" aria-label="Pains to Solutions mapper">
-      <div className="container mx-auto px-6">
-        <div className="mb-10">
+      <TooltipProvider>
+        <div className="container mx-auto px-6">
+          <div className="mb-10">
           <div className="flex items-center space-x-2 mb-3">
             <div className="text-lime">[</div>
             <span className="text-slate text-sm font-mono tracking-wider">{t('pains.badge')}</span>
             <div className="text-lime">]</div>
           </div>
-          <h2 className="text-display-2 text-white">{t('pains.title')}</h2>
-        </div>
+            <h2 className="text-display-2 text-white">{t('pains.title')}</h2>
+          </div>
 
-        <div ref={sectionRef} className="grid gap-4">
+          <div ref={sectionRef} className="grid gap-4">
           {rows.map((r, i) => (
             <article key={i} data-row className="relative overflow-hidden rounded-2xl border border-lime/10 bg-midnight">
               {/* Progress bar */}
@@ -88,7 +106,22 @@ const PainsSolutionsMapper: React.FC = () => {
 
               <div className="relative z-10 grid grid-cols-12 gap-4 p-5 md:p-6">
                 <div className="col-span-12 md:col-span-4 flex items-center">
-                  <span className="text-slate text-sm md:text-base">{t(r.label)}</span>
+                  {(() => {
+                    const labelTip = getLabelTooltipKey(r.label);
+                    if (labelTip) {
+                      return (
+                        <Tooltip>
+                          <TooltipTrigger asChild>
+                            <span className="text-slate text-sm md:text-base cursor-help">{t(r.label)}</span>
+                          </TooltipTrigger>
+                          <TooltipContent>
+                            <p>{t(labelTip)}</p>
+                          </TooltipContent>
+                        </Tooltip>
+                      );
+                    }
+                    return <span className="text-slate text-sm md:text-base">{t(r.label)}</span>;
+                  })()}
                 </div>
                 <div className="col-span-6 md:col-span-4">
                   <div className="text-slate/80 text-sm">{t('pains.before')}</div>
@@ -96,7 +129,22 @@ const PainsSolutionsMapper: React.FC = () => {
                     <span data-before data-target={typeof r.before === 'number' ? String(r.before) : undefined} className="text-2xl md:text-3xl font-semibold text-slate">
                       {typeof r.before === 'number' ? r.before : r.before}
                     </span>
-                    {r.unit && <span className="text-slate/60 text-sm">{t(r.unit)}</span>}
+                    {r.unit && (() => {
+                      const tooltipKey = getTooltipKey(r.unit);
+                      if (tooltipKey) {
+                        return (
+                          <Tooltip>
+                            <TooltipTrigger asChild>
+                              <span className="text-slate/60 text-sm cursor-help">{t(r.unit)}</span>
+                            </TooltipTrigger>
+                            <TooltipContent>
+                              <p>{t(tooltipKey)}</p>
+                            </TooltipContent>
+                          </Tooltip>
+                        );
+                      }
+                      return <span className="text-slate/60 text-sm">{t(r.unit)}</span>;
+                    })()}
                   </div>
                 </div>
                 <div className="col-span-6 md:col-span-4">
@@ -105,14 +153,30 @@ const PainsSolutionsMapper: React.FC = () => {
                     <span data-after data-target={typeof r.after === 'number' ? String(r.after) : undefined} className="text-2xl md:text-3xl font-semibold text-lime">
                       {typeof r.after === 'number' ? r.after : r.after}
                     </span>
-                    {r.unit && <span className="text-lime/70 text-sm">{t(r.unit)}</span>}
+                    {r.unit && (() => {
+                      const tooltipKey = getTooltipKey(r.unit);
+                      if (tooltipKey) {
+                        return (
+                          <Tooltip>
+                            <TooltipTrigger asChild>
+                              <span className="text-lime/70 text-sm cursor-help">{t(r.unit)}</span>
+                            </TooltipTrigger>
+                            <TooltipContent>
+                              <p>{t(tooltipKey)}</p>
+                            </TooltipContent>
+                          </Tooltip>
+                        );
+                      }
+                      return <span className="text-lime/70 text-sm">{t(r.unit)}</span>;
+                    })()}
                   </div>
                 </div>
               </div>
             </article>
           ))}
+          </div>
         </div>
-      </div>
+      </TooltipProvider>
     </section>
   );
 };

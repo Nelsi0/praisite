@@ -78,7 +78,7 @@ const Solutions = () => {
                   <solution.icon className="w-6 h-6 text-lime" />
                 </div>
                 <h3 className="text-display-3 mb-3 text-white">{solution.title}</h3>
-                <p className="text-slate leading-relaxed">{solution.description}</p>
+                <p className="text-slate leading-[1.7]" style={{ letterSpacing: '0.01em' }}>{solution.description}</p>
               </div>
 
               <ul className="space-y-2 mb-8">

@@ -18,7 +18,7 @@ const Index = () => {
   const canonical = `https://prai.tech${pathname}`;
   const { t } = useI18n();
   return (
-    <div className="bg-midnight min-h-screen">
+    <div className="bg-midnight min-h-screen overflow-hidden">
       <Helmet>
         <title>{`PRAI Tech — ${t('home.headline')}`}</title>
         <meta name="description" content={t('home.sub')} />

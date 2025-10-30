@@ -2,8 +2,11 @@ import React, { useEffect, useRef } from 'react';
 import { animate } from 'motion';
 import { Search, Palette, Code, Link, RotateCw } from 'lucide-react';
 import { useI18n } from '@/i18n/i18n';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
+import { useBookingDialog } from '@/components/BookingDialogProvider';
 const Process = () => {
   const { t } = useI18n();
+  const booking = useBookingDialog();
   const steps = [
     {
       icon: Search,
@@ -116,7 +119,7 @@ const Process = () => {
                 {/* Content */}
                 <div className="text-center">
                   <h3 className="text-xl font-bold text-white mb-3">{step.title}</h3>
-                  <p className="text-slate text-sm leading-relaxed mb-4">{step.description}</p>
+                  <p className="text-slate text-sm leading-[1.7] mb-4" style={{ letterSpacing: '0.01em' }}>{step.description}</p>
                   
                   {/* Details */}
                   <ul className="space-y-1">
@@ -137,10 +140,24 @@ const Process = () => {
 
         {/* Bottom CTA */}
         <div className="text-center mt-16">
-          <div className="inline-flex items-center space-x-2 px-6 py-3 rounded-full bg-lime/10 border border-lime/20">
-            <div className="w-2 h-2 rounded-full bg-lime animate-pulse"></div>
-            <span className="text-lime text-sm font-medium">{t('process.cta')}</span>
-          </div>
+          <TooltipProvider>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <button
+                  type="button"
+                  onClick={booking.open}
+                  className="inline-flex items-center space-x-2 px-6 py-3 rounded-full bg-lime/10 border border-lime/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-lime focus-visible:ring-offset-2 focus-visible:ring-offset-midnight"
+                  aria-label={t('process.cta')}
+                >
+                  <div className="w-2 h-2 rounded-full bg-lime animate-pulse"></div>
+                  <span className="text-lime text-sm font-medium">{t('process.cta')}</span>
+                </button>
+              </TooltipTrigger>
+              <TooltipContent>
+                <p>{t('process.ctaTooltip')}</p>
+              </TooltipContent>
+            </Tooltip>
+          </TooltipProvider>
         </div>
       </div>
     </section>

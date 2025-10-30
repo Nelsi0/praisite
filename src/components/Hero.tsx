@@ -113,7 +113,7 @@ const Hero = () => {
           </h1>
 
           {/* Subheadline */}
-          <p className="text-base sm:text-xl md:text-2xl text-slate mb-12 max-w-3xl mx-auto leading-relaxed animate-fade-in text-pretty break-words text-center" style={{ animationDelay: '0.2s' }}>
+          <p className="text-base sm:text-xl md:text-2xl text-slate mb-12 max-w-3xl mx-auto leading-[1.65] animate-fade-in text-pretty break-words text-center" style={{ animationDelay: '0.2s', letterSpacing: '0.01em' }}>
             {t('home.sub')}
           </p>
 

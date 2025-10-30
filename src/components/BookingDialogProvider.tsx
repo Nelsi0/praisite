@@ -156,7 +156,7 @@ export const BookingDialogProvider: React.FC<{
   }}>
       {children}
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent ref={contentRef} className={`${animating ? 'pointer-events-none' : ''}`} aria-labelledby="booking-title">
+        <DialogContent ref={contentRef} className={`${animating ? 'pointer-events-none' : ''} !max-w-4xl`} aria-labelledby="booking-title">
           <DialogHeader>
             <DialogTitle id="booking-title">{t('cta.book')}</DialogTitle>
             <DialogDescription>{t('booking.description')}</DialogDescription>

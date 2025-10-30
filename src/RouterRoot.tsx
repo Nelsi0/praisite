@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Helmet, HelmetProvider } from 'react-helmet-async';
 import { Routes, Route, Navigate, Outlet, useLocation } from 'react-router-dom';
 import { I18nProvider } from '@/i18n/i18n';
@@ -20,9 +20,19 @@ import QuickButtons from '@/components/QuickButtons';
 
 const ScrollToTop = () => {
   const { pathname } = useLocation();
+  const prevRestPathRef = useRef<string | null>(null);
 
   useEffect(() => {
-    window.scrollTo(0, 0);
+    const segments = pathname.split('/').filter(Boolean);
+    const restPath = segments.slice(1).join('/');
+    if (prevRestPathRef.current === null) {
+      prevRestPathRef.current = restPath;
+      return;
+    }
+    if (prevRestPathRef.current !== restPath) {
+      window.scrollTo(0, 0);
+    }
+    prevRestPathRef.current = restPath;
   }, [pathname]);
 
   return null;
