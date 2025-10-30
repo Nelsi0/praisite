@@ -119,7 +119,7 @@ const Process = () => {
                 {/* Content */}
                 <div className="text-center">
                   <h3 className="text-xl font-bold text-white mb-3">{step.title}</h3>
-                  <p className="text-slate text-sm leading-[1.7] mb-4" style={{ letterSpacing: '0.01em' }}>{step.description}</p>
+                  <p className="text-slate text-sm leading-[1.7] mb-4 tracking-wide">{step.description}</p>
                   
                   {/* Details */}
                   <ul className="space-y-1">
@@ -132,7 +132,7 @@ const Process = () => {
                 </div>
 
                 {/* Hover Effect */}
-                <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-lime/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity -z-10"></div>
+                <div className="absolute -inset-4 rounded-2xl bg-gradient-to-br from-lime/5 to-transparent border border-lime/20 opacity-0 group-hover:opacity-100 transition-opacity -z-10"></div>
               </div>
             ))}
           </div>

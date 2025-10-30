@@ -108,10 +108,11 @@ export default {
 					foreground: 'hsl(var(--card-foreground))'
 				}
 			},
-			fontFamily: {
-				sans: ['Excon', 'Inter', 'system-ui', 'sans-serif'],
-				display: ['Clash Display', 'Excon', 'Inter', 'system-ui', 'sans-serif'],
-			},
+		fontFamily: {
+			sans: ['Excon', 'Inter', 'system-ui', 'sans-serif'],
+			display: ['Clash Display', 'Excon', 'Inter', 'system-ui', 'sans-serif'],
+			mono: ['Space Mono', 'ui-monospace', 'SFMono-Regular', 'Courier New', 'monospace'],
+		},
 			backgroundImage: {
 				'gradient-midnight': 'var(--gradient-midnight)',
 				'gradient-lime': 'var(--gradient-lime)',

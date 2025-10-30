@@ -64,6 +64,7 @@
   body {
     @apply bg-midnight text-white antialiased;
     font-family: 'Excon', 'Inter', system-ui, sans-serif;
+    letter-spacing: 0.01em;
     background-image: 
       radial-gradient(circle at 1px 1px, hsl(var(--lime) / 0.05) 1px, transparent 0);
     background-size: var(--grid-size) var(--grid-size);
@@ -201,6 +202,23 @@
 
   .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   .no-scrollbar::-webkit-scrollbar { display: none; }
+
+  /* React Card Flip - hide backface during flip animation */
+  .react-card-flip,
+  .react-card-front,
+  .react-card-back {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    -moz-backface-visibility: hidden;
+    transform-style: preserve-3d;
+  }
+
+  /* SVG stroke animation for button border */
+  @keyframes dash {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
 
   /* Post content typography */
   .post-prose {

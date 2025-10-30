@@ -52,9 +52,15 @@ const Academy: React.FC = () => {
                 <h3 className="text-white font-semibold text-lg">{c.title}</h3>
                 <p className="text-slate text-sm mt-1">{t('academy.labels.level')}: {c.level}</p>
                 <p className="text-slate text-sm mt-2">{t('academy.labels.outcome')}: {c.outcome}</p>
-                <Button variant="ghost" className="text-royal story-link text-sm mt-auto inline-block p-0 h-auto" onClick={() => onEnrollClick(c.title)}>
-                  {t('academy.cta.enroll')}
-                </Button>
+                <div className="mt-auto pt-6 border-t border-lime/10">
+                  <Button 
+                    variant="outline" 
+                    className="w-full border-royal/30 text-royal hover:bg-royal/10 hover:border-2 hover:border-royal relative group transition-all duration-300" 
+                    onClick={() => onEnrollClick(c.title)}
+                  >
+                    {t('academy.cta.enroll')}
+                  </Button>
+                </div>
               </article>
             ))}
           </div>

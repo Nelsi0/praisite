@@ -153,20 +153,22 @@ const SolutionsPage: React.FC = () => {
         <h1 className="text-display-1 mb-10">{t('nav.solutions')}</h1>
 
           <Tabs value={tab} onValueChange={(v) => setTab(v as TabKey)} className="w-full">
-            <TabsList className="grid grid-cols-2 md:grid-cols-4 gap-2 w-full max-w-xl mx-auto bg-midnight/60 border border-lime/10 rounded-2xl p-2 h-auto mb-4 md:mb-6">
-              <TabsTrigger value="automations" className="w-full min-h-[44px] rounded-xl px-3 py-2 text-sm whitespace-normal break-words text-center data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
-                <Cpu className="w-4 h-4 mr-2" /> {t('solutionsPage.tabs.automations')}
-              </TabsTrigger>
-              <TabsTrigger value="integrations" className="w-full min-h-[44px] rounded-xl px-3 py-2 text-sm whitespace-normal break-words text-center data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
-                <Network className="w-4 h-4 mr-2" /> {t('solutionsPage.tabs.integrations')}
-              </TabsTrigger>
-              <TabsTrigger value="agents" className="w-full min-h-[44px] rounded-xl px-3 py-2 text-sm whitespace-normal break-words text-center data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
-                <Clock className="w-4 h-4 mr-2" /> {t('solutionsPage.tabs.agents')}
-              </TabsTrigger>
-              <TabsTrigger value="reporting" className="w-full min-h-[44px] rounded-xl px-3 py-2 text-sm whitespace-normal break-words text-center data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
-                <BarChart3 className="w-4 h-4 mr-2" /> {t('solutionsPage.tabs.reporting')}
-              </TabsTrigger>
-            </TabsList>
+            <div className="w-full overflow-x-auto mb-4 md:mb-6 no-scrollbar">
+              <TabsList className="inline-flex gap-2 w-auto min-w-full bg-midnight/60 border border-lime/10 rounded-2xl p-2 h-auto">
+                <TabsTrigger value="automations" className="flex-1 min-w-[140px] min-h-[44px] rounded-xl px-3 py-2 text-sm whitespace-nowrap text-center data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
+                  <Cpu className="w-4 h-4 mr-2" /> {t('solutionsPage.tabs.automations')}
+                </TabsTrigger>
+                <TabsTrigger value="integrations" className="flex-1 min-w-[140px] min-h-[44px] rounded-xl px-3 py-2 text-sm whitespace-nowrap text-center data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
+                  <Network className="w-4 h-4 mr-2" /> {t('solutionsPage.tabs.integrations')}
+                </TabsTrigger>
+                <TabsTrigger value="agents" className="flex-1 min-w-[140px] min-h-[44px] rounded-xl px-3 py-2 text-sm whitespace-nowrap text-center data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
+                  <Clock className="w-4 h-4 mr-2" /> {t('solutionsPage.tabs.agents')}
+                </TabsTrigger>
+                <TabsTrigger value="reporting" className="flex-1 min-w-[140px] min-h-[44px] rounded-xl px-3 py-2 text-sm whitespace-nowrap text-center data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
+                  <BarChart3 className="w-4 h-4 mr-2" /> {t('solutionsPage.tabs.reporting')}
+                </TabsTrigger>
+              </TabsList>
+            </div>
 
           {/* Single stable layout; only the text changes with the selected tab */}
           <TabsContent value={tab} className="mt-8">

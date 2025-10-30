@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { useState } from 'react';
+import ReactCardFlip from 'react-card-flip';
 import { Button } from '@/components/ui/button';
 import MagneticButton from '@/components/MagneticButton';
-import { ArrowRight, Zap, Rocket, GraduationCap } from 'lucide-react';
+import { ArrowRight, Zap, Rocket, GraduationCap, RotateCw } from 'lucide-react';
 import { useI18n } from '@/i18n/i18n';
 import { Link } from 'react-router-dom';
 import { useBookingDialog } from '@/components/BookingDialogProvider';
@@ -9,6 +10,7 @@ import { useBookingDialog } from '@/components/BookingDialogProvider';
 const Solutions = () => {
   const { t, basePath } = useI18n();
   const booking = useBookingDialog();
+  const [flippedCards, setFlippedCards] = useState<Record<number, boolean>>({});
   const solutions = [
     {
       icon: Zap,
@@ -65,42 +67,121 @@ const Solutions = () => {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-8 mb-16">
-          {solutions.map((solution, index) => (
-            <div 
-              key={index}
-              data-reveal="up"
-              data-reveal-delay={`${index * 100}`}
-              className={`relative flex flex-col h-full p-8 rounded-2xl border border-lime/10 bg-gradient-to-br ${solution.gradient} card-hover group`}
-            >
-              <div className="mb-6">
-                <div className="w-12 h-12 rounded-xl bg-lime/10 flex items-center justify-center mb-4 group-hover:bg-lime/20 transition-colors">
-                  <solution.icon className="w-6 h-6 text-lime" />
-                </div>
-                <h3 className="text-display-3 mb-3 text-white">{solution.title}</h3>
-                <p className="text-slate leading-[1.7]" style={{ letterSpacing: '0.01em' }}>{solution.description}</p>
+        <div className="grid md:grid-cols-3 gap-8 mb-16 items-stretch">
+          {solutions.map((solution, index) => {
+            const handleFlip = () => {
+              setFlippedCards(prev => ({ ...prev, [index]: !prev[index] }));
+            };
+
+            return (
+              <div 
+                key={index}
+                data-reveal="up"
+                data-reveal-delay={`${index * 100}`}
+                className="h-full"
+                style={{ perspective: '1000px' }}
+              >
+                <ReactCardFlip 
+                  isFlipped={flippedCards[index] || false} 
+                  flipDirection="horizontal"
+                  containerStyle={{ position: 'relative' }}
+                  cardStyles={{
+                    front: { backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' },
+                    back: { backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }
+                  }}
+                >
+                  {/* Front Side */}
+                  <div 
+                    className={`relative flex flex-col h-full min-h-[520px] p-8 rounded-2xl border border-lime/10 bg-gradient-to-br ${solution.gradient} card-hover group`}
+                    style={{ backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' } as React.CSSProperties}
+                  >
+                    <button
+                      onClick={handleFlip}
+                      className="absolute top-4 right-4 w-8 h-8 rounded-lg bg-lime/10 hover:bg-lime/20 flex items-center justify-center transition-colors z-10"
+                      aria-label="Flip card"
+                    >
+                      <RotateCw className="w-4 h-4 text-lime" />
+                    </button>
+
+                    <div className="mb-6">
+                      <div className="w-12 h-12 rounded-xl bg-lime/10 flex items-center justify-center mb-4 group-hover:bg-lime/20 transition-colors">
+                        <solution.icon className="w-6 h-6 text-lime" />
+                      </div>
+                      <h3 className="text-display-3 mb-3 text-white">{solution.title}</h3>
+                      <p className="text-slate leading-[1.7]" style={{ letterSpacing: '0.01em' }}>{solution.description}</p>
+                    </div>
+
+                    <ul className="space-y-2 mb-8">
+                      {solution.features.map((feature, featureIndex) => (
+                        <li key={featureIndex} className="flex items-center text-sm text-slate">
+                          <div className="w-1.5 h-1.5 rounded-full bg-lime mr-3"></div>
+                          {feature}
+                        </li>
+                      ))}
+                    </ul>
+
+                    <Button asChild variant="secondary" className="w-full mt-auto group btn-hover-fill-lime">
+                      <Link to={index === 0 ? basePath('/solutions') : index === 1 ? basePath('/products') : basePath('/academy')}>
+                        {t('cta.learnMore')}
+                        <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+                      </Link>
+                    </Button>
+
+                    {/* Subtle glow effect */}
+                    <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-lime-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
+                  </div>
+
+                  {/* Back Side */}
+                  <div 
+                    className={`relative flex flex-col h-full min-h-[520px] p-8 rounded-2xl border border-royal/20 bg-gradient-to-br from-royal/10 to-royal/5 card-hover group`}
+                    style={{ backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' } as React.CSSProperties}
+                  >
+                    <button
+                      onClick={handleFlip}
+                      className="absolute top-4 right-4 w-8 h-8 rounded-lg bg-royal/20 hover:bg-royal/30 flex items-center justify-center transition-colors z-10"
+                      aria-label="Flip card back"
+                    >
+                      <RotateCw className="w-4 h-4 text-royal" />
+                    </button>
+
+                    <div className="mb-6">
+                      <div className="w-12 h-12 rounded-xl bg-royal/10 flex items-center justify-center mb-4 group-hover:bg-royal/20 transition-colors">
+                        <solution.icon className="w-6 h-6 text-royal" />
+                      </div>
+                      <h3 className="text-display-3 mb-3 text-white">{solution.title}</h3>
+                      <p className="text-royal/80 text-sm font-medium mb-4">
+                        {index === 0 ? t('solutions.cards.ai.backTitle') : 
+                         index === 1 ? t('solutions.cards.saas.backTitle') : 
+                         t('solutions.cards.academy.backTitle')}
+                      </p>
+                    </div>
+
+                    <div className="space-y-4 mb-8 flex-grow">
+                      <div className="p-4 rounded-xl bg-midnight/40 border border-royal/10">
+                        <p className="text-sm text-slate leading-relaxed">
+                          {index === 0 ? t('solutions.cards.ai.backDesc') : 
+                           index === 1 ? t('solutions.cards.saas.backDesc') : 
+                           t('solutions.cards.academy.backDesc')}
+                        </p>
+                      </div>
+                    </div>
+
+                    <Button 
+                      onClick={booking.open}
+                      variant="secondary" 
+                      className="w-full mt-auto group bg-royal/20 hover:bg-royal/30 border-royal/20"
+                    >
+                      {t('cta.book')}
+                      <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+                    </Button>
+
+                    {/* Glow effect */}
+                    <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-royal/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
+                  </div>
+                </ReactCardFlip>
               </div>
-
-              <ul className="space-y-2 mb-8">
-                {solution.features.map((feature, featureIndex) => (
-                  <li key={featureIndex} className="flex items-center text-sm text-slate">
-                    <div className="w-1.5 h-1.5 rounded-full bg-lime mr-3"></div>
-                    {feature}
-                  </li>
-                ))}
-              </ul>
-
-              <Button asChild variant="secondary" className="w-full mt-auto group btn-hover-fill-lime">
-                <Link to={index === 0 ? basePath('/solutions') : index === 1 ? basePath('/products') : basePath('/academy')}>
-                  {t('cta.learnMore')}
-                  <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
-                </Link>
-              </Button>
-
-              {/* Subtle glow effect */}
-              <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-lime-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
         {/* CTA */}
