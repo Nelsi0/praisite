@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { ArrowRight, Play, Cpu, Database, Cloud, Zap, Layers } from 'lucide-react';
+import { ArrowRight, Play } from 'lucide-react';
 import MagneticButton from '@/components/MagneticButton';
 import { Button } from '@/components/ui/button';
 import { useI18n } from '@/i18n/i18n';
@@ -129,18 +129,6 @@ const Hero = () => {
                 {t('cta.seeCases')}
               </Link>
             </Button>
-          </div>
-
-          {/* Trust Indicators */}
-          <div className="mt-16 animate-fade-in" style={{ animationDelay: '0.6s' }}>
-            <p className="text-slate text-sm mb-6">{t('home.trusted')}</p>
-            <div className="flex items-center justify-center gap-10">
-              <Cpu className="w-7 h-7 text-slate" aria-label="AI Compute" />
-              <Database className="w-7 h-7 text-slate" aria-label="Data Platform" />
-              <Cloud className="w-7 h-7 text-slate" aria-label="Cloud Infra" />
-              <Zap className="w-7 h-7 text-slate" aria-label="Automations" />
-              <Layers className="w-7 h-7 text-slate" aria-label="Stacks" />
-            </div>
           </div>
         </div>
       </div>

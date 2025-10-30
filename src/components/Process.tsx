@@ -106,19 +106,22 @@ const Process = () => {
           <div className="grid lg:grid-cols-5 gap-8">
             {steps.map((step, index) => (
               <div key={index} data-reveal="up" data-reveal-delay={`${index * 100}`} className="relative group">
+                {/* Soft glow effect on hover - multiple layers for ultra-smooth fade */}
+                <div className="absolute -inset-16 opacity-0 group-hover:opacity-100 blur-3xl transition-all duration-500 pointer-events-none" style={{ background: 'radial-gradient(ellipse 80% 60% at center, rgba(152, 244, 67, 0.12) 0%, rgba(152, 244, 67, 0.06) 30%, rgba(152, 244, 67, 0.02) 50%, transparent 70%)' }}></div>
+                
                 {/* Step Number */}
-                <div className="flex items-center justify-center w-12 h-12 rounded-full bg-lime/10 border-2 border-lime/20 mx-auto mb-6 transition-colors">
+                <div className="relative flex items-center justify-center w-12 h-12 rounded-full bg-lime/10 mx-auto mb-6 transition-colors group-hover:bg-lime/15">
                   <span className="text-lime font-bold text-sm">{index + 1}</span>
                 </div>
 
                 {/* Icon */}
-                <div className="flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-slate/10 to-slate/5 mx-auto mb-4 transition-colors">
-                  <step.icon className="w-8 h-8 text-slate transition-colors" />
+                <div className="relative flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-slate/10 to-slate/5 mx-auto mb-4 transition-colors group-hover:from-lime/10 group-hover:to-lime/5">
+                  <step.icon className="w-8 h-8 text-slate transition-colors group-hover:text-lime" />
                 </div>
 
                 {/* Content */}
-                <div className="text-center">
-                  <h3 className="text-xl font-bold text-white mb-3">{step.title}</h3>
+                <div className="relative text-center">
+                  <h3 className="text-xl font-bold text-white mb-3 group-hover:text-lime transition-colors">{step.title}</h3>
                   <p className="text-slate text-sm leading-[1.7] mb-4 tracking-wide">{step.description}</p>
                   
                   {/* Details */}
@@ -130,9 +133,6 @@ const Process = () => {
                     ))}
                   </ul>
                 </div>
-
-                {/* Hover Effect */}
-                <div className="absolute -inset-4 rounded-2xl bg-gradient-to-br from-lime/5 to-transparent border border-lime/20 opacity-0 group-hover:opacity-100 transition-opacity -z-10"></div>
               </div>
             ))}
           </div>

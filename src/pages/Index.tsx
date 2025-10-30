@@ -11,6 +11,7 @@ import HreflangLinks from '@/components/seo/HreflangLinks';
 import FinalCtaBanner from '@/components/FinalCtaBanner';
 import TrustStrip from '@/components/TrustStrip';
 import Showcase from '@/components/home/Showcase';
+import About from '@/components/About';
 import Newsletter from '@/components/Newsletter';
 import { useI18n } from '@/i18n/i18n';
 
@@ -58,6 +59,7 @@ const Index = () => {
         <PainsSolutionsMapper />
         <Process />
         <Showcase />
+        <About />
         <FinalCtaBanner />
         <Newsletter />
       </main>
