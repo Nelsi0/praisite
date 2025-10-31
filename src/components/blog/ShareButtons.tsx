@@ -15,7 +15,7 @@ const ShareButtons: React.FC<ShareButtonsProps> = ({ url, title }) => {
   ];
 
   return (
-    <div className="flex items-center gap-3">
+    <>
       {links.map((l) => (
         <a
           key={l.name}
@@ -28,7 +28,7 @@ const ShareButtons: React.FC<ShareButtonsProps> = ({ url, title }) => {
           {l.name}
         </a>
       ))}
-    </div>
+    </>
   );
 };
 
