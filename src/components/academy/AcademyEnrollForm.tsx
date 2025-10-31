@@ -251,18 +251,7 @@ const AcademyEnrollForm: React.FC<AcademyEnrollFormProps> = ({ course, onSuccess
       </div>
 
       <Form {...form}>
-        <form
-          onSubmit={(e) => {
-            if (step < steps.length - 1) {
-              e.preventDefault();
-              void next();
-              return;
-            }
-            return form.handleSubmit(onSubmit)(e);
-          }}
-          noValidate
-          className="space-y-6"
-        >
+        <form onSubmit={(e) => e.preventDefault()} noValidate className="space-y-6">
 
           {step === 0 && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -618,7 +607,7 @@ const AcademyEnrollForm: React.FC<AcademyEnrollFormProps> = ({ course, onSuccess
                 {t("academy.enroll.cta.next")}
               </Button>
             ) : (
-              <Button type="submit">
+              <Button type="button" onClick={() => form.handleSubmit(onSubmit)()}>
                 {t("academy.enroll.cta.submit")}
               </Button>
             )}
