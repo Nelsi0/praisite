@@ -14,22 +14,7 @@ const ShareButtons: React.FC<ShareButtonsProps> = ({ url, title }) => {
     { name: 'LinkedIn', href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}` },
   ];
 
-  return (
-    <>
-      {links.map((l) => (
-        <a
-          key={l.name}
-          href={l.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-slate hover:text-royal text-sm story-link"
-          aria-label={`Share on ${l.name}`}
-        >
-          {l.name}
-        </a>
-      ))}
-    </>
-  );
+  return null;
 };
 
 export default ShareButtons;
