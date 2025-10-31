@@ -1,8 +1,22 @@
 import React, { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { CheckCircle2, AlertCircle } from 'lucide-react';
 import { useI18n } from '@/i18n/i18n';
+
+const CheckCircle2Icon = ({ className }: { className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path>
+    <path d="m9 12 2 2 4-4"></path>
+  </svg>
+);
+
+const AlertCircleIcon = ({ className }: { className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <circle cx="12" cy="12" r="10"></circle>
+    <line x1="12" x2="12" y1="8" y2="12"></line>
+    <line x1="12" x2="12.01" y1="16" y2="16"></line>
+  </svg>
+);
 
 const Newsletter = () => {
   const { t } = useI18n();
@@ -84,7 +98,7 @@ const Newsletter = () => {
                   </span>
                 ) : status === 'success' ? (
                   <span className="flex items-center gap-2">
-                    <CheckCircle2 className="w-5 h-5" />
+                    <CheckCircle2Icon className="w-5 h-5" />
                     {t('newsletter.subscribed')}
                   </span>
                 ) : (
@@ -104,9 +118,9 @@ const Newsletter = () => {
                 role="alert"
               >
                 {status === 'success' ? (
-                  <CheckCircle2 className="w-4 h-4 flex-shrink-0" />
+                  <CheckCircle2Icon className="w-4 h-4 flex-shrink-0" />
                 ) : (
-                  <AlertCircle className="w-4 h-4 flex-shrink-0" />
+                  <AlertCircleIcon className="w-4 h-4 flex-shrink-0" />
                 )}
                 <span>{message}</span>
               </div>

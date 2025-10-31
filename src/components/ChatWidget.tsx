@@ -1,11 +1,24 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { X, Send } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/components/ui/use-toast';
 import { supabase } from '@/integrations/supabase/client';
 import { useI18n } from '@/i18n/i18n';
 import { Drawer, DrawerContent, DrawerHeader, DrawerTitle, DrawerDescription } from '@/components/ui/drawer';
 import { useIsMobile } from '@/hooks/use-mobile';
+
+const XIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M18 6 6 18"></path>
+    <path d="m6 6 12 12"></path>
+  </svg>
+);
+
+const SendIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="m22 2-7 20-4-9-9-4Z"></path>
+    <path d="M22 2 11 13"></path>
+  </svg>
+);
 
 interface ChatWidgetProps {
   open: boolean;
@@ -132,7 +145,7 @@ const ChatWidget: React.FC<ChatWidgetProps> = ({ open, onClose, onFullyClose }) 
             disabled={loading}
           />
           <Button type="submit" size="sm" disabled={!canSend} className="gap-1">
-            <Send className="w-4 h-4" />
+            <SendIcon />
             {t('chat.send')}
           </Button>
         </form>
@@ -152,7 +165,7 @@ const ChatWidget: React.FC<ChatWidgetProps> = ({ open, onClose, onFullyClose }) 
             onClick={onClose}
             className="inline-flex items-center justify-center w-8 h-8 rounded-md hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            <X className="w-4 h-4" />
+            <XIcon />
           </button>
         </div>
 
@@ -189,7 +202,7 @@ const ChatWidget: React.FC<ChatWidgetProps> = ({ open, onClose, onFullyClose }) 
             disabled={loading}
           />
           <Button type="submit" size="sm" disabled={!canSend} className="gap-1">
-            <Send className="w-4 h-4" />
+            <SendIcon />
             {t('chat.send')}
           </Button>
         </form>

@@ -31,7 +31,6 @@ const createEnrollmentSchema = (t: (key: string) => string) =>
     consent: z.boolean().refine((v) => v === true, {
       message: t("academy.enroll.validation.consent.required"),
     }),
-    confirmData: z.boolean().optional(), // Проверяется отдельно при отправке
     website: z.string().optional(), // honeypot
   });
 
@@ -46,7 +45,6 @@ const AcademyEnrollForm: React.FC<AcademyEnrollFormProps> = ({ course, onSuccess
   const { t, lang } = useI18n();
   const [step, setStep] = useState(0);
   const [showErrors, setShowErrors] = useState(false);
-  const [showConfirmError, setShowConfirmError] = useState(false);
 
   const enrollmentSchema = useMemo(() => createEnrollmentSchema(t), [t]);
 
@@ -62,7 +60,6 @@ const AcademyEnrollForm: React.FC<AcademyEnrollFormProps> = ({ course, onSuccess
       availability: undefined,
       quiz: "",
       consent: false,
-      confirmData: false,
       website: "",
     },
     mode: "onSubmit",
@@ -74,7 +71,6 @@ const AcademyEnrollForm: React.FC<AcademyEnrollFormProps> = ({ course, onSuccess
   React.useEffect(() => {
     form.reset();
     setShowErrors(false);
-    setShowConfirmError(false);
     setStep(0);
   }, []);
 
@@ -97,13 +93,6 @@ const AcademyEnrollForm: React.FC<AcademyEnrollFormProps> = ({ course, onSuccess
       setShowErrors(false);
     }
   }, [step]);
-
-  // Сбрасываем showConfirmError при изменении чекбокса подтверждения
-  React.useEffect(() => {
-    if (step === 3 && form.getValues("confirmData") && showConfirmError) {
-      setShowConfirmError(false);
-    }
-  }, [form.watch("confirmData"), step, showConfirmError, form]);
 
 
   const steps = useMemo(() => [
@@ -199,39 +188,9 @@ const AcademyEnrollForm: React.FC<AcademyEnrollFormProps> = ({ course, onSuccess
   const back = () => {
     const newStep = Math.max(step - 1, 0);
     setStep(newStep);
-    // Сбрасываем ошибки при уходе с последнего шага
-    if (step === 3) {
-      setShowConfirmError(false);
-    }
-    // Сбрасываем showErrors при переходе на последний шаг
-    if (newStep === 3) {
-      setShowErrors(false);
-    }
   };
 
   const onSubmit = async (values: EnrollmentValues) => {
-    // Проверяем подтверждение данных
-    if (!values.confirmData) {
-      // Помечаем поле как touched и показываем ошибку
-      form.setValue("confirmData", false, {
-        shouldTouch: true,
-        shouldDirty: true,
-        shouldValidate: true,
-      });
-      
-      // Показываем визуальное уведомление
-      setShowConfirmError(true);
-      
-      // Прокручиваем к чекбоксу
-      const confirmElement = document.getElementById("confirmData");
-      if (confirmElement) {
-        confirmElement.scrollIntoView({ behavior: "smooth", block: "center" });
-        confirmElement.focus();
-      }
-      
-      return;
-    }
-
     // Honeypot
     if (values.website && values.website.length > 0) {
       onSuccess?.();
@@ -636,44 +595,6 @@ const AcademyEnrollForm: React.FC<AcademyEnrollFormProps> = ({ course, onSuccess
                   </div>
                 </div>
               </div>
-
-              {/* Confirmation checkbox */}
-              <FormField
-                control={form.control}
-                name="confirmData"
-                render={({ field, fieldState }) => {
-                  const hasError = fieldState.error || (showConfirmError && !field.value);
-                  return (
-                    <FormItem>
-                      <div className={`flex items-center gap-3 p-4 rounded-lg border-2 transition-colors ${
-                        hasError 
-                          ? "border-red-500 bg-red-50 dark:bg-red-950/20 animate-pulse" 
-                          : "border-primary/20 bg-primary/5 hover:border-primary/40"
-                      }`}>
-                        <input
-                          id="confirmData"
-                          type="checkbox"
-                          className={`h-5 w-5 cursor-pointer ${hasError ? "border-red-500 accent-red-500" : "accent-primary"}`}
-                          checked={field.value}
-                          onChange={(e) => {
-                            field.onChange((e.target as HTMLInputElement).checked);
-                          }}
-                          name={field.name}
-                          ref={field.ref}
-                        />
-                        <label htmlFor="confirmData" className={`text-sm font-medium cursor-pointer ${hasError ? "text-red-700 dark:text-red-400" : ""}`}>
-                          {t("academy.enroll.labels.confirmData")} <span className="text-red-500">*</span>
-                        </label>
-                      </div>
-                      {hasError && (
-                        <p className="mt-2 text-sm text-red-600 dark:text-red-400">
-                          {t("academy.enroll.validation.confirmData.required")}
-                        </p>
-                      )}
-                    </FormItem>
-                  );
-                }}
-              />
             </div>
           )}
 

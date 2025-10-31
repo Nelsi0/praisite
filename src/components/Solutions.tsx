@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import ReactCardFlip from 'react-card-flip';
 import { Button } from '@/components/ui/button';
 import MagneticButton from '@/components/MagneticButton';
-import { ArrowRight, Zap, Rocket, GraduationCap, RotateCw } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { useI18n } from '@/i18n/i18n';
 import { Link } from 'react-router-dom';
 import { useBookingDialog } from '@/components/BookingDialogProvider';
@@ -11,9 +11,21 @@ const Solutions = () => {
   const { t, basePath } = useI18n();
   const booking = useBookingDialog();
   const [flippedCards, setFlippedCards] = useState<Record<number, boolean>>({});
+  
+  const RotateCwIcon = () => (
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4">
+      <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path>
+      <path d="M21 3v5h-5"></path>
+    </svg>
+  );
+  
   const solutions = [
     {
-      icon: Zap,
+      icon: (
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+        </svg>
+      ),
       title: t('solutions.cards.ai.title'),
       description: t('solutions.cards.ai.desc'),
       features: [
@@ -25,7 +37,14 @@ const Solutions = () => {
       gradient: "from-lime/10 to-lime/5"
     },
     {
-      icon: Rocket,
+      icon: (
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6">
+          <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path>
+          <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path>
+          <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path>
+          <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path>
+        </svg>
+      ),
       title: t('solutions.cards.saas.title'),
       description: t('solutions.cards.saas.desc'),
       features: [
@@ -37,7 +56,13 @@ const Solutions = () => {
       gradient: "from-royal/10 to-royal/5"
     },
     {
-      icon: GraduationCap,
+      icon: (
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6">
+          <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"></path>
+          <path d="M22 10v6"></path>
+          <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"></path>
+        </svg>
+      ),
       title: t('solutions.cards.academy.title'),
       description: t('solutions.cards.academy.desc'),
       features: [
@@ -100,12 +125,12 @@ const Solutions = () => {
                       className="absolute top-4 right-4 w-8 h-8 rounded-lg bg-lime/10 hover:bg-lime/20 flex items-center justify-center transition-colors z-10"
                       aria-label="Flip card"
                     >
-                      <RotateCw className="w-4 h-4 text-lime" />
+                      <span className="text-lime"><RotateCwIcon /></span>
                     </button>
 
                     <div className="mb-6">
-                      <div className="w-12 h-12 rounded-xl bg-lime/10 flex items-center justify-center mb-4 group-hover:bg-lime/20 transition-colors">
-                        <solution.icon className="w-6 h-6 text-lime" />
+                      <div className="w-12 h-12 rounded-xl bg-lime/10 flex items-center justify-center mb-4 group-hover:bg-lime/20 transition-colors text-lime">
+                        {solution.icon}
                       </div>
                       <h3 className="text-display-3 mb-3 text-white">{solution.title}</h3>
                       <p className="text-slate leading-[1.7]" style={{ letterSpacing: '0.01em' }}>{solution.description}</p>
@@ -141,12 +166,12 @@ const Solutions = () => {
                       className="absolute top-4 right-4 w-8 h-8 rounded-lg bg-royal/20 hover:bg-royal/30 flex items-center justify-center transition-colors z-10"
                       aria-label="Flip card back"
                     >
-                      <RotateCw className="w-4 h-4 text-royal" />
+                      <span className="text-royal"><RotateCwIcon /></span>
                     </button>
 
                     <div className="mb-6">
-                      <div className="w-12 h-12 rounded-xl bg-royal/10 flex items-center justify-center mb-4 group-hover:bg-royal/20 transition-colors">
-                        <solution.icon className="w-6 h-6 text-royal" />
+                      <div className="w-12 h-12 rounded-xl bg-royal/10 flex items-center justify-center mb-4 group-hover:bg-royal/20 transition-colors text-royal">
+                        {solution.icon}
                       </div>
                       <h3 className="text-display-3 mb-3 text-white">{solution.title}</h3>
                       <p className="text-royal/80 text-sm font-medium mb-4">

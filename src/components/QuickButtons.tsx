@@ -1,8 +1,38 @@
 import React, { useEffect, useState } from 'react';
-import { Send, MessageCircle, Bot, X } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
 import ChatWidget from '@/components/ChatWidget';
 import { useI18n } from '@/i18n/i18n';
+
+const SendIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="m22 2-7 20-4-9-9-4Z"></path>
+    <path d="M22 2 11 13"></path>
+  </svg>
+);
+
+const MessageCircleIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path>
+  </svg>
+);
+
+const BotIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M12 8V4H8"></path>
+    <rect width="16" height="12" x="4" y="8" rx="2"></rect>
+    <path d="M2 14h2"></path>
+    <path d="M20 14h2"></path>
+    <path d="M15 13v2"></path>
+    <path d="M9 13v2"></path>
+  </svg>
+);
+
+const XIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M18 6 6 18"></path>
+    <path d="m6 6 12 12"></path>
+  </svg>
+);
 
 const TELEGRAM_URL = 'https://t.me/praitech';
 
@@ -50,7 +80,7 @@ const QuickButtons: React.FC = () => {
           }`}
           style={{ willChange: 'transform, opacity' }}
         >
-          <Send className="w-5 h-5" />
+          <SendIcon />
         </a>
 
         {/* Petal: WhatsApp */}
@@ -80,7 +110,7 @@ const QuickButtons: React.FC = () => {
           }`}
           style={{ willChange: 'transform, opacity' }}
         >
-          <Bot className="w-5 h-5" />
+          <BotIcon />
         </button>
 
         {/* Main contact button */}
@@ -90,7 +120,9 @@ const QuickButtons: React.FC = () => {
           onClick={() => setOpen((v) => !v)}
           className="group inline-flex items-center justify-center w-14 h-14 rounded-full bg-primary text-primary-foreground shadow-royal-glow hover:shadow-glow-hover transition-transform duration-200 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none"
         >
-          {open ? <X className="w-6 h-6" /> : <MessageCircle className="w-6 h-6" />}
+          <span className="w-6 h-6 inline-flex items-center justify-center">
+            {open ? <XIcon /> : <MessageCircleIcon />}
+          </span>
         </button>
       </div>
 

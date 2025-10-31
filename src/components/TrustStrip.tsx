@@ -7,7 +7,25 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
-import { Building2, Quote } from 'lucide-react';
+
+const Building2Icon = ({ className }: { className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"></path>
+    <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"></path>
+    <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"></path>
+    <path d="M10 6h4"></path>
+    <path d="M10 10h4"></path>
+    <path d="M10 14h4"></path>
+    <path d="M10 18h4"></path>
+  </svg>
+);
+
+const QuoteIcon = ({ className }: { className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path>
+    <path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"></path>
+  </svg>
+);
 
 interface BrandData {
   name: string;
@@ -69,7 +87,7 @@ const TrustStrip: React.FC = () => {
             <>
               <DialogHeader>
                 <div className="flex items-center gap-3 mb-2">
-                  <Building2 className="w-6 h-6 text-lime" />
+                  <Building2Icon className="w-6 h-6 text-lime" />
                   <DialogTitle className="text-2xl text-white">{selectedBrand.name}</DialogTitle>
                 </div>
                 <DialogDescription className="text-lime text-sm">
@@ -79,7 +97,7 @@ const TrustStrip: React.FC = () => {
               
               <div className="space-y-6 py-4">
                 <div className="relative">
-                  <Quote className="absolute -top-2 -left-2 w-8 h-8 text-lime/20" />
+                  <QuoteIcon className="absolute -top-2 -left-2 w-8 h-8 text-lime/20" />
                   <p className="text-slate text-base leading-relaxed pl-6 italic">
                     "{t(`brands.${selectedBrandIndex}.testimonial`)}"
                   </p>

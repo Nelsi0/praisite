@@ -1,10 +1,17 @@
 import React, { useEffect, useRef } from 'react';
-import { ArrowRight, Play } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import MagneticButton from '@/components/MagneticButton';
 import { Button } from '@/components/ui/button';
 import { useI18n } from '@/i18n/i18n';
 import { Link } from 'react-router-dom';
 import { useBookingDialog } from '@/components/BookingDialogProvider';
+
+const PlayIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <polygon points="6 3 20 12 6 21 6 3"></polygon>
+  </svg>
+);
+
 const Hero = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const { t, basePath } = useI18n();
@@ -125,7 +132,7 @@ const Hero = () => {
             </MagneticButton>
             <Button asChild variant="secondary" size="lg" className="group">
               <Link to={basePath('/case-studies')} aria-label={t('nav.caseStudies')}>
-                <Play size={18} />
+                <PlayIcon />
                 {t('cta.seeCases')}
               </Link>
             </Button>
