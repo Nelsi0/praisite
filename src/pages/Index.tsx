@@ -93,10 +93,10 @@ const Index = () => {
             <div>
               <h3 className="text-white font-semibold mb-4">{t('footer.services')}</h3>
               <ul className="space-y-2">
-                <li><a href="#" className="text-slate transition-colors">{t('footer.services.ai')}</a></li>
-                <li><a href="#" className="text-slate transition-colors">{t('footer.services.saas')}</a></li>
-                <li><a href="#" className="text-slate transition-colors">{t('footer.services.training')}</a></li>
-                <li><a href="#" className="text-slate transition-colors">{t('footer.services.consulting')}</a></li>
+                <li><Link to={basePath('/solutions')} className="text-slate transition-colors hover:text-lime">{t('footer.services.ai')}</Link></li>
+                <li><Link to={basePath('/solutions')} className="text-slate transition-colors hover:text-lime">{t('footer.services.saas')}</Link></li>
+                <li><Link to={basePath('/academy')} className="text-slate transition-colors hover:text-lime">{t('footer.services.training')}</Link></li>
+                <li><button onClick={booking.open} className="text-slate transition-colors hover:text-lime text-left">{t('footer.services.consulting')}</button></li>
               </ul>
             </div>
             
