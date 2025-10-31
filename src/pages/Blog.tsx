@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useLocation } from 'react-router-dom';
 import Navigation from '@/components/Navigation';
@@ -56,9 +56,21 @@ const Blog: React.FC = () => {
 
   const allTags = Array.from(new Set(posts.flatMap((p) => p.tags || [])));
 
-  // Search param filter
-  const sp = new URLSearchParams(window.location.search);
-  const activeTag = sp.get('tag');
+  // Tag filter state synced with URL
+  const [activeTag, setActiveTag] = useState<string | null>(() => {
+    const sp = new URLSearchParams(window.location.search);
+    return sp.get('tag');
+  });
+
+  useEffect(() => {
+    const onPopState = () => {
+      const sp = new URLSearchParams(window.location.search);
+      setActiveTag(sp.get('tag'));
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
   const filtered = activeTag ? restPosts.filter((p) => p.tags?.includes((activeTag || '').toLowerCase())) : restPosts;
 
   // Spotlight vars handler
@@ -67,7 +79,8 @@ const Blog: React.FC = () => {
     const url = new URL(window.location.href);
     if (tag) url.searchParams.set('tag', tag);
     else url.searchParams.delete('tag');
-    window.history.replaceState({}, '', url.toString());
+    window.history.pushState({}, '', url.toString());
+    setActiveTag(tag);
   };
 
   return (
