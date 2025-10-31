@@ -50,7 +50,7 @@ const Showcase: React.FC = () => {
             ref={videoRef}
             className="absolute inset-0 w-full h-full object-cover opacity-60"
             src="/videos/showcase.mp4"
-            poster="/images/showcase-poster.jpg"
+            poster="/images/showcase-poster.png"
             playsInline
             muted
             loop
