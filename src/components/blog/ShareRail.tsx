@@ -24,7 +24,7 @@ const ShareRail: React.FC<ShareRailProps> = ({ url, title }) => {
   const encodedTitle = encodeURIComponent(title);
 
   const links = [
-    { name: 'X', href: `https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}`, Icon: TwitterIcon },
+    { name: 'X', href: `https://x.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}`, Icon: TwitterIcon },
     { name: 'LinkedIn', href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`, Icon: LinkedinIcon },
   ];
 

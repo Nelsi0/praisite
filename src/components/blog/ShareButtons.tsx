@@ -10,7 +10,7 @@ const ShareButtons: React.FC<ShareButtonsProps> = ({ url, title }) => {
   const encodedTitle = encodeURIComponent(title);
 
   const links = [
-    { name: 'X', href: `https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}` },
+    { name: 'X', href: `https://x.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}` },
     { name: 'LinkedIn', href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}` },
   ];
 
