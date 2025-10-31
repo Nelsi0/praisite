@@ -10,6 +10,8 @@ import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { useI18n } from "@/i18n/i18n";
 import { toast } from "@/hooks/use-toast";
+// --- ДОБАВЛЕН ИМПОРТ ---
+import { Checkbox } from "@/components/ui/checkbox";
 
 const emptyToUndefined = (schema: z.ZodTypeAny) =>
   z.preprocess((v) => (typeof v === "string" && v.trim() === "" ? undefined : v), schema);
@@ -32,6 +34,9 @@ const createEnrollmentSchema = (t: (key: string) => string) =>
       message: t("academy.enroll.validation.consent.required"),
     }),
     website: z.string().optional(), // honeypot
+    confirm_data: z.boolean().refine((v) => v === true, {
+      message: t("academy.enroll.validation.confirm_data.required"),
+    }),
   });
 
 type EnrollmentValues = z.infer<ReturnType<typeof createEnrollmentSchema>>;
@@ -61,11 +66,14 @@ const AcademyEnrollForm: React.FC<AcademyEnrollFormProps> = ({ course, onSuccess
       quiz: "",
       consent: false,
       website: "",
+      confirm_data: false,
     },
     mode: "onSubmit",
     reValidateMode: "onChange",
     criteriaMode: "all",
   });
+
+  const [confirmVisualError, setConfirmVisualError] = useState(false);
 
   // Сбрасываем форму при монтировании компонента
   React.useEffect(() => {
@@ -336,14 +344,11 @@ const AcademyEnrollForm: React.FC<AcademyEnrollFormProps> = ({ course, onSuccess
                   return (
                     <FormItem className="md:col-span-2">
                         <div className={`flex items-center gap-3 ${hasError ? "p-3 border border-red-500 rounded-md bg-red-50 dark:bg-red-950/20" : ""}`}>
-                          <input
+                          <Checkbox
                             id="consent"
-                            type="checkbox"
-                            className={`h-4 w-4 ${hasError ? "border-red-500" : ""}`}
                             checked={field.value}
-                            onChange={(e) => field.onChange((e.target as HTMLInputElement).checked)}
-                            name={field.name}
-                            ref={field.ref}
+                            onCheckedChange={field.onChange}
+                            className={hasError ? "border-red-500" : ""}
                           />
                           <label htmlFor="consent" className={`text-sm ${hasError ? "text-red-700 dark:text-red-400" : ""}`}>
                             {t("academy.enroll.labels.consent")} <span className="text-red-500">*</span>
@@ -595,6 +600,38 @@ const AcademyEnrollForm: React.FC<AcademyEnrollFormProps> = ({ course, onSuccess
                   </div>
                 </div>
               </div>
+
+              {/* --- БЛОК ИЗМЕНЕН --- */}
+              <FormField
+                control={form.control}
+                name="confirm_data"
+                render={({ field, fieldState }) => {
+                  const hasError = !!fieldState.error || confirmVisualError;
+                  return (
+                    <FormItem>
+                      <div className={`flex items-center gap-3 ${hasError ? "p-3 border-2 border-red-500 rounded-md bg-red-50 dark:bg-red-950/20 animate-pulse" : ""}`}>
+                        <FormControl>
+                          <Checkbox
+                            id="confirm_data"
+                            checked={field.value}
+                            onCheckedChange={field.onChange}
+                            className={hasError ? "border-red-500 ring-2 ring-red-500" : ""}
+                            aria-invalid={hasError}
+                          />
+                        </FormControl>
+                        <label
+                          htmlFor="confirm_data"
+                          className={`text-sm cursor-pointer ${hasError ? "text-red-700 dark:text-red-400" : ""}`}
+                        >
+                          {t("academy.enroll.labels.confirm_data")} <span className="text-red-500">*</span>
+                        </label>
+                      </div>
+                      <FormMessage className="pl-3" />
+                    </FormItem>
+                  );
+                }}
+              />
+              {/* --- КОНЕЦ ИЗМЕНЕНИЙ --- */}
             </div>
           )}
 
@@ -607,7 +644,25 @@ const AcademyEnrollForm: React.FC<AcademyEnrollFormProps> = ({ course, onSuccess
                 {t("academy.enroll.cta.next")}
               </Button>
             ) : (
-              <Button type="button" onClick={() => form.handleSubmit(onSubmit)()}>
+              <Button
+                type="button"
+                onClick={() =>
+                  form.handleSubmit(
+                    onSubmit,
+                    (errors) => {
+                      if (errors?.confirm_data) {
+                        setConfirmVisualError(true);
+                        const el = document.getElementById("confirm_data");
+                        if (el) {
+                          el.scrollIntoView({ behavior: "smooth", block: "center" });
+                          (el as HTMLElement).focus();
+                        }
+                        window.setTimeout(() => setConfirmVisualError(false), 900);
+                      }
+                    }
+                  )()
+                }
+              >
                 {t("academy.enroll.cta.submit")}
               </Button>
             )}
