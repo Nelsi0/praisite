@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useLocation } from 'react-router-dom';
 import Navigation from '@/components/Navigation';
@@ -8,11 +8,35 @@ import HreflangLinks from '@/components/seo/HreflangLinks';
 import { useI18n } from '@/i18n/i18n';
 import MagneticButton from '@/components/MagneticButton';
 import { useBookingDialog } from '@/components/BookingDialogProvider';
+import { motion, AnimatePresence } from 'motion/react';
 
 
-const Section: React.FC<{ title: string; children: React.ReactNode }> = ({ title, children }) => (
-  <section className="rounded-2xl border border-lime/10 p-6 md:p-8 bg-midnight/40 shadow-card card-hover">
-    <h3 className="text-display-3 mb-4">{title}</h3>
+const Section: React.FC<{
+  title: string;
+  right?: React.ReactNode;
+  accentVar?: 'lime' | 'royal' | 'accent' | 'slate';
+  accentKey?: string;
+  children: React.ReactNode;
+}> = ({ title, right, accentVar = 'lime', accentKey, children }) => (
+  <section className="relative rounded-2xl border border-lime/10 p-6 md:p-8 bg-midnight/40 shadow-card card-hover">
+    <AnimatePresence mode="wait">
+      <motion.div
+        key={accentKey}
+        initial={{ scaleX: 0, opacity: 0 }}
+        animate={{ scaleX: 1, opacity: 1 }}
+        exit={{ scaleX: 0, opacity: 0 }}
+        transition={{ duration: 0.35, ease: 'easeInOut' }}
+        style={{
+          transformOrigin: 'left',
+          background: `linear-gradient(90deg, hsl(var(--${accentVar})) 0%, hsl(var(--${accentVar}) / 0.0) 100%)`
+        }}
+        className="absolute inset-x-0 top-0 h-[2px] rounded-t-2xl"
+      />
+    </AnimatePresence>
+    <div className="flex items-center justify-between gap-3 mb-4">
+      <h3 className="text-display-3">{title}</h3>
+      {right}
+    </div>
     <div className="text-slate space-y-3">{children}</div>
   </section>
 );
@@ -119,10 +143,55 @@ const SolutionsPage: React.FC = () => {
   const { pathname } = useLocation();
   const canonical = `https://prai.tech${pathname}`;
   const { t, basePath } = useI18n();
+  const meta: Record<TabKey, { label: string; icon: any; classes: string; varName: 'lime' | 'royal' | 'accent' | 'slate' }> = {
+    automations: { label: t('solutionsPage.tabs.automations'), icon: Cpu, classes: 'bg-royal/10 border-royal/30 text-royal', varName: 'royal' },
+    integrations: { label: t('solutionsPage.tabs.integrations'), icon: Network, classes: 'bg-lime/10 border-lime/30 text-lime', varName: 'lime' },
+    agents: { label: t('solutionsPage.tabs.agents'), icon: Clock, classes: 'bg-accent/10 border-accent/30 text-accent', varName: 'accent' },
+    reporting: { label: t('solutionsPage.tabs.reporting'), icon: BarChart3, classes: 'bg-slate/15 border-slate/30 text-slate', varName: 'slate' },
+  };
+
+  const TabBadge: React.FC<{ tab: TabKey }> = ({ tab }) => {
+    const m = meta[tab];
+    const IconComp = m.icon;
+    return (
+      <AnimatePresence mode="wait">
+        <motion.span
+          key={tab}
+          initial={{ opacity: 0, y: -6 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: 6 }}
+          transition={{ duration: 0.2 }}
+          className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-xs font-medium ${m.classes}`}
+        >
+          <IconComp className="w-3.5 h-3.5" />
+          <span>{m.label}</span>
+        </motion.span>
+      </AnimatePresence>
+    );
+  };
 
   // Controlled tabs to avoid remounting layout; only text changes
   const [tab, setTab] = useState<TabKey>('automations');
   const booking = useBookingDialog();
+  
+  // Handle hash navigation
+  useEffect(() => {
+    const hash = window.location.hash.slice(1) as TabKey;
+    if (hash && ['automations', 'integrations', 'agents', 'reporting'].includes(hash)) {
+      setTab(hash);
+    }
+  }, []);
+  
+  useEffect(() => {
+    const handleHashChange = () => {
+      const hash = window.location.hash.slice(1) as TabKey;
+      if (hash && ['automations', 'integrations', 'agents', 'reporting'].includes(hash)) {
+        setTab(hash);
+      }
+    };
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, []);
   const raw = contentByTab[tab];
   const c = {
     problems: raw.problems.map((key) => t(key)),
@@ -170,30 +239,102 @@ const SolutionsPage: React.FC = () => {
               </TabsList>
             </div>
 
-          {/* Single stable layout; only the text changes with the selected tab */}
+          {/* Blocks stay mounted; only list items animate */}
           <TabsContent value={tab} className="mt-8">
-            <div className="grid md:grid-cols-2 gap-6">
-              <Section title={t('solutionsPage.sections.problems')}>
-                <ul className="space-y-2">
-                  {c.problems.map((item, i) => (<Bullet key={i}>{item}</Bullet>))}
-                </ul>
-              </Section>
-              <Section title={t('solutionsPage.sections.deliverables')}>
-                <ul className="space-y-2">
-                  {c.deliverables.map((item, i) => (<Bullet key={i}>{item}</Bullet>))}
-                </ul>
-              </Section>
-              <Section title={t('solutionsPage.sections.timeline')}>
-                <ul className="space-y-2">
-                  {c.timeline.map((item, i) => (<Bullet key={i}>{item}</Bullet>))}
-                </ul>
-              </Section>
-              <Section title={t('solutionsPage.sections.stack')}>
-                <ul className="space-y-2">
-                  {c.stack.map((item, i) => (<Bullet key={i}>{item}</Bullet>))}
-                </ul>
-              </Section>
-            </div>
+                <div className="grid md:grid-cols-2 gap-6">
+                  <Section title={t('solutionsPage.sections.problems')} right={<TabBadge tab={tab} />} accentVar={meta[tab].varName} accentKey={`problems-${tab}`}>
+                    <ul className="space-y-2">
+                      {c.problems.map((item, i) => (
+                        <li key={i} className="flex items-start gap-3">
+                          <Check className="w-5 h-5 text-lime mt-0.5" />
+                          <span className="relative block min-h-[1.25rem]">
+                            <AnimatePresence mode="wait">
+                              <motion.span
+                                key={`${tab}-p-${i}-${item}`}
+                                initial={{ opacity: 0, y: 4 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                exit={{ opacity: 0, y: -4 }}
+                                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1], delay: 0.05 * i }}
+                                className="inline-block"
+                              >
+                                {item}
+                              </motion.span>
+                            </AnimatePresence>
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </Section>
+                  <Section title={t('solutionsPage.sections.deliverables')} right={<TabBadge tab={tab} />} accentVar={meta[tab].varName} accentKey={`deliverables-${tab}`}>
+                    <ul className="space-y-2">
+                      {c.deliverables.map((item, i) => (
+                        <li key={i} className="flex items-start gap-3">
+                          <Check className="w-5 h-5 text-lime mt-0.5" />
+                          <span className="relative block min-h-[1.25rem]">
+                            <AnimatePresence mode="wait">
+                              <motion.span
+                                key={`${tab}-d-${i}-${item}`}
+                                initial={{ opacity: 0, y: 4 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                exit={{ opacity: 0, y: -4 }}
+                                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1], delay: 0.05 * i }}
+                                className="inline-block"
+                              >
+                                {item}
+                              </motion.span>
+                            </AnimatePresence>
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </Section>
+                  <Section title={t('solutionsPage.sections.timeline')} right={<TabBadge tab={tab} />} accentVar={meta[tab].varName} accentKey={`timeline-${tab}`}>
+                    <ul className="space-y-2">
+                      {c.timeline.map((item, i) => (
+                        <li key={i} className="flex items-start gap-3">
+                          <Check className="w-5 h-5 text-lime mt-0.5" />
+                          <span className="relative block min-h-[1.25rem]">
+                            <AnimatePresence mode="wait">
+                              <motion.span
+                                key={`${tab}-t-${i}-${item}`}
+                                initial={{ opacity: 0, y: 4 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                exit={{ opacity: 0, y: -4 }}
+                                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1], delay: 0.05 * i }}
+                                className="inline-block"
+                              >
+                                {item}
+                              </motion.span>
+                            </AnimatePresence>
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </Section>
+                  <Section title={t('solutionsPage.sections.stack')} right={<TabBadge tab={tab} />} accentVar={meta[tab].varName} accentKey={`stack-${tab}`}>
+                    <ul className="space-y-2">
+                      {c.stack.map((item, i) => (
+                        <li key={i} className="flex items-start gap-3">
+                          <Check className="w-5 h-5 text-lime mt-0.5" />
+                          <span className="relative block min-h-[1.25rem]">
+                            <AnimatePresence mode="wait">
+                              <motion.span
+                                key={`${tab}-s-${i}-${item}`}
+                                initial={{ opacity: 0, y: 4 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                exit={{ opacity: 0, y: -4 }}
+                                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1], delay: 0.05 * i }}
+                                className="inline-block"
+                              >
+                                {item}
+                              </motion.span>
+                            </AnimatePresence>
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </Section>
+                </div>
           </TabsContent>
         </Tabs>
 
