@@ -331,6 +331,8 @@
   "academy.enroll.validation.errorsFound": "Виявлено помилки",
   "academy.enroll.labels.confirmData": "Підтверджую, що надана інформація є правильною",
   "academy.enroll.validation.confirmData.required": "Будь ласка, підтвердіть правильність даних",
+  "academy.enroll.labels.confirm_data": "Підтверджую, що надана інформація є правильною",
+  "academy.enroll.validation.confirm_data.required": "Будь ласка, підтвердіть правильність даних",
   "academy.enroll.toast.successTitle": "Заявку успішно відправлено!",
   "academy.enroll.toast.successDescription": "Дякуємо за інтерес. Ми зв'яжемося з вами найближчим часом для обговорення наступних кроків.",
 

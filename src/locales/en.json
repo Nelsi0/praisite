@@ -332,6 +332,8 @@
   "academy.enroll.validation.errorsFound": "Errors found",
   "academy.enroll.labels.confirmData": "I confirm that the information provided is correct",
   "academy.enroll.validation.confirmData.required": "Please confirm that your data is correct",
+  "academy.enroll.labels.confirm_data": "I confirm that the information provided is correct",
+  "academy.enroll.validation.confirm_data.required": "Please confirm that your data is correct",
   "academy.enroll.toast.successTitle": "Application submitted successfully!",
   "academy.enroll.toast.successDescription": "Thank you for your interest. We will contact you soon to discuss the next steps.",
 
