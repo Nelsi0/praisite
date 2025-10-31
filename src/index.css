@@ -276,11 +276,6 @@
   .post-prose a {
     color: hsl(var(--royal));
     text-decoration: none;
-    border-bottom: 1px dotted hsl(var(--royal) / 0.4);
-  }
-  .post-prose a:hover {
-    border-bottom-style: solid;
-    border-bottom-color: hsl(var(--royal));
   }
   .post-prose code {
     border-radius: 0.375rem;
