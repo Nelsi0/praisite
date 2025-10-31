@@ -1,6 +1,6 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
-import { useLocation } from 'react-router-dom';
+import { useLocation, Link } from 'react-router-dom';
 import Navigation from '@/components/Navigation';
 import Hero from '@/components/Hero';
 import Solutions from '@/components/Solutions';
@@ -14,12 +14,14 @@ import Showcase from '@/components/home/Showcase';
 import About from '@/components/About';
 import Newsletter from '@/components/Newsletter';
 import { useI18n } from '@/i18n/i18n';
+import { useBookingDialog } from '@/components/BookingDialogProvider';
 
 const Index = () => {
   useScrollReveal();
   const { pathname } = useLocation();
   const canonical = `https://prai.tech${pathname}`;
-  const { t } = useI18n();
+  const { t, basePath } = useI18n();
+  const booking = useBookingDialog();
   return (
     <div className="bg-midnight min-h-screen overflow-hidden">
       <Helmet>
@@ -99,10 +101,10 @@ const Index = () => {
             <div>
               <h3 className="text-white font-semibold mb-4">{t('footer.company')}</h3>
               <ul className="space-y-2">
-                <li><a href="#" className="text-slate transition-colors">{t('footer.company.about')}</a></li>
-                <li><a href="#" className="text-slate transition-colors">{t('footer.company.cases')}</a></li>
-                <li><a href="#" className="text-slate transition-colors">{t('footer.company.blog')}</a></li>
-                <li><a href="#" className="text-slate transition-colors">{t('footer.company.contact')}</a></li>
+                <li><Link to={basePath('/about')} className="text-slate transition-colors hover:text-lime">{t('footer.company.about')}</Link></li>
+                <li><Link to={basePath('/case-studies')} className="text-slate transition-colors hover:text-lime">{t('footer.company.cases')}</Link></li>
+                <li><Link to={basePath('/blog')} className="text-slate transition-colors hover:text-lime">{t('footer.company.blog')}</Link></li>
+                <li><button onClick={booking.open} className="text-slate transition-colors hover:text-lime text-left">{t('footer.company.contact')}</button></li>
               </ul>
             </div>
           </div>
