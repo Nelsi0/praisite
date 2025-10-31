@@ -13,6 +13,7 @@ import CaseStudies from '@/pages/CaseStudies';
 import CaseStudy from '@/pages/CaseStudy';
 import Blog from '@/pages/Blog';
 import Academy from '@/pages/Academy';
+import Contact from '@/pages/Contact';
 import NotFound from '@/pages/NotFound';
 import BlogPost from '@/pages/BlogPost';
 import { BookingDialogProvider } from '@/components/BookingDialogProvider';
@@ -75,6 +76,7 @@ const RouterRoot: React.FC = () => {
           <Route path="blog" element={<Blog />} />
           <Route path="blog/:slug" element={<BlogPost />} />
           <Route path="academy" element={<Academy />} />
+          <Route path="contact" element={<Contact />} />
           
           <Route path="*" element={<NotFound />} />
         </Route>

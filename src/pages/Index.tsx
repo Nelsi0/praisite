@@ -106,7 +106,7 @@ const Index = () => {
                 <li><Link to={basePath('/about')} className="text-slate transition-colors hover:text-lime">{t('footer.company.about')}</Link></li>
                 <li><Link to={basePath('/case-studies')} className="text-slate transition-colors hover:text-lime">{t('footer.company.cases')}</Link></li>
                 <li><Link to={basePath('/blog')} className="text-slate transition-colors hover:text-lime">{t('footer.company.blog')}</Link></li>
-                <li><button onClick={booking.open} className="text-slate transition-colors hover:text-lime text-left">{t('footer.company.contact')}</button></li>
+                <li><Link to={basePath('/contact')} className="text-slate transition-colors hover:text-lime">{t('footer.company.contact')}</Link></li>
               </ul>
             </div>
           </div>
