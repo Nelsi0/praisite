@@ -251,7 +251,18 @@ const AcademyEnrollForm: React.FC<AcademyEnrollFormProps> = ({ course, onSuccess
       </div>
 
       <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)} noValidate className="space-y-6">
+        <form
+          onSubmit={(e) => {
+            if (step < steps.length - 1) {
+              e.preventDefault();
+              void next();
+              return;
+            }
+            return form.handleSubmit(onSubmit)(e);
+          }}
+          noValidate
+          className="space-y-6"
+        >
 
           {step === 0 && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
