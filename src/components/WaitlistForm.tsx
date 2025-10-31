@@ -43,7 +43,7 @@ const WaitlistForm: React.FC<WaitlistFormProps> = ({ product, compact = false, o
   };
 
   return (
-    <form onSubmit={onSubmit} className={`flex w-full items-stretch ${compact ? 'gap-2' : 'gap-3'} flex-col sm:flex-row`}>
+    <form onSubmit={onSubmit} className={`flex w-full items-stretch ${compact ? 'gap-2' : 'gap-3'} ${compact ? 'flex-col sm:flex-row' : 'flex-col'}`}>
       <label className="sr-only" htmlFor={`email-${product}`}>{t('waitlist.email.placeholder')}</label>
       <Input
         id={`email-${product}`}
@@ -53,7 +53,7 @@ const WaitlistForm: React.FC<WaitlistFormProps> = ({ product, compact = false, o
         placeholder={t('waitlist.email.placeholder')}
         value={email}
         onChange={(e) => setEmail(e.target.value)}
-        className={`${compact ? 'h-10' : 'h-12'} w-full sm:flex-1`}
+        className={`${compact ? 'h-10 sm:flex-1' : 'h-12'} w-full`}
         required
       />
       {/* Honeypot field */}
@@ -65,7 +65,7 @@ const WaitlistForm: React.FC<WaitlistFormProps> = ({ product, compact = false, o
         tabIndex={-1}
         aria-hidden="true"
       />
-      <Button type="submit" variant="royal" size={compact ? 'sm' : 'default'} disabled={loading} className="w-full sm:w-auto shrink-0" aria-label={t('waitlist.cta')}>
+      <Button type="submit" variant="royal" size={compact ? 'sm' : 'default'} disabled={loading} className={`w-full ${compact ? 'sm:w-auto' : ''} shrink-0 whitespace-normal text-center leading-snug`} aria-label={t('waitlist.cta')}>
         {loading ? '…' : t('waitlist.cta')}
       </Button>
     </form>

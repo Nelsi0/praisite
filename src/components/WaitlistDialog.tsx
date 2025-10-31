@@ -34,12 +34,12 @@ const WaitlistDialog: React.FC<WaitlistDialogProps> = ({
           {t('waitlist.cta')}
         </Button>
       </DialogTrigger>
-      <DialogContent className="mx-4 w-[min(92vw,420px)] rounded-xl">
+      <DialogContent className="mx-4 w-[min(92vw,480px)] rounded-xl p-6 sm:p-7">
         <DialogHeader>
-          <DialogTitle>{t('waitlist.title')}</DialogTitle>
-          <DialogDescription>{t('waitlist.subtitle')}</DialogDescription>
+          <DialogTitle className="text-center">{t('waitlist.title')}</DialogTitle>
+          <DialogDescription className="text-center text-muted-foreground">{t('waitlist.subtitle')}</DialogDescription>
         </DialogHeader>
-        <WaitlistForm product={product} compact onSubmitted={() => setOpen(false)} />
+        <WaitlistForm product={product} onSubmitted={() => setOpen(false)} />
       </DialogContent>
     </Dialog>
   );
