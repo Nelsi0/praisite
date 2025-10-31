@@ -157,7 +157,7 @@
   "pains.rows.deployment_tooltip": "Время от завершения разработки до выкладки изменений в продакшн",
   "pains.rows.costPerTicket": "Стоимость обработки запроса",
   "pains.rows.costPerTicket_tooltip": "Средняя стоимость обработки одного запроса",
-  "pains.rows.timeToInsight": "Время получения инсайта",
+  "pains.rows.timeToInsight": "Срок получения инсайта",
   "pains.rows.timeToInsight_tooltip": "Время, необходимое, чтобы превратить сырые данные в инсайт",
  
   "pains.units.h_to_m": "ч→мин",
@@ -174,6 +174,11 @@
   "status.beta": "Beta",
   "status.indev": "In‑dev",
   "filters.all": "Все",
+
+  "blog.tags.ai": "AI",
+  "blog.tags.safety": "Безопасность",
+  "blog.tags.product": "Продукт",
+  "blog.tags.velocity": "Скорость",
 
   "products.meta.description": "SaaS‑продукты: Live, Beta, In‑dev — присоединяйтесь к листам ожидания и получите ранний доступ.",
   "products.opsCopilot.name": "Ops Copilot",
@@ -290,6 +295,9 @@
   "solutionsPage.reporting.stack.2": "Экспорты в Sheets/Slides."
   ,
   "academy.enroll.dialogTitle": "Заявка на обучение",
+  "academy.enroll.steps.experience": "Опыт",
+  "academy.enroll.steps.backgroundDetails": "Детали бэкграунда",
+  "academy.enroll.steps.contact": "Контактные данные",
   "academy.enroll.steps.about": "О вас",
   "academy.enroll.steps.background": "Опыт",
   "academy.enroll.steps.goals": "Цели и график",
@@ -309,8 +317,12 @@
   "academy.enroll.labels.availability.options.weekends": "Выходные",
   "academy.enroll.labels.quiz": "Короткая проверка предпочтений",
   "academy.enroll.placeholders.background": "Текущая роль, используемые инструменты, размер команды...",
+  "academy.enroll.placeholders.quiz": "Проектный формат / Практика / Лекция",
   "academy.enroll.placeholders.goals": "напр., построить ассистента, автоматизировать X, изучить Y...",
   "academy.enroll.labels.consent": "Согласен(на) на связь по моей заявке",
+  "academy.enroll.validation.background.required": "Пожалуйста, расскажите о своём бэкграунде",
+  "academy.enroll.validation.quiz.required": "Пожалуйста, укажите предпочтения обучения",
+  "academy.enroll.validation.goals.required": "Пожалуйста, опишите ваши цели",
   "academy.enroll.cta.next": "Далее",
   "academy.enroll.cta.back": "Назад",
   "academy.enroll.cta.submit": "Отправить",
@@ -336,6 +348,8 @@
   "academy.enroll.toast.successTitle": "Заявка успешно отправлена!",
   "academy.enroll.toast.successDescription": "Спасибо за интерес. Мы свяжемся с вами в ближайшее время для обсуждения следующих шагов.",
 
+  "common.edit": "Изменить",
+
   "booking.description": "Заполните форму, и мы свяжемся с вами.",
   "booking.form.name": "Имя",
   "booking.form.email": "Email",
@@ -348,6 +362,9 @@
   "booking.cancel": "Отмена",
   "booking.submit": "Отправить",
   "booking.success": "Спасибо! Мы свяжемся с вами в ближайшее время.",
+  "booking.validation.name.required": "Имя обязательно",
+  "booking.validation.company.required": "Компания обязательна",
+  "booking.validation.details.required": "Детали обязательны",
 
   "newsletter.title": "Будьте в курсе",
   "newsletter.subtitle": "Получайте инсайты об AI, автоматизации и скорости разработки продуктов. Никакого спама — только полезный контент еженедельно.",

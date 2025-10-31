@@ -24,6 +24,11 @@ const BlogCard: React.FC<BlogCardProps> = ({ slug, title, date, href, cover, cov
   const { containerRef, mediaRef } = useParallaxTilt({ maxTilt: 7, scale: 1.06, parallax: 12 });
   const [loaded, setLoaded] = useState(false);
   const { t } = useI18n();
+  const labelFor = (slug: string) => {
+    const key = `blog.tags.${slug}`;
+    const translated = t(key);
+    return translated === key ? slug : translated;
+  };
   return (
     <article
       ref={containerRef as any}
@@ -59,7 +64,7 @@ const BlogCard: React.FC<BlogCardProps> = ({ slug, title, date, href, cover, cov
         {tags.length > 0 && (
           <div className="mt-3 flex flex-wrap gap-2">
             {tags.map((tag) => (
-              <Badge key={tag} variant="secondary" className="bg-royal/20 text-royal border border-royal/30">{tag}</Badge>
+              <Badge key={tag} variant="secondary" className="bg-royal/20 text-royal border border-royal/30">{labelFor(tag)}</Badge>
             ))}
           </div>
         )}

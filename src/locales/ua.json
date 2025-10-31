@@ -157,7 +157,7 @@
   "pains.rows.deployment_tooltip": "Час від завершення розробки до викладення змін у продакшн",
   "pains.rows.costPerTicket": "Вартість тікета",
   "pains.rows.costPerTicket_tooltip": "Середня вартість обробки одного тікета підтримки",
-  "pains.rows.timeToInsight": "Час до інсайту",
+  "pains.rows.timeToInsight": "Час до першого інсайту",
   "pains.rows.timeToInsight_tooltip": "Час, потрібний, щоб перетворити сирі дані на інсайт",
  
   "pains.units.h_to_m": "год→хв",
@@ -174,6 +174,11 @@
   "status.beta": "Beta",
   "status.indev": "In‑dev",
   "filters.all": "Усі",
+
+  "blog.tags.ai": "AI",
+  "blog.tags.safety": "Безпека",
+  "blog.tags.product": "Продукт",
+  "blog.tags.velocity": "Швидкість",
 
   "products.meta.description": "SaaS‑продукти: Live, Beta, In‑dev — приєднуйтесь до списків очікування та отримайте ранній доступ.",
   "products.opsCopilot.name": "Ops Copilot",
@@ -290,6 +295,9 @@
   "solutionsPage.reporting.stack.2": "Експорти в Sheets/Slides."
   ,
   "academy.enroll.dialogTitle": "Заявка на навчання",
+  "academy.enroll.steps.experience": "Досвід",
+  "academy.enroll.steps.backgroundDetails": "Деталі бекґраунду",
+  "academy.enroll.steps.contact": "Контактні дані",
   "academy.enroll.steps.about": "Про вас",
   "academy.enroll.steps.background": "Досвід",
   "academy.enroll.steps.goals": "Цілі та графік",
@@ -309,8 +317,12 @@
   "academy.enroll.labels.availability.options.weekends": "Вихідні",
   "academy.enroll.labels.quiz": "Коротка перевірка вподобань",
   "academy.enroll.placeholders.background": "Поточна роль, інструменти, розмір команди...",
+  "academy.enroll.placeholders.quiz": "Проєктний формат / Практика / Лекція",
   "academy.enroll.placeholders.goals": "напр., побудувати асистента, автоматизувати X, вивчити Y...",
   "academy.enroll.labels.consent": "Погоджуюсь на зв'язок щодо моєї заявки",
+  "academy.enroll.validation.background.required": "Будь ласка, розкажіть про свій бекґраунд",
+  "academy.enroll.validation.quiz.required": "Будь ласка, вкажіть вподобання навчання",
+  "academy.enroll.validation.goals.required": "Будь ласка, опишіть ваші цілі",
   "academy.enroll.cta.next": "Далі",
   "academy.enroll.cta.back": "Назад",
   "academy.enroll.cta.submit": "Надіслати",
@@ -336,6 +348,8 @@
   "academy.enroll.toast.successTitle": "Заявку успішно відправлено!",
   "academy.enroll.toast.successDescription": "Дякуємо за інтерес. Ми зв'яжемося з вами найближчим часом для обговорення наступних кроків.",
 
+  "common.edit": "Редагувати",
+
   "booking.description": "Заповніть форму, і ми зв’яжемося з вами.",
   "booking.form.name": "Ім’я",
   "booking.form.email": "Email",
@@ -348,6 +362,9 @@
   "booking.cancel": "Скасувати",
   "booking.submit": "Надіслати",
   "booking.success": "Дякуємо! Ми зв'яжемося з вами найближчим часом.",
+  "booking.validation.name.required": "Ім'я обов'язкове",
+  "booking.validation.company.required": "Компанія обов'язкова",
+  "booking.validation.details.required": "Деталі обов'язкові",
 
   "newsletter.title": "Будьте в курсі",
   "newsletter.subtitle": "Отримуйте інсайти про AI, автоматизацію та швидкість розробки продуктів. Без спаму — тільки корисний контент щотижня.",

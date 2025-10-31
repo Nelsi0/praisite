@@ -1,5 +1,6 @@
 import React from 'react';
 import { Badge } from '@/components/ui/badge';
+import { useI18n } from '@/i18n/i18n';
 
 interface FiltersBarProps {
   tags: string[];
@@ -8,6 +9,12 @@ interface FiltersBarProps {
 }
 
 const FiltersBar: React.FC<FiltersBarProps> = ({ tags, activeTag, onChange }) => {
+  const { t } = useI18n();
+  const labelFor = (slug: string) => {
+    const key = `blog.tags.${slug}`;
+    const translated = t(key);
+    return translated === key ? slug : translated;
+  };
   if (tags.length === 0) return null;
   return (
     <aside className="sticky top-16 z-10 -mx-4 px-4 py-3 backdrop-blur supports-[backdrop-filter]:bg-midnight/40">
@@ -17,7 +24,7 @@ const FiltersBar: React.FC<FiltersBarProps> = ({ tags, activeTag, onChange }) =>
           onClick={() => onChange(null)}
           aria-pressed={activeTag === null}
         >
-          <Badge variant="outline" className="border-royal/40 text-slate">All</Badge>
+          <Badge variant="outline" className="border-royal/40 text-slate">{t('filters.all')}</Badge>
         </button>
         {tags.map((tag) => (
           <button
@@ -27,7 +34,7 @@ const FiltersBar: React.FC<FiltersBarProps> = ({ tags, activeTag, onChange }) =>
             aria-pressed={activeTag === tag}
           >
             <Badge variant={activeTag === tag ? 'secondary' : 'outline'} className="border-royal/40 text-slate bg-royal/10">
-              {tag}
+              {labelFor(tag)}
             </Badge>
           </button>
         ))}

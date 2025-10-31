@@ -147,6 +147,11 @@
   "status.indev": "In‑dev",
   "filters.all": "All",
 
+  "blog.tags.ai": "AI",
+  "blog.tags.safety": "Safety",
+  "blog.tags.product": "Product",
+  "blog.tags.velocity": "Velocity",
+
   "products.meta.description": "SaaS products: Live, Beta, In‑dev — join waitlists and get early access.",
   "products.opsCopilot.name": "Ops Copilot",
   "products.opsCopilot.desc": "Agentic triage, approvals, analytics",
@@ -181,7 +186,7 @@
   "pains.rows.deployment_tooltip": "The time from completing development to deploying changes to production",
   "pains.rows.costPerTicket": "Cost per request",
   "pains.rows.costPerTicket_tooltip": "Average cost to process one request",
-  "pains.rows.timeToInsight": "Time to insight",
+  "pains.rows.timeToInsight": "Insight turnaround time",
   "pains.rows.timeToInsight_tooltip": "Time needed to turn raw data into actionable insight",
   "pains.units.h_to_m": "h→m",
   "pains.units.h_to_m_tooltip": "Hours to Minutes",
@@ -291,6 +296,9 @@
   "solutionsPage.reporting.stack.2": "Exports to Sheets/Slides."
   ,
   "academy.enroll.dialogTitle": "Enrollment",
+  "academy.enroll.steps.experience": "Your background",
+  "academy.enroll.steps.backgroundDetails": "Background details",
+  "academy.enroll.steps.contact": "Contact details",
   "academy.enroll.steps.about": "About you",
   "academy.enroll.steps.background": "Background",
   "academy.enroll.steps.goals": "Goals & Availability",
@@ -310,8 +318,12 @@
   "academy.enroll.labels.availability.options.weekends": "Weekends",
   "academy.enroll.labels.quiz": "Quick preference check",
   "academy.enroll.placeholders.background": "Current role, tools you use, team size...",
+  "academy.enroll.placeholders.quiz": "Project-based / Hands-on / Lecture",
   "academy.enroll.placeholders.goals": "e.g., build an internal assistant, automate X, learn Y...",
   "academy.enroll.labels.consent": "I agree to be contacted about my enrollment",
+  "academy.enroll.validation.background.required": "Please tell us about your background",
+  "academy.enroll.validation.quiz.required": "Please add your learning preference",
+  "academy.enroll.validation.goals.required": "Please share your goals",
   "academy.enroll.cta.next": "Next",
   "academy.enroll.cta.back": "Back",
   "academy.enroll.cta.submit": "Submit",
@@ -337,6 +349,8 @@
   "academy.enroll.toast.successTitle": "Application submitted successfully!",
   "academy.enroll.toast.successDescription": "Thank you for your interest. We will contact you soon to discuss the next steps.",
 
+  "common.edit": "Edit",
+
   "booking.description": "Fill out the form and we’ll reach out.",
   "booking.form.name": "Name",
   "booking.form.email": "Email",
@@ -349,6 +363,9 @@
   "booking.cancel": "Cancel",
   "booking.submit": "Send",
   "booking.success": "Thanks! We'll reach out shortly.",
+  "booking.validation.name.required": "Name is required",
+  "booking.validation.company.required": "Company is required",
+  "booking.validation.details.required": "Details are required",
 
   "newsletter.title": "Stay in the loop",
   "newsletter.subtitle": "Get insights on AI, automation, and product velocity. No spam, just actionable content delivered weekly.",
