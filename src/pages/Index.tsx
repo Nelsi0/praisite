@@ -80,11 +80,13 @@ const Index = () => {
               <p className="text-slate mb-6 max-w-md">
                 {t('footer.about')}
               </p>
-              <div className="flex space-x-4" aria-label="Social links">
-                <a href="https://instagram.com/praitech" className="text-slate transition-colors" aria-label="Instagram" target="_blank" rel="noopener noreferrer">Instagram</a>
-                <a href="https://discord.com/invite/praitech" className="text-slate transition-colors" aria-label="Discord" target="_blank" rel="noopener noreferrer">Discord</a>
-                <a href="https://t.me/praitech" className="text-slate transition-colors" aria-label="Telegram" target="_blank" rel="noopener noreferrer">Telegram</a>
-                <a href="https://www.linkedin.com/company/praitech" className="text-slate transition-colors" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <div className="flex flex-wrap gap-4" aria-label="Social links">
+                <a href="https://www.instagram.com/prai_tech" className="text-slate transition-colors hover:text-lime" aria-label="Instagram" target="_blank" rel="noopener noreferrer">Instagram</a>
+                <a href="https://x.com/techprai" className="text-slate transition-colors hover:text-lime" aria-label="X (Twitter)" target="_blank" rel="noopener noreferrer">X</a>
+                <a href="https://www.reddit.com/user/PRAITech/" className="text-slate transition-colors hover:text-lime" aria-label="Reddit" target="_blank" rel="noopener noreferrer">Reddit</a>
+                <a href="https://t.me/praitech" className="text-slate transition-colors hover:text-lime" aria-label="Telegram" target="_blank" rel="noopener noreferrer">Telegram</a>
+                <a href="https://www.linkedin.com/company/prai-tech/" className="text-slate transition-colors hover:text-lime" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://www.facebook.com/people/PRAI-Tech/61579933713300/" className="text-slate transition-colors hover:text-lime" aria-label="Facebook" target="_blank" rel="noopener noreferrer">Facebook</a>
               </div>
             </div>
             
