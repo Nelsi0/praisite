@@ -77,7 +77,7 @@ const Solutions = () => {
 
   return (
     <section id="solutions" className="py-24 relative">
-      <div className="container mx-auto px-6">
+      <div className="container mx-auto px-6 max-w-7xl">
         <div className="text-center mb-16">
           <div className="flex items-center justify-center mb-4 space-x-2">
             <div className="text-lime text-xl">[</div>
@@ -92,7 +92,7 @@ const Solutions = () => {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-8 mb-16 items-stretch">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 mb-16 items-stretch">
           {solutions.map((solution, index) => {
             const handleFlip = () => {
               setFlippedCards(prev => ({ ...prev, [index]: !prev[index] }));
@@ -117,7 +117,7 @@ const Solutions = () => {
                 >
                   {/* Front Side */}
                   <div 
-                    className={`relative flex flex-col h-full min-h-[520px] p-8 rounded-2xl border border-lime/10 bg-gradient-to-br ${solution.gradient} card-hover group`}
+                    className={`relative flex flex-col h-full min-h-[520px] p-6 lg:p-8 rounded-2xl border border-lime/10 bg-gradient-to-br ${solution.gradient} card-hover group overflow-hidden`}
                     style={{ backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' } as React.CSSProperties}
                   >
                     <button
@@ -132,15 +132,15 @@ const Solutions = () => {
                       <div className="w-12 h-12 rounded-xl bg-lime/10 flex items-center justify-center mb-4 group-hover:bg-lime/20 transition-colors text-lime">
                         {solution.icon}
                       </div>
-                      <h3 className="text-display-3 mb-3 text-white">{solution.title}</h3>
-                      <p className="text-slate leading-[1.7]" style={{ letterSpacing: '0.01em' }}>{solution.description}</p>
+                      <h3 className="text-xl lg:text-2xl xl:text-3xl font-bold tracking-tight mb-3 text-white break-words">{solution.title}</h3>
+                      <p className="text-sm lg:text-base text-slate leading-[1.7] break-words" style={{ letterSpacing: '0.01em' }}>{solution.description}</p>
                     </div>
 
                     <ul className="space-y-2 mb-8">
                       {solution.features.map((feature, featureIndex) => (
-                        <li key={featureIndex} className="flex items-center text-sm text-slate">
-                          <div className="w-1.5 h-1.5 rounded-full bg-lime mr-3"></div>
-                          {feature}
+                        <li key={featureIndex} className="flex items-start text-sm text-slate">
+                          <div className="w-1.5 h-1.5 rounded-full bg-lime mr-3 mt-2 shrink-0"></div>
+                          <span className="break-words">{feature}</span>
                         </li>
                       ))}
                     </ul>
@@ -158,7 +158,7 @@ const Solutions = () => {
 
                   {/* Back Side */}
                   <div 
-                    className={`relative flex flex-col h-full min-h-[520px] p-8 rounded-2xl border border-royal/20 bg-gradient-to-br from-royal/10 to-royal/5 card-hover group`}
+                    className={`relative flex flex-col h-full min-h-[520px] p-6 lg:p-8 rounded-2xl border border-royal/20 bg-gradient-to-br from-royal/10 to-royal/5 card-hover group overflow-hidden`}
                     style={{ backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' } as React.CSSProperties}
                   >
                     <button
@@ -173,8 +173,8 @@ const Solutions = () => {
                       <div className="w-12 h-12 rounded-xl bg-royal/10 flex items-center justify-center mb-4 group-hover:bg-royal/20 transition-colors text-royal">
                         {solution.icon}
                       </div>
-                      <h3 className="text-display-3 mb-3 text-white">{solution.title}</h3>
-                      <p className="text-royal/80 text-sm font-medium mb-4">
+                      <h3 className="text-xl lg:text-2xl xl:text-3xl font-bold tracking-tight mb-3 text-white break-words">{solution.title}</h3>
+                      <p className="text-royal/80 text-sm font-medium mb-4 break-words">
                         {index === 0 ? t('solutions.cards.ai.backTitle') : 
                          index === 1 ? t('solutions.cards.saas.backTitle') : 
                          t('solutions.cards.academy.backTitle')}
@@ -183,7 +183,7 @@ const Solutions = () => {
 
                     <div className="space-y-4 mb-8 flex-grow">
                       <div className="p-4 rounded-xl bg-midnight/40 border border-royal/10">
-                        <p className="text-sm text-slate leading-relaxed">
+                        <p className="text-sm text-slate leading-relaxed break-words">
                           {index === 0 ? t('solutions.cards.ai.backDesc') : 
                            index === 1 ? t('solutions.cards.saas.backDesc') : 
                            t('solutions.cards.academy.backDesc')}

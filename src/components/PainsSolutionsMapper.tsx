@@ -88,14 +88,14 @@ const PainsSolutionsMapper: React.FC = () => {
   return (
     <section className="py-24" aria-label="Pains to Solutions mapper">
       <TooltipProvider>
-        <div className="container mx-auto px-6">
-          <div className="mb-10">
-          <div className="flex items-center space-x-2 mb-3">
+        <div className="container mx-auto px-6 max-w-7xl">
+          <div className="mb-10 text-center">
+          <div className="flex items-center justify-center space-x-2 mb-3">
             <div className="text-lime">[</div>
             <span className="text-slate text-sm font-mono tracking-wider">{t('pains.badge')}</span>
             <div className="text-lime">]</div>
           </div>
-            <h2 className="text-display-2 text-white">{t('pains.title')}</h2>
+            <h2 className="text-display-2 text-white text-center">{t('pains.title')}</h2>
           </div>
 
           <div ref={sectionRef} className="grid gap-4">

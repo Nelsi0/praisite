@@ -41,7 +41,7 @@ const modules = import.meta.glob('/src/content/blog/**/*.mdx', { eager: true }) 
 const BlogPost: React.FC = () => {
   const { slug } = useParams();
   const { pathname } = useLocation();
-  const canonical = `https://prai.tech${pathname}`;
+  const canonical = `https://praitech.io${pathname}`;
   const { t, basePath, lang } = useI18n();
 
   const posts = useMemo(() => {
@@ -107,18 +107,18 @@ return (
       <meta property="og:description" content={meta.description || ''} />
       <meta property="og:type" content="article" />
       <meta property="og:url" content={canonical} />
-      <meta property="og:image" content={meta.cover ? `https://prai.tech${meta.cover}` : 'https://prai.tech/placeholder.svg'} />
+      <meta property="og:image" content={meta.cover ? `https://praitech.io${meta.cover}` : 'https://praitech.io/placeholder.svg'} />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={`PRAI Tech — ${meta.title}`} />
       <meta name="twitter:description" content={meta.description || ''} />
-      <meta name="twitter:image" content={meta.cover ? `https://prai.tech${meta.cover}` : 'https://prai.tech/placeholder.svg'} />
+      <meta name="twitter:image" content={meta.cover ? `https://praitech.io${meta.cover}` : 'https://praitech.io/placeholder.svg'} />
       <script type="application/ld+json">{JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'Article',
         headline: meta.title,
         datePublished: meta.date,
         mainEntityOfPage: canonical,
-        image: meta.cover ? [`https://prai.tech${meta.cover}`] : undefined,
+        image: meta.cover ? [`https://praitech.io${meta.cover}`] : undefined,
         author: { '@type': 'Organization', name: 'PRAI Tech' },
         publisher: { '@type': 'Organization', name: 'PRAI Tech' },
       })}</script>

@@ -109,7 +109,7 @@ const Process = () => {
 
   return (
     <section className="py-24 relative">
-      <div className="container mx-auto px-6">
+      <div className="container mx-auto px-6 max-w-7xl">
         <div className="text-center mb-16">
           <div className="flex items-center justify-center mb-4 space-x-2">
             <div className="text-lime text-xl">[</div>

@@ -7,7 +7,7 @@ import { useI18n } from '@/i18n/i18n';
 
 const About: React.FC = () => {
   const { pathname } = useLocation();
-  const canonical = `https://prai.tech${pathname}`;
+  const canonical = `https://praitech.io${pathname}`;
   const { t } = useI18n();
   return (
     <>
@@ -19,11 +19,11 @@ const About: React.FC = () => {
         <meta property="og:description" content={t('about.meta.description')} />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={canonical} />
-        <meta property="og:image" content="https://prai.tech/placeholder.svg" />
+        <meta property="og:image" content="https://praitech.io/placeholder.svg" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={`PRAI Tech — ${t('nav.about')}`} />
         <meta name="twitter:description" content={t('about.meta.description')} />
-        <meta name="twitter:image" content="https://prai.tech/placeholder.svg" />
+        <meta name="twitter:image" content="https://praitech.io/placeholder.svg" />
       </Helmet>
       <HreflangLinks />
       <Navigation />

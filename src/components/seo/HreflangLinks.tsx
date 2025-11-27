@@ -7,7 +7,7 @@ const HreflangLinks: React.FC = () => {
   const { pathname } = useLocation();
   
 
-  const host = 'https://prai.tech';
+  const host = 'https://praitech.io';
   const langs: Array<'en' | 'ru' | 'ua'> = ['en', 'ru', 'ua'];
   const segments = pathname.split('/').filter(Boolean);
 

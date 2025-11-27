@@ -6,8 +6,8 @@ const OrganizationJsonLd: React.FC = () => {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: 'PRAI Tech',
-    url: 'https://prai.tech',
-    logo: 'https://prai.tech/favicon.ico',
+    url: 'https://praitech.io',
+    logo: 'https://praitech.io/favicon.ico',
     sameAs: [
       'https://t.me/praitech'
     ]

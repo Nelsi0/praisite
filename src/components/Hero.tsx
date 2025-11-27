@@ -105,7 +105,7 @@ const Hero = () => {
       />
 
       {/* Content */}
-      <div className="relative z-10 container mx-auto px-6">
+      <div className="relative z-10 container mx-auto px-6 max-w-7xl">
         <div className="max-w-4xl mx-auto text-center">
           {/* Animated Bracket Accents */}
           <div className="flex items-center justify-center mb-8 space-x-4">

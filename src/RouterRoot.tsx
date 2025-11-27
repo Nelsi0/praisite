@@ -18,6 +18,7 @@ import NotFound from '@/pages/NotFound';
 import BlogPost from '@/pages/BlogPost';
 import { BookingDialogProvider } from '@/components/BookingDialogProvider';
 import QuickButtons from '@/components/QuickButtons';
+import TodosDemo from '@/pages/TodosDemo';
 
 const ScrollToTop = () => {
   const { pathname } = useLocation();
@@ -48,8 +49,8 @@ const LangLayout: React.FC = () => {
           <HreflangLinks />
           <OrganizationJsonLd />
           <Helmet>
-            <meta property="og:image" content="https://prai.tech/placeholder.svg" />
-            <meta name="twitter:image" content="https://prai.tech/placeholder.svg" />
+            <meta property="og:image" content="https://praitech.io/placeholder.svg" />
+            <meta name="twitter:image" content="https://praitech.io/placeholder.svg" />
           </Helmet>
           {/* Global breadcrumbs JSON-LD for current path */}
           <SeoBreadcrumbs />
@@ -77,6 +78,7 @@ const RouterRoot: React.FC = () => {
           <Route path="blog/:slug" element={<BlogPost />} />
           <Route path="academy" element={<Academy />} />
           <Route path="contact" element={<Contact />} />
+          <Route path="todos-demo" element={<TodosDemo />} />
           
           <Route path="*" element={<NotFound />} />
         </Route>

@@ -18,7 +18,7 @@ const Section: React.FC<{
   accentKey?: string;
   children: React.ReactNode;
 }> = ({ title, right, accentVar = 'lime', accentKey, children }) => (
-  <section className="relative rounded-2xl border border-lime/10 p-6 md:p-8 bg-midnight/40 shadow-card card-hover">
+  <section className="relative rounded-2xl border border-lime/10 p-6 md:p-8 bg-midnight/40 shadow-card card-hover overflow-hidden">
     <AnimatePresence mode="wait">
       <motion.div
         key={accentKey}
@@ -141,7 +141,7 @@ type TabKey = keyof typeof contentByTab;
 
 const SolutionsPage: React.FC = () => {
   const { pathname } = useLocation();
-  const canonical = `https://prai.tech${pathname}`;
+  const canonical = `https://praitech.io${pathname}`;
   const { t, basePath } = useI18n();
   const meta: Record<TabKey, { label: string; icon: any; classes: string; varName: 'lime' | 'royal' | 'accent' | 'slate' }> = {
     automations: { label: t('solutionsPage.tabs.automations'), icon: Cpu, classes: 'bg-royal/10 border-royal/30 text-royal', varName: 'royal' },
@@ -210,11 +210,11 @@ const SolutionsPage: React.FC = () => {
         <meta property="og:description" content={t('solutionsPage.meta.description')} />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={canonical} />
-        <meta property="og:image" content="https://prai.tech/placeholder.svg" />
+        <meta property="og:image" content="https://praitech.io/placeholder.svg" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={`PRAI Tech — ${t('nav.solutions')}`} />
         <meta name="twitter:description" content={t('solutionsPage.meta.description')} />
-        <meta name="twitter:image" content="https://prai.tech/placeholder.svg" />
+        <meta name="twitter:image" content="https://praitech.io/placeholder.svg" />
       </Helmet>
       <HreflangLinks />
       <Navigation />

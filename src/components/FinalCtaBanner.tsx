@@ -26,7 +26,7 @@ const FinalCtaBanner: React.FC = () => {
   return (
     <section className="relative py-20">
       <div ref={glowRef} className="absolute inset-0 bg-gradient-to-b from-lime/10 to-transparent blur-2xl -z-10" aria-hidden />
-      <div className="container mx-auto px-6">
+      <div className="container mx-auto px-6 max-w-7xl">
         <div className="rounded-2xl border border-lime/15 bg-midnight/60 shadow-card p-10 md:p-14 text-center relative overflow-hidden">
           <div className="absolute left-6 top-6 text-lime text-2xl" aria-hidden>[</div>
           <div className="absolute right-6 bottom-6 text-lime text-2xl" aria-hidden>]</div>

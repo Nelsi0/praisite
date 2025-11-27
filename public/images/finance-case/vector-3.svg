@@ -1,0 +1,10 @@
+<svg width="539" height="658" viewBox="0 0 539 658" fill="none" xmlns="http://www.w3.org/2000/svg">
+<foreignObject x="-22.2101" y="-22.2101" width="583.171" height="702.42"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(11.1px);clip-path:url(#bgblur_0_1_84_clip_path);height:100%;width:100%"></div></foreignObject><path data-figma-bg-blur-radius="22.2" fill-rule="evenodd" clip-rule="evenodd" d="M498.528 137.774C520.521 178.868 551.391 217.725 532.258 276.019C514.2 331.036 448.475 367.771 406.535 418.054C346.089 490.525 317.808 591.957 236.99 630.022C146.618 672.588 43.79 666.665 8.59034 605.489C-25.2952 546.597 56.652 445.022 81.6205 359.995C103.678 284.881 86.3919 212.014 144.298 143.356C208.381 67.3746 306.182 1.75158 384.811 0.512471C459.035 -0.657232 468.807 82.2396 498.528 137.774Z" fill="url(#paint0_radial_1_84)" fill-opacity="0.48" stroke="white" stroke-opacity="0.71"/>
+<defs>
+<clipPath id="bgblur_0_1_84_clip_path" transform="translate(22.2101 22.2101)"><path fill-rule="evenodd" clip-rule="evenodd" d="M498.528 137.774C520.521 178.868 551.391 217.725 532.258 276.019C514.2 331.036 448.475 367.771 406.535 418.054C346.089 490.525 317.808 591.957 236.99 630.022C146.618 672.588 43.79 666.665 8.59034 605.489C-25.2952 546.597 56.652 445.022 81.6205 359.995C103.678 284.881 86.3919 212.014 144.298 143.356C208.381 67.3746 306.182 1.75158 384.811 0.512471C459.035 -0.657232 468.807 82.2396 498.528 137.774Z"/>
+</clipPath><radialGradient id="paint0_radial_1_84" cx="0" cy="0" r="1" gradientTransform="matrix(-1145.38 911.751 -520.545 -703.179 245.494 338.014)" gradientUnits="userSpaceOnUse">
+<stop stop-color="#010230"/>
+<stop offset="1" stop-color="#030696"/>
+</radialGradient>
+</defs>
+</svg>

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { FaWhatsapp } from 'react-icons/fa';
 import ChatWidget from '@/components/ChatWidget';
+import TelegramChatWidget from '@/components/TelegramChatWidget';
 import { useI18n } from '@/i18n/i18n';
 
 const SendIcon = () => (
@@ -35,10 +36,13 @@ const XIcon = () => (
 );
 
 const TELEGRAM_URL = 'https://t.me/praitech';
+const CHATBOT_ENABLED = false; // keep AI assistant hidden
+const TELEGRAM_CHAT_ENABLED = true; // enable new Telegram chat
 
 const QuickButtons: React.FC = () => {
   const [open, setOpen] = useState(false);
-  const [chatOpen, setChatOpen] = useState(false);
+  const [chatOpen, setChatOpen] = useState(false); // legacy AI chat (hidden)
+  const [tgChatOpen, setTgChatOpen] = useState(false); // new Telegram relay chat
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -97,21 +101,23 @@ const QuickButtons: React.FC = () => {
           <FaWhatsapp className="w-5 h-5" />
         </a>
 
-        {/* Petal: Chat */}
-        <button
-          type="button"
-          aria-label="Open AI chat"
-          onClick={() => {
-            setOpen(false);
-            setChatOpen(true);
-          }}
-          className={`group absolute inline-flex items-center justify-center w-12 h-12 rounded-full bg-secondary text-secondary-foreground shadow-glow hover:shadow-glow-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-all duration-200 ease-out ${
-            open ? 'opacity-100 scale-100 -translate-x-20' : 'opacity-0 scale-0 translate-x-0'
-          }`}
-          style={{ willChange: 'transform, opacity' }}
-        >
-          <BotIcon />
-        </button>
+        {/* Petal: Telegram Chat (new) */}
+        {TELEGRAM_CHAT_ENABLED && (
+          <button
+            type="button"
+            aria-label="Open Telegram chat"
+            onClick={() => {
+              setOpen(false);
+              setTgChatOpen(true);
+            }}
+            className={`group absolute inline-flex items-center justify-center w-12 h-12 rounded-full bg-secondary text-secondary-foreground shadow-glow hover:shadow-glow-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-all duration-200 ease-out ${
+              open ? 'opacity-100 scale-100 -translate-x-20' : 'opacity-0 scale-0 translate-x-0'
+            }`}
+            style={{ willChange: 'transform, opacity' }}
+          >
+            <BotIcon />
+          </button>
+        )}
 
         {/* Main contact button */}
         <button
@@ -126,8 +132,13 @@ const QuickButtons: React.FC = () => {
         </button>
       </div>
 
-      {/* Chat widget */}
-      <ChatWidget open={chatOpen} onClose={() => setChatOpen(false)} onFullyClose={closeAll} />
+      {CHATBOT_ENABLED && (
+        <ChatWidget open={chatOpen} onClose={() => setChatOpen(false)} onFullyClose={closeAll} />
+      )}
+
+      {TELEGRAM_CHAT_ENABLED && (
+        <TelegramChatWidget open={tgChatOpen} onClose={() => setTgChatOpen(false)} onFullyClose={closeAll} />
+      )}
     </div>
   );
 };

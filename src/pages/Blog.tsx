@@ -9,7 +9,7 @@ import BlogCard from '@/components/blog/BlogCard';
 import FiltersBar from '@/components/blog/FiltersBar';
 const Blog: React.FC = () => {
   const { pathname } = useLocation();
-  const canonical = `https://prai.tech${pathname}`;
+  const canonical = `https://praitech.io${pathname}`;
   const { t, basePath, lang } = useI18n();
 
   type MDXModule = { default: React.ComponentType; meta: { slug: string; title: string; date: string; description?: string; cover?: string; coverAltKey?: string; tags?: string[]; featured?: boolean } };
@@ -93,11 +93,11 @@ const Blog: React.FC = () => {
         <meta property="og:description" content="Insights on AI automations, product building, and growth." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={canonical} />
-        <meta property="og:image" content={featuredPost?.cover || 'https://prai.tech/placeholder.svg'} />
+        <meta property="og:image" content={featuredPost?.cover || 'https://praitech.io/placeholder.svg'} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={`PRAI Tech — ${t('nav.blog')}`} />
         <meta name="twitter:description" content="Insights on AI automations, product building, and growth." />
-        <meta name="twitter:image" content={featuredPost?.cover || 'https://prai.tech/placeholder.svg'} />
+        <meta name="twitter:image" content={featuredPost?.cover || 'https://praitech.io/placeholder.svg'} />
         <script type="application/ld+json">
           {JSON.stringify({
             "@context": "https://schema.org",
@@ -105,7 +105,7 @@ const Blog: React.FC = () => {
             itemListElement: posts.map((p, i) => ({
               "@type": "ListItem",
               position: i + 1,
-              item: { "@type": "BlogPosting", headline: p.title, datePublished: p.date, url: `https://prai.tech${p.href}`, image: p.cover }
+              item: { "@type": "BlogPosting", headline: p.title, datePublished: p.date, url: `https://praitech.io${p.href}`, image: p.cover }
             }))
           })}
         </script>

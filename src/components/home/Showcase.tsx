@@ -43,7 +43,7 @@ const Showcase: React.FC = () => {
 
   return (
     <section className="py-20" aria-labelledby="showcase-heading">
-      <div className="container mx-auto px-6">
+      <div className="container mx-auto px-6 max-w-7xl">
         <div className="relative overflow-hidden rounded-2xl border border-lime/10 bg-midnight/60 shadow-card" data-reveal="up">
           {/* Video background */}
           <video

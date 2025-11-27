@@ -1,32 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <!-- English -->
-  <url><loc>https://prai.tech/en</loc></url>
-  <url><loc>https://prai.tech/en/about</loc></url>
-  <url><loc>https://prai.tech/en/solutions</loc></url>
-  <url><loc>https://prai.tech/en/products</loc></url>
-  <url><loc>https://prai.tech/en/case-studies</loc></url>
-  <url><loc>https://prai.tech/en/blog</loc></url>
-  <url><loc>https://prai.tech/en/academy</loc></url>
+  <url><loc>https://praitech.io/en</loc></url>
+  <url><loc>https://praitech.io/en/about</loc></url>
+  <url><loc>https://praitech.io/en/solutions</loc></url>
+  <url><loc>https://praitech.io/en/products</loc></url>
+  <url><loc>https://praitech.io/en/case-studies</loc></url>
+  <url><loc>https://praitech.io/en/blog</loc></url>
+  <url><loc>https://praitech.io/en/academy</loc></url>
   
 
   <!-- Russian -->
-  <url><loc>https://prai.tech/ru</loc></url>
-  <url><loc>https://prai.tech/ru/about</loc></url>
-  <url><loc>https://prai.tech/ru/solutions</loc></url>
-  <url><loc>https://prai.tech/ru/products</loc></url>
-  <url><loc>https://prai.tech/ru/case-studies</loc></url>
-  <url><loc>https://prai.tech/ru/blog</loc></url>
-  <url><loc>https://prai.tech/ru/academy</loc></url>
+  <url><loc>https://praitech.io/ru</loc></url>
+  <url><loc>https://praitech.io/ru/about</loc></url>
+  <url><loc>https://praitech.io/ru/solutions</loc></url>
+  <url><loc>https://praitech.io/ru/products</loc></url>
+  <url><loc>https://praitech.io/ru/case-studies</loc></url>
+  <url><loc>https://praitech.io/ru/blog</loc></url>
+  <url><loc>https://praitech.io/ru/academy</loc></url>
   
 
   <!-- Ukrainian -->
-  <url><loc>https://prai.tech/ua</loc></url>
-  <url><loc>https://prai.tech/ua/about</loc></url>
-  <url><loc>https://prai.tech/ua/solutions</loc></url>
-  <url><loc>https://prai.tech/ua/products</loc></url>
-  <url><loc>https://prai.tech/ua/case-studies</loc></url>
-  <url><loc>https://prai.tech/ua/blog</loc></url>
-  <url><loc>https://prai.tech/ua/academy</loc></url>
+  <url><loc>https://praitech.io/ua</loc></url>
+  <url><loc>https://praitech.io/ua/about</loc></url>
+  <url><loc>https://praitech.io/ua/solutions</loc></url>
+  <url><loc>https://praitech.io/ua/products</loc></url>
+  <url><loc>https://praitech.io/ua/case-studies</loc></url>
+  <url><loc>https://praitech.io/ua/blog</loc></url>
+  <url><loc>https://praitech.io/ua/academy</loc></url>
   
 </urlset>

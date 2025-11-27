@@ -10,7 +10,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default: "bg-primary text-primary-foreground hover:bg-primary/90",
-        primary: "bg-gradient-lime text-midnight hover:shadow-glow-hover transform hover:scale-[1.02] hover:-translate-y-0.5",
+        primary: "bg-gradient-lime text-midnight hover:shadow-glow-hover",
         secondary: "border-2 border-lime/30 text-lime hover:bg-lime/10 hover:border-lime/50 hover:shadow-glow",
         royal: "bg-gradient-royal text-white hover:shadow-royal-glow transform hover:scale-[1.02]",
         outline: "border-2 border-lime/30 text-lime hover:bg-lime/10 hover:border-lime/50",

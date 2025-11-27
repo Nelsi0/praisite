@@ -19,7 +19,7 @@ import { useBookingDialog } from '@/components/BookingDialogProvider';
 const Index = () => {
   useScrollReveal();
   const { pathname } = useLocation();
-  const canonical = `https://prai.tech${pathname}`;
+  const canonical = `https://praitech.io${pathname}`;
   const { t, basePath } = useI18n();
   const booking = useBookingDialog();
   return (
@@ -32,18 +32,18 @@ const Index = () => {
         <meta property="og:description" content={t('home.sub')} />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={canonical} />
-        <meta property="og:image" content="https://prai.tech/placeholder.svg" />
+        <meta property="og:image" content="https://praitech.io/placeholder.svg" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={`PRAI Tech — ${t('home.headline')}`} />
         <meta name="twitter:description" content={t('home.sub')} />
-        <meta name="twitter:image" content="https://prai.tech/placeholder.svg" />
+        <meta name="twitter:image" content="https://praitech.io/placeholder.svg" />
         <script type="application/ld+json">
           {JSON.stringify({
             "@context": "https://schema.org",
             "@type": "Organization",
             name: "PRAI Tech",
-            url: "https://prai.tech",
-            logo: "https://prai.tech/favicon.ico",
+            url: "https://praitech.io",
+            logo: "https://praitech.io/favicon.ico",
             sameAs: [
               "https://twitter.com/",
               "https://www.linkedin.com/",

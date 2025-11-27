@@ -83,16 +83,19 @@
   h1, .text-display-1 {
     @apply text-5xl md:text-7xl font-bold tracking-tight leading-none;
     font-family: 'Clash Display', 'Excon', system-ui, sans-serif;
+    word-spacing: 0.1em;
   }
   
   h2, .text-display-2 {
     @apply text-3xl md:text-5xl font-bold tracking-tight;
     font-family: 'Clash Display', 'Excon', system-ui, sans-serif;
+    word-spacing: 0.08em;
   }
   
   h3, .text-display-3 {
     @apply text-2xl md:text-3xl font-bold tracking-tight;
     font-family: 'Clash Display', 'Excon', system-ui, sans-serif;
+    word-spacing: 0.08em;
   }
   
   /* Custom utility classes */
@@ -150,6 +153,11 @@
 
   .hover-scale { transition: transform 200ms var(--ease-smooth); }
   .hover-scale:hover { transform: scale(1.05); }
+
+  /* Disable hover transform for magnetic buttons to prevent conflicts with JS animations */
+  .magnetic-button-no-hover { 
+    transition-property: background-color, border-color, color, fill, stroke, opacity, filter, backdrop-filter !important;
+  }
 
   /* Button hover fill (lime) */
   .btn-hover-fill-lime { position: relative; overflow: hidden; }
@@ -312,5 +320,170 @@
   .safe-pr { padding-right: env(safe-area-inset-right); }
   .safe-pb { padding-bottom: env(safe-area-inset-bottom); }
   .safe-pl { padding-left: env(safe-area-inset-left); }
+}
+
+/* Report Panel Case - Mobile adjustments */
+@media (max-width: 768px) {
+  /* Увеличиваем высоту секции 1, чтобы текст поместился */
+  .report-panel-container-first {
+    padding-bottom: 15em !important;
+  }
+
+  /* Увеличиваем высоту дива с текстом на строке 57 */
+  .report-panel-first-text-group {
+    height: 30% !important;
+    min-height: 350px;
+  }
+
+  /* Увеличиваем размер текста на строке 80 */
+  .report-panel-first-text {
+    font-size: 4.5em !important;
+    line-height: 1.4em !important;
+  }
+
+  /* Сдвигаем секцию 2 вниз, увеличивая marginTop */
+  .report-panel-container-client-task {
+    margin-top: 8em !important;
+  }
+
+  /* Растягиваем фоновое изображение вниз на строке 123 */
+  .report-panel-client-task-bg-1 {
+    height: 96% !important;
+    top: -5% !important;
+  }
+
+  /* Сдвигаем изображение image-19 вниз (строка 138) */
+  .report-panel-client-task-bg-2 {
+    top: 35% !important;
+  }
+
+  /* Сдвигаем изображение image-18 вниз (строка 152) */
+  .report-panel-client-task-bg-3 {
+    top: 75% !important;
+  }
+
+  /* Сдвигаем заголовок "Client's Task :" вниз (строка 182) */
+  .report-panel-client-task-title {
+    top: 25% !important;
+  }
+
+  /* Сдвигаем секцию 3 "Before us" вниз (строка 204) */
+  .report-panel-container-before-us {
+    margin-top: -20em !important;
+  }
+
+  /* Сдвигаем секцию 4 "Our Solution" вниз (строка 301) */
+  .report-panel-container-our-solution {
+    margin-top: -30em !important;
+  }
+
+  /* Сдвигаем секцию 5 "Result" вниз (строка 555) */
+  .report-panel-container-result {
+    margin-top: -5em !important;
+  }
+
+  /* Уменьшаем длину линии на строке 68 для мобилки */
+  .report-panel-first-line {
+    height: 50% !important;
+  }
+
+  /* Сдвигаем изображение вниз на строке 216 */
+  .report-panel-before-us-image {
+    top: 20% !important;
+  }
+
+  /* Сдвигаем контейнер с текстом вниз на 20% (строка 246) */
+  .report-panel-inner-before-us {
+    top: 20% !important;
+  }
+
+  /* Увеличиваем размер текста на строке 278 */
+  .report-panel-before-us-text {
+    font-size: 4.5em !important;
+    line-height: 1.4em !important;
+  }
+
+  /* Увеличиваем высоту линии на строке 266 */
+  .report-panel-before-us-line {
+    height: 1010% !important;
+  }
+
+  /* Увеличиваем размер текста заголовка на строке 384 */
+  .report-panel-our-solution-title {
+    font-size: 4.5em !important;
+    line-height: 1.4em !important;
+  }
+
+  /* Показываем мобильную версию изображения, скрываем десктопную */
+  .report-panel-our-solution-img-21-desktop {
+    display: none !important;
+  }
+
+  .report-panel-our-solution-img-21-mobile {
+    display: block !important;
+  }
+
+  /* Увеличиваем размеры изображений с текстом для читабельности (строки 534, 547, 562) */
+  .report-panel-result-img-27 {
+    width: 50% !important;
+    height: 3% !important;
+    left: 10% !important;
+  }
+
+  .report-panel-result-img-28 {
+    width: 52% !important;
+    height: 3% !important;
+  }
+
+  .report-panel-result-img-29 {
+    width: 52% !important;
+    height: 3% !important;
+    left: 10% !important;
+  }
+
+  /* Увеличиваем размер текста заголовка на строке 382 */
+  .report-panel-result-title {
+    font-size: 4.5em !important;
+    line-height: 1.4em !important;
+  }
+
+  /* Увеличиваем размер текста заголовка на строке 182 */
+  .report-panel-client-task-title {
+    font-size: 4.5em !important;
+    line-height: 1.4em !important;
+  }
+}
+
+/* На десктопе показываем десктопную версию, скрываем мобильную */
+@media (min-width: 768px) {
+  .report-panel-our-solution-img-21-desktop {
+    display: block !important;
+  }
+
+  .report-panel-our-solution-img-21-mobile {
+    display: none !important;
+  }
+
+  /* Показываем десктопную версию изображения Our Solution, скрываем мобильную */
+  .report-panel-our-solution-image-desktop {
+    display: block !important;
+  }
+
+  .report-panel-our-solution-image-mobile {
+    display: none !important;
+  }
+}
+
+/* На десктопе показываем десктопную версию изображения Our Solution, скрываем мобильную */
+@media (min-width: 768px) {
+  .report-panel-our-solution-image-desktop {
+    display: block !important;
+  }
+
+  .report-panel-our-solution-image-mobile {
+    display: none !important;
+  }
+
+ 
 }
 

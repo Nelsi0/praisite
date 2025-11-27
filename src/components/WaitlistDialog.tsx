@@ -34,7 +34,7 @@ const WaitlistDialog: React.FC<WaitlistDialogProps> = ({
           {t('waitlist.cta')}
         </Button>
       </DialogTrigger>
-      <DialogContent className="mx-4 w-[min(92vw,480px)] rounded-xl p-6 sm:p-7">
+      <DialogContent className="w-[calc(100vw-2rem)] max-w-md">
         <DialogHeader>
           <DialogTitle className="text-center">{t('waitlist.title')}</DialogTitle>
           <DialogDescription className="text-center text-muted-foreground">{t('waitlist.subtitle')}</DialogDescription>

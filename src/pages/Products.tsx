@@ -1,6 +1,6 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
-import { useLocation } from 'react-router-dom';
+import { useLocation, Link } from 'react-router-dom';
 import Navigation from '@/components/Navigation';
 import HreflangLinks from '@/components/seo/HreflangLinks';
 import WaitlistDialog from '@/components/WaitlistDialog';
@@ -11,8 +11,8 @@ import { Button } from '@/components/ui/button';
 
 const Products: React.FC = () => {
   const { pathname } = useLocation();
-  const canonical = `https://prai.tech${pathname}`;
-  const { t } = useI18n();
+  const canonical = `https://praitech.io${pathname}`;
+  const { t, basePath } = useI18n();
   
   return (
     <>
@@ -24,11 +24,11 @@ const Products: React.FC = () => {
         <meta property="og:description" content={t('products.meta.description')} />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={canonical} />
-        <meta property="og:image" content="https://prai.tech/placeholder.svg" />
+        <meta property="og:image" content="https://praitech.io/placeholder.svg" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={`PRAI Tech — ${t('nav.products')}`} />
         <meta name="twitter:description" content={t('products.meta.description')} />
-        <meta name="twitter:image" content="https://prai.tech/placeholder.svg" />
+        <meta name="twitter:image" content="https://praitech.io/placeholder.svg" />
         <script type="application/ld+json">
           {JSON.stringify({
             "@context": "https://schema.org",
@@ -58,8 +58,10 @@ const Products: React.FC = () => {
               <li>{t('products.opsCopilot.features.1')}</li>
               <li>{t('products.opsCopilot.features.2')}</li>
             </ul>
-            <Button asChild variant="royal" size="sm" className="mt-auto w-full sm:w-auto shrink-0">
-              <a href="#" aria-label={`${t('cta.open')} ${t('products.opsCopilot.name')}`}>{t('cta.open')}</a>
+            <Button asChild variant="primary" size="sm" className="mt-auto w-full sm:w-auto shrink-0">
+              <Link to={basePath('/case-studies/sales-ops')} aria-label={`${t('cta.open')} ${t('products.opsCopilot.name')}`}>
+                {t('cta.open')}
+              </Link>
             </Button>
           </article>
 

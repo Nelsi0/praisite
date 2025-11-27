@@ -56,7 +56,7 @@ const TrustStrip: React.FC = () => {
   return (
     <>
       <section aria-label="Trusted by" className="py-10 border-t border-lime/10">
-        <div className="container mx-auto px-6">
+        <div className="container mx-auto px-6 max-w-7xl">
           <p className="text-center text-slate text-sm mb-6">{t('home.trusted')}</p>
           <div className="relative overflow-hidden">
             <div

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useI18n } from '@/i18n/i18n';
+import MagneticButton from '@/components/MagneticButton';
 
 const CheckCircle2Icon = ({ className }: { className?: string }) => (
   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
@@ -64,7 +65,7 @@ const Newsletter = () => {
 
   return (
     <section className="py-24 relative">
-      <div className="container mx-auto px-6">
+      <div className="container mx-auto px-6 max-w-7xl">
         <div className="max-w-2xl mx-auto text-center">
           <h2 className="text-display-3 mb-4 text-white">
             {t('newsletter.title')}
@@ -86,10 +87,11 @@ const Newsletter = () => {
                 aria-label={t('newsletter.placeholder')}
               />
               
-              <Button
+              <MagneticButton
                 type="submit"
                 disabled={status === 'loading' || status === 'success'}
-                className="h-12 px-8 bg-lime text-midnight hover:bg-lime/90 font-semibold transition-all"
+                size="lg"
+                className="h-12 px-8"
               >
                 {status === 'loading' ? (
                   <span className="flex items-center gap-2">
@@ -104,7 +106,7 @@ const Newsletter = () => {
                 ) : (
                   t('newsletter.subscribe')
                 )}
-              </Button>
+              </MagneticButton>
             </div>
 
             {/* Status messages */}

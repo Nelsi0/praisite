@@ -2,13 +2,20 @@
 import { createClient } from '@supabase/supabase-js';
 import type { Database } from './types';
 
-const SUPABASE_URL = "https://pqueeoekqmzobdbaztds.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBxdWVlb2VrcW16b2JkYmF6dGRzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTM3ODQ1NjYsImV4cCI6MjA2OTM2MDU2Nn0.MEiECIPvCR1300OlS3st6tZbLvTOiJHUz2YYnLLMtUw";
+const SUPABASE_URL = "https://emryrzlvfqekmahhmfwf.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVtcnlyemx2ZnFla21haGhtZndmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjE5Nzg4NjYsImV4cCI6MjA3NzU1NDg2Nn0.zGnqXnqW8Anj-Vfd3UbmxtV3F9cAIBu-ftEpwVl9R1w";
+
+// Allow overriding via Vite env variables
+const envUrl = (import.meta as any).env?.VITE_SUPABASE_URL as string | undefined;
+const envAnon = (import.meta as any).env?.VITE_SUPABASE_ANON_KEY as string | undefined;
+
+const url = envUrl || SUPABASE_URL;
+const anonKey = envAnon || SUPABASE_PUBLISHABLE_KEY;
 
 // Import the supabase client like this:
 // import { supabase } from "@/integrations/supabase/client";
 
-export const supabase = createClient<Database>(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+export const supabase = createClient<Database>(url, anonKey, {
   auth: {
     storage: localStorage,
     persistSession: true,
