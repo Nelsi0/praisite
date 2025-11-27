@@ -34,7 +34,7 @@ jobs:
         with:
           host: ${{ secrets.HOST_IP }}
           username: ${{ secrets.HOST_USER }}
-          password: ${{ secrets.HOST_PASSWORD }}
+          key: ${{ secrets.HOST_SSH_KEY }}
           port: 22
           source: "dist/*"
           target: "/var/www/prai-tech"
@@ -45,7 +45,7 @@ jobs:
         with:
           host: ${{ secrets.HOST_IP }}
           username: ${{ secrets.HOST_USER }}
-          password: ${{ secrets.HOST_PASSWORD }}
+          key: ${{ secrets.HOST_SSH_KEY }}
           port: 22
           script: |
             chown -R www-data:www-data /var/www/prai-tech
