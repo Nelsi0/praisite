@@ -37,8 +37,13 @@ jobs:
           key: ${{ secrets.HOST_SSH_KEY }}
           port: 22
           script: |
-            rm -rf /var/www/prai-tech/*
-            rm -rf /var/www/prai-tech/.[^.]*
+            rm -rf /var/lib/docker/volumes/caddy_data/_data/html/*
+            rm -rf /var/lib/docker/volumes/caddy_data/_data/html/.[^.]*
+            # Сохраняем папку lovable-uploads если она нужна
+            mkdir -p /tmp/lovable-uploads-backup
+            if [ -d "/var/lib/docker/volumes/caddy_data/_data/html/lovable-uploads" ]; then
+              cp -r /var/lib/docker/volumes/caddy_data/_data/html/lovable-uploads /tmp/lovable-uploads-backup/
+            fi
       
       - name: Deploy to server
         uses: appleboy/scp-action@master
@@ -48,10 +53,10 @@ jobs:
           key: ${{ secrets.HOST_SSH_KEY }}
           port: 22
           source: "dist/*"
-          target: "/var/www/prai-tech"
+          target: "/var/lib/docker/volumes/caddy_data/_data/html"
           strip_components: 1
       
-      - name: Set permissions and reload nginx
+      - name: Restore lovable-uploads and set permissions
         uses: appleboy/ssh-action@master
         with:
           host: ${{ secrets.HOST_IP }}
@@ -59,7 +64,6 @@ jobs:
           key: ${{ secrets.HOST_SSH_KEY }}
           port: 22
           script: |
-            chown -R www-data:www-data /var/www/prai-tech
-            chmod -R 755 /var/www/prai-tech
-            nginx -t && systemctl reload nginx
-            echo "Deployment completed successfully"
+            # Восстанавливаем lovable-uploads если был
+            if [ -d "/tmp/lovable-uploads-backup/lovable-uploads" ]; then
+              cp -r /tmp/lovable-uploads-backup/lovable-uploads /var/lib/dock
