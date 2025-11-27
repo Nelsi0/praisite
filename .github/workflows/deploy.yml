@@ -39,7 +39,6 @@ jobs:
           script: |
             rm -rf /var/lib/docker/volumes/caddy_data/_data/html/*
             rm -rf /var/lib/docker/volumes/caddy_data/_data/html/.[^.]*
-            # Сохраняем папку lovable-uploads если она нужна
             mkdir -p /tmp/lovable-uploads-backup
             if [ -d "/var/lib/docker/volumes/caddy_data/_data/html/lovable-uploads" ]; then
               cp -r /var/lib/docker/volumes/caddy_data/_data/html/lovable-uploads /tmp/lovable-uploads-backup/
@@ -64,6 +63,9 @@ jobs:
           key: ${{ secrets.HOST_SSH_KEY }}
           port: 22
           script: |
-            # Восстанавливаем lovable-uploads если был
             if [ -d "/tmp/lovable-uploads-backup/lovable-uploads" ]; then
-              cp -r /tmp/lovable-uploads-backup/lovable-uploads /var/lib/dock
+              cp -r /tmp/lovable-uploads-backup/lovable-uploads /var/lib/docker/volumes/caddy_data/_data/html/
+            fi
+            chown -R root:root /var/lib/docker/volumes/caddy_data/_data/html
+            chmod -R 755 /var/lib/docker/volumes/caddy_data/_data/html
+            echo "Deployment completed successfully"
