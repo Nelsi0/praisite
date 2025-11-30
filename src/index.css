@@ -483,7 +483,407 @@
   .report-panel-our-solution-image-mobile {
     display: none !important;
   }
+}
 
- 
+/* Try-On Case - Mobile adjustments */
+/* Главный контейнер */
+.try-on-main-container {
+  height: 1210em;
+}
+
+@media (min-width: 768px) {
+  .try-on-main-container {
+    height: 953em;
+  }
+}
+
+/* Первая секция */
+.try-on-container-first {
+  aspect-ratio: 1280 / 2380;
+}
+
+@media (min-width: 768px) {
+  .try-on-container-first {
+    aspect-ratio: 1280 / 1430;
+  }
+}
+
+/* Фоновое изображение первой секции */
+.try-on-first-bg {
+  height: 238.34em;
+}
+
+@media (min-width: 768px) {
+  .try-on-first-bg {
+    height: 143.126em;
+  }
+}
+
+/* Изображение 1 первой секции */
+.try-on-first-image {
+  width: 14em;
+  height: 14em;
+}
+
+@media (min-width: 768px) {
+  .try-on-first-image {
+    width: 21.5em;
+    height: 21.5em;
+  }
+}
+
+/* Текстовая группа первой секции */
+.try-on-first-text {
+  top: 155em;
+  height: 37.4em;
+}
+
+@media (min-width: 768px) {
+  .try-on-first-text {
+    top: 107em;
+    height: 11.4em;
+  }
+}
+
+/* Линия в текстовой группе */
+.try-on-first-text .absolute:first-child {
+  left: 3em;
+  height: 37.4em;
+}
+
+@media (min-width: 768px) {
+  .try-on-first-text .absolute:first-child {
+    left: 0em;
+    height: 11.4em;
+  }
+}
+
+/* Текст в первой секции */
+.try-on-first-text p {
+  width: 17em;
+  font-size: 4.5em;
+}
+
+@media (min-width: 768px) {
+  .try-on-first-text p {
+    width: 37em;
+    font-size: 2.4em;
+  }
+}
+
+/* Заголовок Client's Task */
+.try-on-client-task-title {
+  left: 2.5em;
+  top: -1.7em;
+  font-size: 10em;
+}
+
+@media (min-width: 768px) {
+  .try-on-client-task-title {
+    left: 11.85em;
+    top: -3em;
+    font-size: 4em;
+  }
+}
+
+/* Секция Our Solution */
+.try-on-container-our-solution {
+  bottom: 14em;
+  aspect-ratio: 1280 / 1703;
+}
+
+@media (min-width: 768px) {
+  .try-on-container-our-solution {
+    bottom: 24em;
+    aspect-ratio: 1280 / 724;
+  }
+}
+
+/* Заголовок Our Solution */
+.try-on-our-solution-title {
+  left: 3.5em;
+  font-size: 8em;
+}
+
+@media (min-width: 768px) {
+  .try-on-our-solution-title {
+    left: 11.6em;
+    font-size: 4em;
+  }
+}
+
+/* Подзаголовок Our Solution */
+.try-on-our-solution-subtitle {
+  left: 7em;
+  top: 3.5em;
+  font-size: 5.4em;
+}
+
+@media (min-width: 768px) {
+  .try-on-our-solution-subtitle {
+    left: 20em;
+    top: 4.7em;
+    font-size: 2.4em;
+  }
+}
+
+/* Текстовая группа Our Solution */
+.try-on-our-solution-text {
+  left: 1em;
+  top: 6.5em;
+  font-size: 7.4em;
+}
+
+@media (min-width: 768px) {
+  .try-on-our-solution-text {
+    left: 19em;
+    top: 8.5em;
+    font-size: 2.4em;
+  }
+}
+
+/* Секция Result */
+.try-on-result-content {
+  top: -81.3em;
+}
+
+@media (min-width: 768px) {
+  .try-on-result-content {
+    top: 14.7em;
+  }
+}
+
+/* Фоновое изображение Result */
+.try-on-result-bg {
+  top: 39.8em;
+  height: 227.6em;
+  z-index: 1;
+}
+
+@media (min-width: 768px) {
+  .try-on-result-bg {
+    top: 75em;
+    height: 71.6em;
+    z-index: auto;
+  }
+}
+
+/* Секция Pokaz */
+.try-on-container-pokaz {
+  bottom: 3.4em;
+}
+
+@media (min-width: 768px) {
+  .try-on-container-pokaz {
+    bottom: 20em;
+  }
+}
+
+/* Лейблы Pokaz */
+.try-on-pokaz-labels {
+  top: 143.7em;
+}
+
+@media (min-width: 768px) {
+  .try-on-pokaz-labels {
+    top: 111.7em;
+  }
+}
+
+/* Ширина текста Source material */
+.try-on-pokaz-labels span {
+  width: 11.3em;
+}
+
+@media (min-width: 768px) {
+  .try-on-pokaz-labels span {
+    width: 10.3em;
+  }
+}
+
+/* Основное изображение Pokaz */
+.try-on-pokaz-main {
+  top: 153em;
+}
+
+@media (min-width: 768px) {
+  .try-on-pokaz-main {
+    top: 123em;
+  }
+}
+
+/* Изображение 11 Pokaz */
+.try-on-pokaz-image-11 {
+  top: 197em;
+}
+
+@media (min-width: 768px) {
+  .try-on-pokaz-image-11 {
+    top: 166em;
+  }
+}
+
+/* Заголовок Result в Pokaz */
+.try-on-pokaz-result-title {
+  left: 5.4em;
+  top: 25.6em;
+  font-size: 8em;
+}
+
+@media (min-width: 768px) {
+  .try-on-pokaz-result-title {
+    left: 13.7em;
+    top: 46.6em;
+    font-size: 4em;
+  }
+}
+
+/* SVG Subtract в Pokaz */
+.try-on-pokaz-subtract {
+  top: 198.08em;
+}
+
+@media (min-width: 768px) {
+  .try-on-pokaz-subtract {
+    top: 163.08em;
+  }
+}
+
+/* Финальная секция */
+.try-on-container-final {
+  bottom: -16em;
+}
+
+@media (min-width: 768px) {
+  .try-on-container-final {
+    bottom: 31em;
+  }
+}
+
+/* Цитата в финальной секции */
+.try-on-final-quote-text {
+  left: -3em;
+  top: 1em;
+  width: 23.6em;
+  font-size: 5em;
+}
+
+@media (min-width: 768px) {
+  .try-on-final-quote-text {
+    left: 4.2em;
+    top: 0em;
+    width: 74.6em;
+    font-size: 2.4em;
+  }
+}
+
+/* Показывать/скрывать элементы на мобильных и десктопе */
+.try-on-mobile-only {
+  display: block;
+}
+
+.try-on-desktop-only {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .try-on-mobile-only {
+    display: none;
+  }
+  
+  .try-on-desktop-only {
+    display: block;
+  }
+}
+
+/* Изображения для мобильных и десктопа */
+.try-on-first-bg-mobile {
+  display: block;
+}
+
+.try-on-first-bg-desktop {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .try-on-first-bg-mobile {
+    display: none;
+  }
+  
+  .try-on-first-bg-desktop {
+    display: block;
+  }
+}
+
+.try-on-client-task-mobile {
+  display: block;
+}
+
+.try-on-client-task-desktop {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .try-on-client-task-mobile {
+    display: none;
+  }
+  
+  .try-on-client-task-desktop {
+    display: block;
+  }
+}
+
+.try-on-our-solution-mobile {
+  display: block;
+}
+
+.try-on-our-solution-desktop {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .try-on-our-solution-mobile {
+    display: none;
+  }
+  
+  .try-on-our-solution-desktop {
+    display: block;
+  }
+}
+
+.try-on-result-bg-mobile {
+  display: block;
+}
+
+.try-on-result-bg-desktop {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .try-on-result-bg-mobile {
+    display: none;
+  }
+  
+  .try-on-result-bg-desktop {
+    display: block;
+  }
+}
+
+.try-on-pokaz-bg-mobile {
+  display: block;
+}
+
+.try-on-pokaz-bg-desktop {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .try-on-pokaz-bg-mobile {
+    display: none;
+  }
+  
+  .try-on-pokaz-bg-desktop {
+    display: block;
+  }
 }
 

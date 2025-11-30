@@ -1,27 +1,12 @@
 import React from 'react';
-import { useIsMobile } from '../../hooks/use-mobile';
+import OptimizedImage from '../ui/optimized-image';
 
 const TryOnCase: React.FC = () => {
   // baseScale для макета 1280px: (10 / 1280) * 100 = 0.78125vw
   const baseScale = '0.78125vw';
-  const isMobile = useIsMobile();
 
   return (
-    <div 
-      className="w-full bg-[#BAF269] overflow-hidden" 
-      style={{ 
-        fontSize: baseScale, 
-        width: '100%', 
-        height: isMobile ? '1210em' : '953em',
-        userSelect: 'none',
-        WebkitUserSelect: 'none',
-        MozUserSelect: 'none',
-        msUserSelect: 'none',
-        pointerEvents: 'auto'
-      }}
-      onDragStart={(e) => e.preventDefault()}
-      onSelectStart={(e) => e.preventDefault()}
-    >
+    <div className="w-full bg-[#BAF269] overflow-hidden try-on-main-container" style={{ fontSize: baseScale, width: '100%' }}>
       
       {/* ========== ПЕРВЫЙ ЭКРАН ========== */}
       {/* Секция first screen: x:0, y:0, width:1280, height:1391 */}
@@ -30,41 +15,54 @@ const TryOnCase: React.FC = () => {
         style={{
           width: '100%',
           maxWidth: '128em',
-          aspectRatio: isMobile ? '1280 / 2380' : '1280 / 1430',
-        //   minHeight: '100vh',
-        //   backgroundColor: '#BAF269',
           zIndex:1,
         }}
       >
         {/* Group 158 - фоновое изображение: x:0, y:0, width:1280, height:1208 */}
-        <img
-          src={isMobile ? "/images/try-on/ad1.png" : "/images/try-on/first-screen-group-158.png"}
+        <OptimizedImage
+          src="/images/try-on/ad1.png"
           alt="Try-On first screen background"
-          className="absolute try-on-first-bg"
+          className="absolute try-on-first-bg try-on-first-bg-mobile"
           style={{
             left: '0em',
             top: '0em',
             width: '128em',
-            height: isMobile ? '238.34em' : '143.126em',
             objectFit: 'cover',
           }}
+          priority={true}
+          sizes="(max-width: 768px) 100vw, 1280px"
+          onError={(e) => {
+            (e.target as HTMLImageElement).src = '/images/try-on/first-screen-adobe-express-c6e2c8.png';
+          }}
+        />
+        <OptimizedImage
+          src="/images/try-on/first-screen-group-158.png"
+          alt="Try-On first screen background"
+          className="absolute try-on-first-bg try-on-first-bg-desktop"
+          style={{
+            left: '0em',
+            top: '0em',
+            width: '128em',
+            objectFit: 'cover',
+          }}
+          priority={true}
+          sizes="(min-width: 768px) 1280px, 0px"
           onError={(e) => {
             (e.target as HTMLImageElement).src = '/images/try-on/first-screen-adobe-express-c6e2c8.png';
           }}
         />
 
         {/* изображение 1: x:1025, y:40, width:215, height:215 */}
-        <img
+        <OptimizedImage
           src="/images/try-on/first-screen-image-1.png"
           alt="Try-On"
           className="absolute try-on-first-image"
           style={{
             left: '102.5em',
             top: '4em',
-            width: isMobile ? '14em' : '21.5em',
-            height: isMobile ? '14em' : '21.5em',
             objectFit: 'cover',
           }}
+          sizes="(max-width: 768px) 14em, 21.5em"
           onError={(e) => {
             (e.target as HTMLImageElement).style.display = 'none';
           }}
@@ -73,16 +71,12 @@ const TryOnCase: React.FC = () => {
         {/* Group 139 - текстовая группа: x:193, y:1048, width:895, height:114 */}
         <div className="absolute try-on-first-text" style={{
           left: '19.3em',
-          top: isMobile ? '155em' : '107em',
           width: '89.5em',
-          height: isMobile ? '37.4em' : '11.4em',
         }}>
           {/* Line 3: x:-0.0, y:0, width:0, height:114 */}
           <div className="absolute" style={{
-            left: isMobile ? '3em' : '0em',
             top: '0em',
             width: '0px',
-            height: isMobile ? '37.4em' : '11.4em',
             borderLeft: '2px solid #010230',
           }} />
 
@@ -90,11 +84,9 @@ const TryOnCase: React.FC = () => {
           <p className="absolute" style={{
             left: '1.6em',
             top: '0.5em',
-            width: isMobile ? '17em' : '37em',
             height: 'auto',
             fontFamily: 'Bai Jamjuree',
             fontWeight: 600,
-            fontSize: isMobile ? '4.5em' : '2.4em',
             lineHeight: '1.25em',
             letterSpacing: '0.02em',
             color: '#000000',
@@ -117,29 +109,28 @@ const TryOnCase: React.FC = () => {
         }}
       >
         {/* Group 131: x:0, y:0, width:1280, height:1227 */}
-        {isMobile ? (
-          <img
-            src="/images/try-on/ad2.png"
-            alt="Client task mobile"
-            className="absolute try-on-client-task-main"
-            style={{
-              left: '0em',
-              top: '0em',
-              width: '128em',
-              height: 'auto',
-              objectFit: 'cover',
-            }}
-            onError={(e) => {
-              (e.target as HTMLImageElement).style.display = 'none';
-            }}
-          />
-        ) : (
-          <div className="absolute try-on-client-task-main" style={{
+        <OptimizedImage
+          src="/images/try-on/ad2.png"
+          alt="Client task mobile"
+          className="absolute try-on-client-task-main try-on-client-task-mobile"
+          style={{
             left: '0em',
             top: '0em',
             width: '128em',
-            height: '94.7em',
-          }}>
+            height: 'auto',
+            objectFit: 'cover',
+          }}
+          sizes="(max-width: 768px) 100vw, 0px"
+          onError={(e) => {
+            (e.target as HTMLImageElement).style.display = 'none';
+          }}
+        />
+        <div className="absolute try-on-client-task-main try-on-client-task-desktop" style={{
+          left: '0em',
+          top: '0em',
+          width: '128em',
+          height: '94.7em',
+        }}>
             {/* Vector: x:0, y:0, width:1280, height:354.87 */}
             <svg 
               className="absolute" 
@@ -177,7 +168,7 @@ const TryOnCase: React.FC = () => {
             </svg>
 
             {/* изображение 3: x:0, y:243, width:1280, height:889 */}
-            <img
+            <OptimizedImage
               src="/images/try-on/client-task-image-3.png"
               alt="Client task main image"
               className="absolute try-on-client-task-main-img"
@@ -189,6 +180,7 @@ const TryOnCase: React.FC = () => {
                 objectFit: 'cover',
                 zIndex: 1,
               }}
+              sizes="(min-width: 768px) 1280px, 0px"
               onError={(e) => {
                 (e.target as HTMLImageElement).style.display = 'none';
               }}
@@ -228,7 +220,7 @@ const TryOnCase: React.FC = () => {
             </div>
 
             {/* изображение 4: x:0, y:915, width:250, height:312 */}
-            <img
+            <OptimizedImage
               src="/images/try-on/client-task-image-4.png"
               alt="Client task image 4"
               className="absolute try-on-client-task-img-4"
@@ -240,22 +232,19 @@ const TryOnCase: React.FC = () => {
                 objectFit: 'cover',
                 zIndex: 1,
               }}
+              sizes="(min-width: 768px) 250px, 0px"
               onError={(e) => {
                 (e.target as HTMLImageElement).style.display = 'none';
               }}
             />
           </div>
-        )}
 
         {/* Client's Task : x:466, y:146, width:349, height:57 */}
         <h2 className="absolute try-on-client-task-title" style={{
-          left: isMobile ? '2.5em' : '11.85em',
-          top: isMobile ? '-1.7em' : '-3em',
           width: 'auto',
           height: 'auto',
           fontFamily: 'Michroma',
           fontWeight: 400,
-          fontSize: isMobile ? '10em' : '4em',
           lineHeight: '1.421875em',
           color: '#000000',
           margin: 0,
@@ -265,10 +254,10 @@ const TryOnCase: React.FC = () => {
         </h2>
 
         {/* Generated Image: x:63, y:989, width:1152.81, height:1133 */}
-        <img
+        <OptimizedImage
           src="/images/try-on/client-task-main-2ce3b1.png"
           alt="Client task background"
-          className="absolute try-on-client-task-bg"
+          className="absolute try-on-client-task-bg try-on-desktop-only"
           style={{
             left: '6em',
             top: '75em',
@@ -276,22 +265,21 @@ const TryOnCase: React.FC = () => {
             height: '113.3em',
             objectFit: 'cover',
             zIndex: 0,
-            display: isMobile ? 'none' : 'block',
           }}
+          sizes="(min-width: 768px) 1152px, 0px"
         />
 
         {/* Group 141: x:80, y:1236, width:371, height:467 */}
-        <img
+        <OptimizedImage
           src="/images/try-on/client-task-group-141.png"
           alt="Client task decorative 1"
-          className="absolute try-on-client-task-decor-1"
+          className="absolute try-on-client-task-decor-1 try-on-desktop-only"
           style={{
             left: '4em',
             top: '99.6em',
             width: '41em',
             height: '46.7em',
             objectFit: 'cover',
-            display: isMobile ? 'none' : 'block',
           }}
           onError={(e) => {
             (e.target as HTMLImageElement).style.display = 'none';
@@ -299,17 +287,16 @@ const TryOnCase: React.FC = () => {
         />
 
         {/* Group 142: x:478, y:1222.19, width:324, height:372.81 */}
-        <img
+        <OptimizedImage
           src="/images/try-on/client-task-group-142.png"
           alt="Client task decorative 2"
-          className="absolute try-on-client-task-decor-2"
+          className="absolute try-on-client-task-decor-2 try-on-desktop-only"
           style={{
             left: '49.2em',
             top: '98em',
             width: '34.4em',
             height: '37.28em',
             objectFit: 'cover',
-            display: isMobile ? 'none' : 'block',
           }}
           onError={(e) => {
             (e.target as HTMLImageElement).style.display = 'none';
@@ -317,17 +304,16 @@ const TryOnCase: React.FC = () => {
         />
 
         {/* Group 143: x:829, y:1288.42, width:371, height:414.58 */}
-        <img
+        <OptimizedImage
           src="/images/try-on/client-task-group-143.png"
           alt="Client task decorative 3"
-          className="absolute try-on-client-task-decor-3"
+          className="absolute try-on-client-task-decor-3 try-on-desktop-only"
           style={{
             left: '84.9em',
             top: '104.85em',
             width: '42.1em',
             height: '41.46em',
             objectFit: 'cover',
-            display: isMobile ? 'none' : 'block',
           }}
           onError={(e) => {
             (e.target as HTMLImageElement).style.display = 'none';
@@ -335,27 +321,25 @@ const TryOnCase: React.FC = () => {
         />
 
         {/* Subtract (Before us): x:0, y:1098.04, width:1280.12, height:249.41 */}
-        <img
+        <OptimizedImage
           src="/images/try-on/Subtract.png"
           alt="Before us"
-          className="absolute try-on-client-task-before-us"
+          className="absolute try-on-client-task-before-us try-on-desktop-only"
           style={{
             left: '0em',
             top: '86em',
             width: '128.01em',
             height: '24.94em',
             objectFit: 'cover',
-            display: isMobile ? 'none' : 'block',
           }}
         />
 
         {/* Group 140: x:80, y:1772, width:1120, height:144 */}
-        <div className="absolute try-on-client-task-text-group" style={{
+        <div className="absolute try-on-client-task-text-group try-on-desktop-only" style={{
           left: '6.9em',
           top: '154em',
           width: '112em',
           height: '14.4em',
-          display: isMobile ? 'none' : 'block',
         }}>
           {/* Line 4: x:0, y:-0.0, width:0.83, height:144 */}
           <div className="absolute" style={{
@@ -420,18 +404,18 @@ const TryOnCase: React.FC = () => {
         </svg>
 
         {/* изображение 5: x:38, y:1943, width:190, height:139 */}
-        <img
+        <OptimizedImage
           src="/images/try-on/client-task-image-5.png"
           alt="Client task image 5"
-          className="absolute try-on-client-task-img-5"
+          className="absolute try-on-client-task-img-5 try-on-desktop-only"
           style={{
             left: '3.8em',
             top: '171.3em',
             width: '19em',
             height: '13.9em',
             objectFit: 'cover',
-            display: isMobile ? 'none' : 'block',
           }}
+          sizes="(min-width: 768px) 190px, 0px"
           onError={(e) => {
             (e.target as HTMLImageElement).style.display = 'none';
           }}
@@ -443,10 +427,8 @@ const TryOnCase: React.FC = () => {
       <div 
         className="relative mx-auto try-on-container-our-solution"
         style={{
-          bottom: isMobile ? '14em' : '24em',
           width: '100%',
           maxWidth: '128em',
-          aspectRatio: isMobile ? '1280 / 1703' : '1280 / 724',
           backgroundColor: '#BAF269',
         }}
       >
@@ -457,53 +439,47 @@ const TryOnCase: React.FC = () => {
           width: '128em',
           height: '72.3em',
         }}>
-          {isMobile ? (
-            <img
-              src="/images/try-on/ad3.png"
-              alt="Our solution mobile"
-              className="absolute"
-              style={{
-                left: '0em',
-                top: '0em',
-                width: '128em',
-                height: 'auto',
-                objectFit: 'cover',
-              }}
-              onError={(e) => {
-                (e.target as HTMLImageElement).style.display = 'none';
-              }}
-            />
-          ) : (
-            <>
-              {/* Rectangle 174: x:0, y:0, width:1280, height:100 */}
-              <div className="absolute" style={{
-                left: '0em',
-                top: '0em',
-                width: '128em',
-                height: '10em',
-                backgroundColor: '#010230',
-              }} />
+          <OptimizedImage
+            src="/images/try-on/ad3.png"
+            alt="Our solution mobile"
+            className="absolute try-on-our-solution-mobile"
+            style={{
+              left: '0em',
+              top: '0em',
+              width: '128em',
+              height: 'auto',
+              objectFit: 'cover',
+            }}
+            sizes="(max-width: 768px) 100vw, 0px"
+            onError={(e) => {
+              (e.target as HTMLImageElement).style.display = 'none';
+            }}
+          />
+          {/* Rectangle 174: x:0, y:0, width:1280, height:100 */}
+          <div className="absolute try-on-our-solution-desktop" style={{
+            left: '0em',
+            top: '0em',
+            width: '128em',
+            height: '10em',
+            backgroundColor: '#010230',
+          }} />
 
-              {/* Vector 31: x:424, y:88, width:459, height:635 */}
-              <div className="absolute try-on-our-solution-vector" style={{
-                left: '42.4em',
-                top: '8.8em',
-                width: '45.9em',
-                height: '63.5em',
-                backgroundColor: '#010230',
-              }} />
-            </>
-          )}
+          {/* Vector 31: x:424, y:88, width:459, height:635 */}
+          <div className="absolute try-on-our-solution-vector try-on-our-solution-desktop" style={{
+            left: '42.4em',
+            top: '8.8em',
+            width: '45.9em',
+            height: '63.5em',
+            backgroundColor: '#010230',
+          }} />
 
           {/* Our Solution : x:467, y:21, width:347, height:57 */}
           <h2 className="absolute try-on-our-solution-title" style={{
-            left: isMobile ? '3.5em' : '11.6em',
             top: '0.6em',
             width: 'auto',
             height: 'auto',
             fontFamily: 'Michroma',
             fontWeight: 400,
-            fontSize: isMobile ? '8em' : '4em',
             lineHeight: '1.421875em',
             letterSpacing: '0.02em',
             color: '#F1FFFF',
@@ -513,116 +489,116 @@ const TryOnCase: React.FC = () => {
           </h2>
 
           {/* We developed a Try-On website that:: x:477, y:127, width:353, height:60 */}
-          <h3 className="absolute try-on-our-solution-subtitle" style={{
-            left: isMobile ? '7em' : '20em',
-            top: isMobile ? '3.5em' : '4.7em',
+          <h3 className="absolute try-on-our-solution-subtitle try-on-mobile-only" style={{
             width: '14em',
             height: 'auto',
             fontFamily: 'Bai Jamjuree',
             fontWeight: 400,
-            fontSize: isMobile ? '5.4em' : '2.4em',
             lineHeight: '1.25em',
             color: '#F1FFFF',
             margin: 0,
           }}>
-            {isMobile ? 'With Try-On you can:' : 'We developed a Try-On website that:'}
+            With Try-On you can:
+          </h3>
+          <h3 className="absolute try-on-our-solution-subtitle try-on-desktop-only" style={{
+            width: '14em',
+            height: 'auto',
+            fontFamily: 'Bai Jamjuree',
+            fontWeight: 400,
+            lineHeight: '1.25em',
+            color: '#F1FFFF',
+            margin: 0,
+          }}>
+            We developed a Try-On website that:
           </h3>
 
           {/* Текст с пунктами: x:459, y:211, width:389, height:480 */}
           <div className="absolute try-on-our-solution-text" style={{
-            left: isMobile ? '1em' : '19em',
-            top: isMobile ? '6.5em' : '8.5em',
             width: '15.9em',
             height: 'auto',
             fontFamily: 'Bai Jamjuree',
             fontWeight: 400,
-            fontSize: isMobile ? '7.4em' : '2.4em',
             lineHeight: '1.25em',
             color: '#F1FFFF',
           }}>
-            <ul style={{ margin: 0, padding: 0, listStyle: 'none' }}>
-              {isMobile ? (
-                <>
-                  <li style={{ display: 'flex', alignItems: 'flex-start', gap: '0.5em' }}>
-                    <span style={{ flexShrink: 0, minWidth: '0.5em' }}>•</span>
-                    <p style={{ flex: 1, margin: 0 }}>Automatic clothing adjustment for the AI ​​model.</p>
-                  </li>
-                  <li style={{ display: 'flex', alignItems: 'flex-start', gap: '0.5em' }}>
-                    <span style={{ flexShrink: 0, minWidth: '0.5em' }}>•</span>
-                    <p style={{ flex: 1, margin: 0 }}>Natural poses.</p>
-                  </li>
-                  <li style={{ display: 'flex', alignItems: 'flex-start', gap: '0.5em' }}>
-                    <span style={{ flexShrink: 0, minWidth: '0.5em' }}>•</span>
-                    <p style={{ flex: 1, margin: 0 }}>Customizable backgrounds.</p>
-                  </li>
-                  <li style={{ display: 'flex', alignItems: 'flex-start', gap: '0.5em' }}>
-                    <span style={{ flexShrink: 0, minWidth: '0.5em' }}>•</span>
-                    <p style={{ flex: 1, margin: 0 }}>High quality.</p>
-                  </li>
-                  <li style={{ display: 'flex', alignItems: 'flex-start', gap: '0.5em' }}>
-                    <span style={{ flexShrink: 0, minWidth: '0.5em' }}>•</span>
-                    <p style={{ flex: 1, margin: 0 }}>Batch processing of visuals.</p>
-                  </li>
-                </>
-              ) : (
-                <>
-                  <li style={{ display: 'flex', alignItems: 'flex-start', gap: '0.5em' }}>
-                    <span style={{ flexShrink: 0, minWidth: '0.5em' }}>•</span>
-                    <p style={{ flex: 1, margin: 0 }}>Uploads clothing items and automatically fits them onto AI models</p>
-                  </li>
-                  <li style={{ display: 'flex', alignItems: 'flex-start', gap: '0.5em' }}>
-                    <span style={{ flexShrink: 0, minWidth: '0.5em' }}>•</span>
-                    <p style={{ flex: 1, margin: 0 }}>Generates multiple natural poses for each model</p>
-                  </li>
-                  <li style={{ display: 'flex', alignItems: 'flex-start', gap: '0.5em' }}>
-                    <span style={{ flexShrink: 0, minWidth: '0.5em' }}>•</span>
-                    <p style={{ flex: 1, margin: 0 }}>Offers customizable backgrounds — from studio-style to lifestyle and outdoor scenes</p>
-                  </li>
-                  <li style={{ display: 'flex', alignItems: 'flex-start', gap: '0.5em' }}>
-                    <span style={{ flexShrink: 0, minWidth: '0.5em' }}>•</span>
-                    <p style={{ flex: 1, margin: 0 }}>Delivers high-quality renders ready for product cards and advertising posts</p>
-                  </li>
-                  <li style={{ display: 'flex', alignItems: 'flex-start', gap: '0.5em' }}>
-                    <span style={{ flexShrink: 0, minWidth: '0.5em' }}>•</span>
-                    <p style={{ flex: 1, margin: 0 }}>Supports batch processing, allowing the creation of hundreds of visuals quickly for catalogs and A/B testing</p>
-                  </li>
-                </>
-              )}
+            <ul className="try-on-mobile-only" style={{ margin: 0, padding: 0, listStyle: 'none' }}>
+              <li style={{ display: 'flex', alignItems: 'flex-start', gap: '0.5em' }}>
+                <span style={{ flexShrink: 0, minWidth: '0.5em' }}>•</span>
+                <p style={{ flex: 1, margin: 0 }}>Automatic clothing adjustment for the AI ​​model.</p>
+              </li>
+              <li style={{ display: 'flex', alignItems: 'flex-start', gap: '0.5em' }}>
+                <span style={{ flexShrink: 0, minWidth: '0.5em' }}>•</span>
+                <p style={{ flex: 1, margin: 0 }}>Natural poses.</p>
+              </li>
+              <li style={{ display: 'flex', alignItems: 'flex-start', gap: '0.5em' }}>
+                <span style={{ flexShrink: 0, minWidth: '0.5em' }}>•</span>
+                <p style={{ flex: 1, margin: 0 }}>Customizable backgrounds.</p>
+              </li>
+              <li style={{ display: 'flex', alignItems: 'flex-start', gap: '0.5em' }}>
+                <span style={{ flexShrink: 0, minWidth: '0.5em' }}>•</span>
+                <p style={{ flex: 1, margin: 0 }}>High quality.</p>
+              </li>
+              <li style={{ display: 'flex', alignItems: 'flex-start', gap: '0.5em' }}>
+                <span style={{ flexShrink: 0, minWidth: '0.5em' }}>•</span>
+                <p style={{ flex: 1, margin: 0 }}>Batch processing of visuals.</p>
+              </li>
+            </ul>
+            <ul className="try-on-desktop-only" style={{ margin: 0, padding: 0, listStyle: 'none' }}>
+              <li style={{ display: 'flex', alignItems: 'flex-start', gap: '0.5em' }}>
+                <span style={{ flexShrink: 0, minWidth: '0.5em' }}>•</span>
+                <p style={{ flex: 1, margin: 0 }}>Uploads clothing items and automatically fits them onto AI models</p>
+              </li>
+              <li style={{ display: 'flex', alignItems: 'flex-start', gap: '0.5em' }}>
+                <span style={{ flexShrink: 0, minWidth: '0.5em' }}>•</span>
+                <p style={{ flex: 1, margin: 0 }}>Generates multiple natural poses for each model</p>
+              </li>
+              <li style={{ display: 'flex', alignItems: 'flex-start', gap: '0.5em' }}>
+                <span style={{ flexShrink: 0, minWidth: '0.5em' }}>•</span>
+                <p style={{ flex: 1, margin: 0 }}>Offers customizable backgrounds — from studio-style to lifestyle and outdoor scenes</p>
+              </li>
+              <li style={{ display: 'flex', alignItems: 'flex-start', gap: '0.5em' }}>
+                <span style={{ flexShrink: 0, minWidth: '0.5em' }}>•</span>
+                <p style={{ flex: 1, margin: 0 }}>Delivers high-quality renders ready for product cards and advertising posts</p>
+              </li>
+              <li style={{ display: 'flex', alignItems: 'flex-start', gap: '0.5em' }}>
+                <span style={{ flexShrink: 0, minWidth: '0.5em' }}>•</span>
+                <p style={{ flex: 1, margin: 0 }}>Supports batch processing, allowing the creation of hundreds of visuals quickly for catalogs and A/B testing</p>
+              </li>
             </ul>
           </div>
         </div>
 
         {/* Group 144: x:0, y:39, width:445, height:682 */}
-        <img
+        <OptimizedImage
           src="/images/try-on/our-solution-group-144.png"
           alt="Our solution decorative 1"
-          className="absolute try-on-our-solution-decor-1"
+          className="absolute try-on-our-solution-decor-1 try-on-desktop-only"
           style={{
             left: '0em',
             top: '-2.7em',
             width: '49.062em',
             height: '75.191em',
             objectFit: 'cover',
-            display: isMobile ? 'none' : 'block',
           }}
+          sizes="(min-width: 768px) 445px, 0px"
           onError={(e) => {
             (e.target as HTMLImageElement).style.display = 'none';
           }}
         />
 
         {/* Group 145: x:883, y:41, width:397, height:683 */}
-        <img
+        <OptimizedImage
           src="/images/try-on/our-solution-group-145.png"
           alt="Our solution decorative 2"
-          className="absolute try-on-our-solution-decor-2"
+          className="absolute try-on-our-solution-decor-2 try-on-desktop-only"
           style={{
             left: '88.3em',
             top: '2.1em',
             width: '39.7em',
             height: '69.191em',
             objectFit: 'cover',
-            display: isMobile ? 'none' : 'block',
           }}
+          sizes="(min-width: 768px) 397px, 0px"
           onError={(e) => {
             (e.target as HTMLImageElement).style.display = 'none';
           }}
@@ -642,39 +618,50 @@ const TryOnCase: React.FC = () => {
         }}
       >
         {/* Group 146: x:1, y:0, width:1281, height:977 */}
-        <img
+        <OptimizedImage
           src="/images/try-on/listva.png"
           alt="Result title group"
-          className="absolute try-on-result-title-group"
+          className="absolute try-on-result-title-group try-on-desktop-only"
           style={{
             left: '0em',
             top: '-1.3em',
             width: '128.1em',
             height: '97.7em',
             objectFit: 'cover',
-            display: isMobile ? 'none' : 'block',
           }}
+          sizes="(min-width: 768px) 1281px, 0px"
         />
 
         {/* Group 147: x:0, y:146.95, width:1281, height:1481.05 */}
         <div className="absolute try-on-result-content" style={{
           left: '0em',
-          top: isMobile ? '-81.3em' : '14.7em',
           width: '128.1em',
           height: '148.1em',
         }}>
           {/* изображение 8: x:1, y:830.05, width:1280, height:651 */}
-          <img
-            src={isMobile ? "/images/try-on/ad4.png" : "/images/try-on/result-image-8.png"}
+          <OptimizedImage
+            src="/images/try-on/ad4.png"
             alt="Result background"
-            className="absolute try-on-result-bg"
+            className="absolute try-on-result-bg try-on-result-bg-mobile"
             style={{
-              top: isMobile ? '39.8em' : '75em',
               width: '128em',
-              height: isMobile ? '227.6em' : '71.6em',
               objectFit: 'cover',
-              zIndex: isMobile ? 1 : undefined,
+              zIndex: 1,
             }}
+            sizes="(max-width: 768px) 100vw, 0px"
+            onError={(e) => {
+              (e.target as HTMLImageElement).style.display = 'none';
+            }}
+          />
+          <OptimizedImage
+            src="/images/try-on/result-image-8.png"
+            alt="Result background"
+            className="absolute try-on-result-bg try-on-result-bg-desktop"
+            style={{
+              width: '128em',
+              objectFit: 'cover',
+            }}
+            sizes="(min-width: 768px) 1280px, 0px"
             onError={(e) => {
               (e.target as HTMLImageElement).style.display = 'none';
             }}
@@ -845,36 +832,36 @@ const TryOnCase: React.FC = () => {
           </div>
 
           {/* изображение 9: x:234, y:14, width:780, height:521 */}
-          <img
+          <OptimizedImage
             src="/images/try-on/result-image-9-4f6ffe.png"
             alt="Result image 9"
-            className="absolute try-on-result-img-9"
+            className="absolute try-on-result-img-9 try-on-desktop-only"
             style={{
               left: '25em',
               bottom: '111em',
               width: '78em',
               height: '52.1em',
               objectFit: 'cover',
-              display: isMobile ? 'none' : 'block',
             }}
+            sizes="(min-width: 768px) 780px, 0px"
             onError={(e) => {
               (e.target as HTMLImageElement).style.display = 'none';
             }}
           />
 
           {/* изображение 7: x:1, y:48, width:279, height:317 */}
-          <img
+          <OptimizedImage
             src="/images/try-on/result-image-7.png"
             alt="Result image 7"
-            className="absolute try-on-result-img-7"
+            className="absolute try-on-result-img-7 try-on-desktop-only"
             style={{
               left: '0',
               top: '-10.2em',
               width: '27.9em',
               height: '31.7em',
               objectFit: 'cover',
-              display: isMobile ? 'none' : 'block',
             }}
+            sizes="(min-width: 768px) 279px, 0px"
             onError={(e) => {
               (e.target as HTMLImageElement).style.display = 'none';
             }}
@@ -887,7 +874,6 @@ const TryOnCase: React.FC = () => {
       <div 
         className="relative mx-auto try-on-container-pokaz"
         style={{
-          bottom: isMobile ? '3.4em' : '20em',
           width: '100%',
           maxWidth: '128.1em',
           aspectRatio: '1281 / 2047.08',
@@ -896,16 +882,32 @@ const TryOnCase: React.FC = () => {
         }}
       >
         {/* Group 151: x:1, y:0, width:1280, height:1400.37 */}
-        <img
-          src={isMobile ? "/images/try-on/ad5.png" : "/images/try-on/pokaz-group-151.png"}
+        <OptimizedImage
+          src="/images/try-on/ad5.png"
           alt="Pokaz background"
-          className="absolute try-on-pokaz-bg"
+          className="absolute try-on-pokaz-bg try-on-pokaz-bg-mobile"
           style={{
             top: '0em',
             width: '128em',
             height: '140.04em',
             objectFit: 'cover',
           }}
+          sizes="(max-width: 768px) 100vw, 0px"
+          onError={(e) => {
+            (e.target as HTMLImageElement).style.display = 'none';
+          }}
+        />
+        <OptimizedImage
+          src="/images/try-on/pokaz-group-151.png"
+          alt="Pokaz background"
+          className="absolute try-on-pokaz-bg try-on-pokaz-bg-desktop"
+          style={{
+            top: '0em',
+            width: '128em',
+            height: '140.04em',
+            objectFit: 'cover',
+          }}
+          sizes="(min-width: 768px) 1280px, 0px"
           onError={(e) => {
             (e.target as HTMLImageElement).style.display = 'none';
           }}
@@ -914,12 +916,11 @@ const TryOnCase: React.FC = () => {
         {/* Group 152: x:1, y:1117, width:1280, height:67 */}
         <div className="absolute try-on-pokaz-labels" style={{
           left: '0.1em',
-          top: isMobile ? '143.7em' : '111.7em',
           width: '128em',
           height: '6.7em',
         }}>
           {/* Background image: x:0, y:0, width:1280, height:67 */}
-          <img
+          <OptimizedImage
             src="/images/try-on/sourceback.png"
             alt="Source background"
             className="absolute"
@@ -930,6 +931,7 @@ const TryOnCase: React.FC = () => {
               height: '6.7em',
               objectFit: 'cover',
             }}
+            sizes="100vw"
             onError={(e) => {
               (e.target as HTMLImageElement).style.display = 'none';
             }}
@@ -939,7 +941,6 @@ const TryOnCase: React.FC = () => {
           <span className="absolute" style={{
             left: '10.87em',
             top: '0em',
-            width: isMobile ? '11.3em' : '10.3em',
             height: 'auto',
             fontFamily: 'Michroma',
             fontWeight: 400,
@@ -954,51 +955,48 @@ const TryOnCase: React.FC = () => {
         </div>
 
         {/* Group 153: x:69, y:1224, width:1143, height:529 */}
-        <img
+        <OptimizedImage
           src="/images/try-on/pokaz-group-153.png"
           alt="Pokaz main image"
           className="absolute try-on-pokaz-main"
           style={{
             left: '2.3em',
-            top: isMobile ? '153em' : '123em',
             width: '114.3em',
             height: '52.9em',
             objectFit: 'cover',
             borderRadius: '1.6em',
             zIndex: 1,
           }}
+          sizes="(max-width: 768px) 100vw, 1143px"
           onError={(e) => {
             (e.target as HTMLImageElement).style.display = 'none';
           }}
         />
 
         {/* изображение 11: x:0, y:108, width:264, height:257 */}
-        <img
+        <OptimizedImage
           src="/images/try-on/pokaz-image-11-7cbf75.png"
           alt="Pokaz image 11"
-          className="absolute"
+          className="absolute try-on-pokaz-image-11"
           style={{
             left: '0em',
-            top: isMobile ? '197em' : '166em',
             width: '26.4em',
             height: '38.7em',
             objectFit: 'cover',
             zIndex: 1,
           }}
+          sizes="(max-width: 768px) 264px, 264px"
           onError={(e) => {
             (e.target as HTMLImageElement).style.display = 'none';
           }}
         />
 
         {/* Result:: x:551, y:1833, width:180, height:57 */}
-        <h2 className="absolute" style={{
-            left: isMobile ? '5.4em' : '13.7em',
-            top: isMobile ? '25.6em' : '46.6em',
+        <h2 className="absolute try-on-pokaz-result-title" style={{
             width: 'auto',
             height: 'auto',
             fontFamily: 'Michroma',
             fontWeight: 400,
-            fontSize: isMobile ? '8em' : '4em',
             lineHeight: '1.421875em',
             letterSpacing: '0.02em',
             color: '#000000',
@@ -1009,10 +1007,9 @@ const TryOnCase: React.FC = () => {
 
         {/* Subtract: x:0, y:1630.8, width:1281, height:255.09 */}
         <svg 
-          className="absolute" 
+          className="absolute try-on-pokaz-subtract"
           style={{
             left: '0em',
-            top: isMobile ? '198.08em' : '163.08em',
             width: '128.1em',
             height: '25.51em',
             zIndex: 0,
@@ -1032,7 +1029,6 @@ const TryOnCase: React.FC = () => {
       <div 
         className="relative mx-auto try-on-container-final"
         style={{
-          bottom: isMobile ? '-16em' : '31em',
           width: '100%',
           maxWidth: '128em',
           aspectRatio: '1280 / 1895',
@@ -1040,7 +1036,7 @@ const TryOnCase: React.FC = () => {
         }}
       >
         {/* Group 156: x:0, y:0, width:1280, height:1695 */}
-        <img
+        <OptimizedImage
           src="/images/try-on/final-group-156.png"
           alt="Final decorative 1"
           className="absolute try-on-final-decor-1"
@@ -1051,16 +1047,17 @@ const TryOnCase: React.FC = () => {
             height: '169.5em',
             objectFit: 'cover',
           }}
+          sizes="100vw"
           onError={(e) => {
             (e.target as HTMLImageElement).style.display = 'none';
           }}
         />
 
         {/* Group 157: x:0, y:1320, width:188, height:575 */}
-        <img
+        <OptimizedImage
           src="/images/try-on/final-group-157.png"
           alt="Final decorative 2"
-          className="absolute try-on-final-decor-2"
+          className="absolute try-on-final-decor-2 try-on-desktop-only"
           style={{
             left: '0em',
             top: '132em',
@@ -1068,8 +1065,8 @@ const TryOnCase: React.FC = () => {
             height: '57.5em',
             objectFit: 'cover',
             zIndex: 1,
-            display: isMobile ? 'none' : 'block',
           }}
+          sizes="(min-width: 768px) 188px, 0px"
           onError={(e) => {
             (e.target as HTMLImageElement).style.display = 'none';
           }}
@@ -1083,25 +1080,20 @@ const TryOnCase: React.FC = () => {
           height: '6em',
         }}>
           {/* Ellipse 44: x:0, y:18, width:24, height:24 */}
-          <div className="absolute" style={{
+          <div className="absolute try-on-desktop-only" style={{
             left: '0em',
             top: '1.8em',
             width: '2.4em',
             height: '2.4em',
             borderRadius: '50%',
             backgroundColor: '#010230',
-            display: isMobile ? 'none' : 'block',
           }} />
 
           {/* TEXT: x:42, y:0, width:746, height:60 */}
-          <p className="absolute" style={{
-            left: isMobile ? '-3em' : '4.2em',
-            top: isMobile ? '1em' : '0em',
-            width: isMobile ? '23.6em' : '29.6em', // КРИТИЧНО: ширина из Figma
+          <p className="absolute try-on-final-quote-text" style={{
             height: '6em',
             fontFamily: 'Bai Jamjuree',
             fontWeight: 400,
-            fontSize: isMobile ? '5em' : '2.4em',
             lineHeight: '1.25em',
             color: '#000000',
             margin: 0,
@@ -1129,41 +1121,6 @@ const TryOnCase: React.FC = () => {
         </svg>
       </div>
 
-      <style>{`
-        .try-on-container-first,
-        .try-on-container-client-task,
-        .try-on-container-our-solution,
-        .try-on-container-result,
-        .try-on-container-pokaz,
-        .try-on-container-final,
-        .try-on-container-first *,
-        .try-on-container-client-task *,
-        .try-on-container-our-solution *,
-        .try-on-container-result *,
-        .try-on-container-pokaz *,
-        .try-on-container-final * {
-          user-select: none !important;
-          -webkit-user-select: none !important;
-          -moz-user-select: none !important;
-          -ms-user-select: none !important;
-          -webkit-touch-callout: none !important;
-          -webkit-tap-highlight-color: transparent !important;
-        }
-        
-        .try-on-container-first img,
-        .try-on-container-client-task img,
-        .try-on-container-our-solution img,
-        .try-on-container-result img,
-        .try-on-container-pokaz img,
-        .try-on-container-final img {
-          pointer-events: none !important;
-          -webkit-user-drag: none !important;
-          -khtml-user-drag: none !important;
-          -moz-user-drag: none !important;
-          -o-user-drag: none !important;
-          user-drag: none !important;
-        }
-      `}</style>
 
     </div>
   );

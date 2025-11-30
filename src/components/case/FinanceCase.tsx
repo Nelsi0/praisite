@@ -1,4 +1,5 @@
 import React from 'react';
+import OptimizedImage from '../ui/optimized-image';
 
 const FinanceCase: React.FC = () => {
   return (
@@ -34,7 +35,7 @@ const FinanceCase: React.FC = () => {
           height: '112.85%',
         }}>
           {/* Фоновое изображение */}
-          <img
+          <OptimizedImage
             src="/images/finance-case/first-screen-bg.png"
             alt="Finance case first screen"
             className="absolute finance-bg-image"
@@ -45,10 +46,12 @@ const FinanceCase: React.FC = () => {
               height: '89.08%',
               objectFit: 'cover',
             }}
+            priority={true}
+            sizes="(max-width: 768px) 78vw, 1494px"
           />
 
           {/* Untitled 3 - декоративный элемент */}
-          <img
+          <OptimizedImage
             src="/images/finance-case/выфяв.png"
             alt="Decorative element"
             className="absolute finance-decor-1"
@@ -60,10 +63,11 @@ const FinanceCase: React.FC = () => {
               transform: 'rotate(46.2165deg)',
               transformOrigin: 'center center',
             }}
+            sizes="(max-width: 768px) 35vw, 674px"
           />
 
           {/* Untitled 4 */}
-          <img
+          <OptimizedImage
             src="/images/finance-case/gfdsdfz.png"
             alt="Decorative element"
             className="absolute finance-decor-2"
@@ -73,10 +77,11 @@ const FinanceCase: React.FC = () => {
               width: '15.97%',
               height: '19.75%',
             }}
+            sizes="(max-width: 768px) 16vw, 307px"
           />
 
           {/* Untitled 9 */}
-          <img
+          <OptimizedImage
             src="/images/finance-case/image_2025-11-24_23-10-45.png"
             alt="Decorative element"
             className="absolute finance-decor-3"
@@ -87,6 +92,7 @@ const FinanceCase: React.FC = () => {
               height: '33.63%',
               objectFit: 'cover',
             }}
+            sizes="(max-width: 768px) 27vw, 522px"
           />
 
           {/* Vector элементы - SVG из Figma */}
@@ -163,7 +169,7 @@ const FinanceCase: React.FC = () => {
           />
 
           {/* Group 101 - декоративный элемент */}
-          <img
+          <OptimizedImage
             src="/images/finance-case/group-101.svg"
             alt="Group 101"
             className="absolute finance-group-101"
@@ -173,10 +179,11 @@ const FinanceCase: React.FC = () => {
               width: '41.08%',
               height: '5.54%',
             }}
+            sizes="(max-width: 768px) 41vw, 789px"
           />
 
           {/* Group 99 */}
-          <img
+          <OptimizedImage
             src="/images/finance-case/group-99.svg"
             alt="Group 99"
             className="absolute finance-group-99"
@@ -186,6 +193,7 @@ const FinanceCase: React.FC = () => {
               width: '14.97%',
               height: '4.96%',
             }}
+            sizes="(max-width: 768px) 15vw, 287px"
           />
 
           {/* Vector с эффектом */}
@@ -245,7 +253,7 @@ const FinanceCase: React.FC = () => {
           </p>
 
           {/* Untitled 7 - декоративный элемент с тенью */}
-          <img
+          <OptimizedImage
             src="/images/finance-case/2цуы.png"
             alt="Decorative element"
             className="absolute finance-decor-4"
@@ -256,6 +264,7 @@ const FinanceCase: React.FC = () => {
               height: '27.62%',
               objectFit: 'cover',
             }}
+            sizes="(max-width: 768px) 24vw, 460px"
           />
 
           {/* Описательный текст */}
@@ -292,7 +301,7 @@ const FinanceCase: React.FC = () => {
           />
 
           {/* Untitled 8 */}
-          <img
+          <OptimizedImage
             src="/images/finance-case/image_2025-11-24_23-39-29.png"
             alt="Decorative element"
             className="absolute finance-decor-5"
@@ -302,10 +311,11 @@ const FinanceCase: React.FC = () => {
               width: '12.88%',
               height: '14.85%',
             }}
+            sizes="(max-width: 768px) 13vw, 247px"
           />
 
           {/* Змейка - декоративный SVG элемент */}
-          <img
+          <OptimizedImage
             src="/images/finance-case/snake.svg"
             alt="Snake decoration"
             className="absolute finance-snake"
@@ -315,6 +325,7 @@ const FinanceCase: React.FC = () => {
               width: '7.07%',
               height: '9.63%',
             }}
+            sizes="(max-width: 768px) 7vw, 136px"
           />
         </div>
       </div>
@@ -363,7 +374,7 @@ const FinanceCase: React.FC = () => {
           </p>
 
           {/* image 45 */}
-          <img
+          <OptimizedImage
             src="/images/finance-case/client-task-image-45.png"
             alt="Client task image 45"
             className="absolute finance-client-task-img-45"
@@ -374,10 +385,11 @@ const FinanceCase: React.FC = () => {
               height: '19.81%',
               objectFit: 'cover',
             }}
+            sizes="(max-width: 768px) 91vw, 1747px"
           />
 
           {/* Adobe Express - file (6) 1 */}
-          <img
+          <OptimizedImage
             src="/images/finance-case/client-task-adobe-express-6-53e8b8.png"
             alt="Client task adobe express"
             className="absolute finance-client-task-adobe"
@@ -388,10 +400,11 @@ const FinanceCase: React.FC = () => {
               height: '66.55%',
               objectFit: 'cover',
             }}
+            sizes="(max-width: 768px) 49vw, 936px"
           />
 
           {/* image 44 */}
-          <img
+          <OptimizedImage
             src="/images/finance-case/client-task-image-44.png"
             alt="Client task image 44"
             className="absolute finance-client-task-img-44"
@@ -402,10 +415,11 @@ const FinanceCase: React.FC = () => {
               height: '28.52%',
               objectFit: 'cover',
             }}
+            sizes="100vw"
           />
 
           {/* image 46 */}
-          <img
+          <OptimizedImage
             src="/images/finance-case/client-task-image-46.png"
             alt="Client task image 46"
             className="absolute finance-client-task-img-46"
@@ -416,6 +430,7 @@ const FinanceCase: React.FC = () => {
               height: '46.51%',
               objectFit: 'cover',
             }}
+            sizes="(max-width: 768px) 0.14vw, 3px"
           />
 
           {/* Текст описания */}
@@ -438,7 +453,7 @@ const FinanceCase: React.FC = () => {
           </p>
 
           {/* Untitled 11 - декоративный элемент (монетка с эффектами) */}
-          <img
+          <OptimizedImage
             src="/images/finance-case/Untitled 11.png"
             alt="Decorative coin element"
             className="absolute finance-client-task-decor"
@@ -449,6 +464,7 @@ const FinanceCase: React.FC = () => {
               height: '34.30%',
               objectFit: 'cover',
             }}
+            sizes="(max-width: 768px) 21vw, 394px"
           />
         </div>
       </div>
@@ -473,7 +489,7 @@ const FinanceCase: React.FC = () => {
           }}
         >
           {/* Group 106 - фоновое изображение */}
-          <img
+          <OptimizedImage
             src="/images/finance-case/group-106.svg"
             alt="Before Us background"
             className="absolute finance-before-us-bg"
@@ -484,6 +500,7 @@ const FinanceCase: React.FC = () => {
               height: '87.31%',
               objectFit: 'cover',
             }}
+            sizes="(max-width: 768px) 94vw, 1803px"
           />
 
           {/* Vector 1 - декоративный элемент с blur */}
@@ -512,7 +529,7 @@ const FinanceCase: React.FC = () => {
           />
 
           {/* Untitled 12 - монетка с тенью */}
-          <img
+          <OptimizedImage
             src="/images/finance-case/Untitled-12.png"
             alt="Before Us coin 1"
             className="absolute finance-before-us-coin-1"
@@ -523,6 +540,7 @@ const FinanceCase: React.FC = () => {
               height: '31.44%',
               objectFit: 'cover',
             }}
+            sizes="(max-width: 768px) 22vw, 426px"
           />
 
           {/* Заголовок "Before Us :" */}
@@ -550,7 +568,7 @@ const FinanceCase: React.FC = () => {
           </p>
 
           {/* befcube - изображение */}
-          <img
+          <OptimizedImage
             src="/images/finance-case/befcube.png"
             alt="Before Us"
             className="absolute finance-before-us-befcube"
@@ -561,6 +579,7 @@ const FinanceCase: React.FC = () => {
               height: '54.32%',
               objectFit: 'cover',
             }}
+            sizes="(max-width: 768px) 27vw, 527px"
           />
 
           {/* Vector 2 - декоративный элемент с blur */}
@@ -661,7 +680,7 @@ const FinanceCase: React.FC = () => {
 
 
           {/* Cube - декоративный элемент */}
-          <img
+          <OptimizedImage
             src="/images/finance-case/cube.png"
             alt="Our Solution Cube"
             className="absolute finance-our-solution-cube finance-our-solution-cube-desktop"
@@ -673,10 +692,11 @@ const FinanceCase: React.FC = () => {
               transform: 'translate(-50%, -50%)',
               objectFit: 'contain',
             }}
+            sizes="(min-width: 768px) 180em, 0px"
           />
           
           {/* Cube для мобильной версии */}
-          <img
+          <OptimizedImage
             src="/images/finance-case/cubeanalog.png"
             alt="Our Solution Cube Mobile"
             className="absolute finance-our-solution-cube finance-our-solution-cube-mobile"
@@ -688,12 +708,13 @@ const FinanceCase: React.FC = () => {
               transform: 'translate(-50%, -50%)',
               objectFit: 'contain',
             }}
+            sizes="(max-width: 768px) 70em, 0px"
           />
 
 
 
           {/* Untitled 14 - монетка */}
-          <img
+          <OptimizedImage
             src="/images/finance-case/our-solution-coin-2.png"
             alt="Our Solution coin 2"
             className="absolute finance-our-solution-coin-2"
@@ -704,10 +725,11 @@ const FinanceCase: React.FC = () => {
               height: '14.3%',
               objectFit: 'cover',
             }}
+            sizes="(max-width: 768px) 16vw, 301px"
           />
 
           {/* Group 112 - декоративный элемент (изображение) */}
-          <img
+          <OptimizedImage
             src="/images/finance-case/Group 112.png"
             alt="Our Solution Group 112"
             className="absolute finance-our-solution-group-112"
@@ -718,6 +740,7 @@ const FinanceCase: React.FC = () => {
               height: '33.1%',
               objectFit: 'cover',
             }}
+            sizes="(max-width: 768px) 79vw, 1515px"
           />
 
           {/* Vector 3 (id: 0:59) - декоративный элемент с blur (нужен inline SVG) */}
@@ -768,7 +791,7 @@ const FinanceCase: React.FC = () => {
           }}
         >
           {/* Group 115 1 - фоновое изображение */}
-          <img
+          <OptimizedImage
             src="/images/finance-case/result-group-115.png"
             alt="Result background"
             className="absolute finance-result-bg"
@@ -779,6 +802,7 @@ const FinanceCase: React.FC = () => {
               height: '58.9%',
               objectFit: 'cover',
             }}
+            sizes="100vw"
           />
 
           {/* Vector (1:14) - декоративный элемент */}
@@ -852,7 +876,7 @@ const FinanceCase: React.FC = () => {
               overflow: 'hidden',
             }}
           >
-            <img
+            <OptimizedImage
               src="/images/finance-case/result-image-7.png"
               alt="Result frame 1"
               className="absolute"
@@ -864,6 +888,7 @@ const FinanceCase: React.FC = () => {
                 objectFit: 'cover',
                 borderRadius: '1.6em',
               }}
+              sizes="(max-width: 768px) 89vw, 394px"
             />
           </div>
 
@@ -882,7 +907,7 @@ const FinanceCase: React.FC = () => {
               overflow: 'hidden',
             }}
           >
-            <img
+            <OptimizedImage
               src="/images/finance-case/result-image-8.png"
               alt="Result frame 2"
               className="absolute"
@@ -894,6 +919,7 @@ const FinanceCase: React.FC = () => {
                 objectFit: 'cover',
                 borderRadius: '1.6em',
               }}
+              sizes="(max-width: 768px) 89vw, 394px"
             />
           </div>
 
@@ -913,7 +939,7 @@ const FinanceCase: React.FC = () => {
               zIndex: 2,
             }}
           >
-            <img
+            <OptimizedImage
               src="/images/finance-case/result-image-9-5c62ca.png"
               alt="Result frame 3"
               className="absolute"
@@ -925,6 +951,7 @@ const FinanceCase: React.FC = () => {
                 objectFit: 'cover',
                 borderRadius: '1.6em',
               }}
+              sizes="(max-width: 768px) 89vw, 394px"
             />
           </div>
 
@@ -944,7 +971,7 @@ const FinanceCase: React.FC = () => {
               zIndex: 2,
             }}
           >
-            <img
+            <OptimizedImage
               src="/images/finance-case/result-image-10.png"
               alt="Result frame 4"
               className="absolute"
@@ -956,11 +983,12 @@ const FinanceCase: React.FC = () => {
                 objectFit: 'cover',
                 borderRadius: '1.6em',
               }}
+              sizes="(max-width: 768px) 81vw, 363px"
             />
           </div>
 
           {/* Untitled 16 (1:28) - монетка */}
-          <img
+          <OptimizedImage
             src="/images/finance-case/m22.png"
             alt="Result coin 1"
             className="absolute finance-result-coin-1"
@@ -971,10 +999,11 @@ const FinanceCase: React.FC = () => {
               height: '25.82%',
               objectFit: 'cover',
             }}
+            sizes="(max-width: 768px) 28vw, 533px"
           />
 
           {/* Untitled 18 (1:18) - монетка */}
-          <img
+          <OptimizedImage
             src="/images/finance-case/m3.png"
             alt="Result coin 2"
             className="absolute finance-result-coin-2"
@@ -986,10 +1015,11 @@ const FinanceCase: React.FC = () => {
               objectFit: 'cover',
               zIndex: 1,
             }}
+            sizes="(max-width: 768px) 21vw, 396px"
           />
 
           {/* Untitled 14 (1:17) - монетка */}
-          <img
+          <OptimizedImage
             src="/images/finance-case/m4.png"
             alt="Result coin 3"
             className="absolute finance-result-coin-3"
@@ -1000,10 +1030,11 @@ const FinanceCase: React.FC = () => {
               height: '23.49%',
               objectFit: 'cover',
             }}
+            sizes="(max-width: 768px) 25vw, 485px"
           />
 
           {/* Untitled 17 (1:30) - монетка */}
-          <img
+          <OptimizedImage
             src="/images/finance-case/m11.png"
             alt="Result coin 4"
             className="absolute finance-result-coin-4"
@@ -1014,6 +1045,7 @@ const FinanceCase: React.FC = () => {
               height: '22.41%',
               objectFit: 'cover',
             }}
+            sizes="(max-width: 768px) 24vw, 462px"
           />
 
           {/* Vector (1:29) - декоративный элемент с blur и градиентом */}
@@ -1095,7 +1127,7 @@ const FinanceCase: React.FC = () => {
           />
 
           {/* Adobe Express - file (2) 1 (1:10) */}
-          <img
+          <OptimizedImage
             src="/images/finance-case/end-adobe-express-file-2.png"
             alt="End Adobe Express file"
             className="absolute finance-end-adobe"
@@ -1106,10 +1138,11 @@ const FinanceCase: React.FC = () => {
               height: '80.01%',
               objectFit: 'fill',
             }}
+            sizes="(max-width: 768px) 23vw, 447px"
           />
 
           {/* Untitled 19 (1:5) - монетка */}
-          <img
+          <OptimizedImage
             src="/images/finance-case/m5.png"
             alt="End coin"
             className="absolute finance-end-coin"
@@ -1120,6 +1153,7 @@ const FinanceCase: React.FC = () => {
               height: '52.82%',
               objectFit: 'cover',
             }}
+            sizes="(max-width: 768px) 34vw, 649px"
           />
 
           {/* Текст (1:11) */}

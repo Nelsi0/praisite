@@ -1,4 +1,5 @@
 import React from 'react';
+import OptimizedImage from '../ui/optimized-image';
 
 const ReportPanelCase: React.FC = () => {
   return (
@@ -34,7 +35,7 @@ const ReportPanelCase: React.FC = () => {
           }}
         >
           {/* Фоновое изображение image 31 */}
-          <img
+          <OptimizedImage
             src="/images/report-panel/image 31.png"
             alt="First screen background"
             className="absolute report-panel-first-bg"
@@ -45,6 +46,8 @@ const ReportPanelCase: React.FC = () => {
               height: '100%',
               objectFit: 'cover',
             }}
+            priority={true}
+            sizes="100vw"
           />
 
           {/* Vector декоративный элемент */}
@@ -130,7 +133,7 @@ const ReportPanelCase: React.FC = () => {
           }}
         >
           {/* Фоновое изображение image 20 */}
-          <img
+          <OptimizedImage
             src="/images/report-panel/image-20.png"
             alt="Client task background"
             className="absolute report-panel-client-task-bg-1"
@@ -142,10 +145,11 @@ const ReportPanelCase: React.FC = () => {
               objectFit: 'cover',
               borderRadius: '0 28.5em 0 0',
             }}
+            sizes="100vw"
           />
 
           {/* Фоновое изображение image 19 */}
-          <img
+          <OptimizedImage
             src="/images/report-panel/image-19.png"
             alt="Client task background 2"
             className="absolute report-panel-client-task-bg-2"
@@ -156,10 +160,11 @@ const ReportPanelCase: React.FC = () => {
               height: '53.12%',
               objectFit: 'cover',
             }}
+            sizes="(max-width: 768px) 75vw, 1444px"
           />
 
           {/* Фоновое изображение image 18 */}
-          <img
+          <OptimizedImage
             src="/images/report-panel/image-18.png"
             alt="Client task background 3"
             className="absolute report-panel-client-task-bg-3"
@@ -170,6 +175,7 @@ const ReportPanelCase: React.FC = () => {
               height: '37.69%',
               objectFit: 'cover',
             }}
+            sizes="100vw"
           />
 
           {/* Vector декоративный элемент */}
@@ -223,7 +229,7 @@ const ReportPanelCase: React.FC = () => {
         }}
       >
         {/* Изображение Adobe Express - file (21) 1 */}
-        <img
+        <OptimizedImage
           src="/images/report-panel/adobe-express-file-21-1.png"
           alt="Before us illustration"
           className="absolute report-panel-before-us-image"
@@ -234,6 +240,7 @@ const ReportPanelCase: React.FC = () => {
             height: '50%',
             objectFit: 'cover',
           }}
+          sizes="(max-width: 768px) 50vw, 960px"
         />
 
         {/* Vector декоративный элемент */}
@@ -327,7 +334,7 @@ const ReportPanelCase: React.FC = () => {
           }}
         >
           {/* Изображение Our Solution - десктопная версия */}
-          <img
+          <OptimizedImage
             src="/images/report-panel/our1.png"
             alt="Our solution"
             className="absolute report-panel-our-solution-image report-panel-our-solution-image-desktop"
@@ -338,9 +345,10 @@ const ReportPanelCase: React.FC = () => {
               height: '100%',
               objectFit: 'cover',
             }}
+            sizes="(min-width: 768px) 100vw, 0px"
           />
           {/* Изображение Our Solution - мобильная версия */}
-          <img
+          <OptimizedImage
             src="/images/report-panel/our2.png"
             alt="Our solution mobile"
             className="absolute report-panel-our-solution-image report-panel-our-solution-image-mobile"
@@ -351,6 +359,7 @@ const ReportPanelCase: React.FC = () => {
               height: '100%',
               objectFit: 'cover',
             }}
+            sizes="(max-width: 768px) 100vw, 0px"
           />
         </div>
       </div>
@@ -375,7 +384,7 @@ const ReportPanelCase: React.FC = () => {
           }}
         >
           {/* Фоновое изображение image 30 */}
-          <img
+          <OptimizedImage
             src="/images/report-panel/image-30-4b89b8.png"
             alt="Result background"
             className="absolute report-panel-result-bg"
@@ -386,6 +395,7 @@ const ReportPanelCase: React.FC = () => {
               height: '95.87%',
               objectFit: 'cover',
             }}
+            sizes="96.6vw"
           />
 
           {/* Заголовок текста */}
@@ -409,7 +419,7 @@ const ReportPanelCase: React.FC = () => {
 
           {/* Сетка изображений результатов */}
           {/* image 11 */}
-          <img
+          <OptimizedImage
             src="/images/report-panel/image-11.png"
             alt="Result image 11"
             className="absolute report-panel-result-img-11"
@@ -421,10 +431,11 @@ const ReportPanelCase: React.FC = () => {
               objectFit: 'cover',
               borderRadius: '1.6em',
             }}
+            sizes="(max-width: 768px) 26vw, 503px"
           />
 
           {/* image 12 */}
-          <img
+          <OptimizedImage
             src="/images/report-panel/image-12.png"
             alt="Result image 12"
             className="absolute report-panel-result-img-12"
@@ -436,10 +447,11 @@ const ReportPanelCase: React.FC = () => {
               objectFit: 'cover',
               borderRadius: '1.6em',
             }}
+            sizes="(max-width: 768px) 37vw, 711px"
           />
 
           {/* image 13 */}
-          <img
+          <OptimizedImage
             src="/images/report-panel/image-13.png"
             alt="Result image 13"
             className="absolute report-panel-result-img-13"
@@ -451,10 +463,11 @@ const ReportPanelCase: React.FC = () => {
               objectFit: 'cover',
               borderRadius: '1.6em',
             }}
+            sizes="(max-width: 768px) 27vw, 521px"
           />
 
           {/* image 14 */}
-          <img
+          <OptimizedImage
             src="/images/report-panel/rep14.png"
             alt="Result image 14"
             className="absolute report-panel-result-img-14"
@@ -466,10 +479,11 @@ const ReportPanelCase: React.FC = () => {
               objectFit: 'cover',
               borderRadius: '1.6em',
             }}
+            sizes="(max-width: 768px) 45vw, 857px"
           />
 
           {/* image 15 */}
-          <img
+          <OptimizedImage
             src="/images/report-panel/image-15.png"
             alt="Result image 15"
             className="absolute report-panel-result-img-15"
@@ -481,10 +495,11 @@ const ReportPanelCase: React.FC = () => {
               objectFit: 'cover',
               borderRadius: '1.6em',
             }}
+            sizes="(max-width: 768px) 45vw, 857px"
           />
 
           {/* Adobe Express - file (32) 1 */}
-          <img
+          <OptimizedImage
             src="/images/report-panel/adobe-express-file-32-1-342ace.png"
             alt="Result file 32"
             className="absolute report-panel-result-file-32"
@@ -495,10 +510,11 @@ const ReportPanelCase: React.FC = () => {
               height: '13%',
               objectFit: 'cover',
             }}
+            sizes="(max-width: 768px) 28vw, 531px"
           />
 
           {/* Adobe Express - file (33) 1 */}
-          <img
+          <OptimizedImage
             src="/images/report-panel/adobe-express-file-33-1-14ef97.png"
             alt="Result file 33"
             className="absolute report-panel-result-file-33"
@@ -509,10 +525,11 @@ const ReportPanelCase: React.FC = () => {
               height: '13.35%',
               objectFit: 'cover',
             }}
+            sizes="(max-width: 768px) 22vw, 426px"
           />
 
           {/* Adobe Express - file (35) 1 */}
-          <img
+          <OptimizedImage
             src="/images/report-panel/adobe-express-file-35-1-218efa.png"
             alt="Result file 35"
             className="absolute report-panel-result-file-35"
@@ -524,10 +541,11 @@ const ReportPanelCase: React.FC = () => {
               objectFit: 'cover',
               transform: 'rotate(339deg)',
             }}
+            sizes="(max-width: 768px) 14vw, 269px"
           />
 
           {/* image 26 */}
-          <img
+          <OptimizedImage
             src="/images/report-panel/image-26.png"
             alt="Result image 26"
             className="absolute report-panel-result-img-26"
@@ -538,10 +556,11 @@ const ReportPanelCase: React.FC = () => {
               height: '4.87%',
               objectFit: 'cover',
             }}
+            sizes="96.6vw"
           />
 
           {/* image 27 - десктопная версия */}
-          <img
+          <OptimizedImage
             src="/images/report-panel/image-27.png"
             alt="Result image 27"
             className="absolute report-panel-result-img-27"
@@ -551,10 +570,11 @@ const ReportPanelCase: React.FC = () => {
               width: '29.02%',
               height: '2%',
             }}
+            sizes="(min-width: 768px) 29vw, 0px"
           />
 
           {/* image 28 - десктопная версия */}
-          <img
+          <OptimizedImage
             src="/images/report-panel/image-28.png"
             alt="Result image 28"
             className="absolute report-panel-result-img-28"
@@ -565,11 +585,12 @@ const ReportPanelCase: React.FC = () => {
               height: '1.84%',
               objectFit: 'cover',
             }}
+            sizes="(min-width: 768px) 32vw, 0px"
           />
 
 
           {/* image 29 - десктопная версия */}
-          <img
+          <OptimizedImage
             src="/images/report-panel/image-29.png"
             alt="Result image 29"
             className="absolute report-panel-result-img-29"
@@ -580,6 +601,7 @@ const ReportPanelCase: React.FC = () => {
               height: '1.68%',
               objectFit: 'cover',
             }}
+            sizes="(min-width: 768px) 29vw, 0px"
           />
         </div>
       </div>
