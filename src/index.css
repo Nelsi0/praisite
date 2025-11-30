@@ -423,6 +423,17 @@
     display: block !important;
   }
 
+  /* Скрываем десктопную версию изображения Our Solution на мобилке */
+  .report-panel-our-solution-image-desktop {
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+  }
+
+  .report-panel-our-solution-image-mobile {
+    display: block !important;
+  }
+
   /* Увеличиваем размеры изображений с текстом для читабельности (строки 534, 547, 562) */
   .report-panel-result-img-27 {
     width: 50% !important;
@@ -691,13 +702,17 @@
 }
 
 /* Ширина текста Source material */
-.try-on-pokaz-labels span {
+.try-on-pokaz-labels span,
+.try-on-pokaz-source-material {
   width: 11.3em;
 }
 
 @media (min-width: 768px) {
-  .try-on-pokaz-labels span {
-    width: 10.3em;
+  .try-on-pokaz-labels span,
+  .try-on-pokaz-source-material {
+    width: 11.3em !important;
+    left: 10.87em !important;
+    font-size: 4em !important;
   }
 }
 
@@ -770,10 +785,10 @@
 
 @media (min-width: 768px) {
   .try-on-final-quote-text {
-    left: 4.2em;
-    top: 0em;
-    width: 74.6em;
-    font-size: 2.4em;
+    left: 4.2em !important;
+    top: 0em !important;
+    width: 34.6em !important;
+    font-size: 2.4em !important;
   }
 }
 
@@ -885,5 +900,69 @@
   .try-on-pokaz-bg-desktop {
     display: block;
   }
+}
+
+/* Запрет выделения для всех элементов на страницах кейсов */
+.try-on-main-container,
+.try-on-main-container *,
+.try-on-main-container img {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  -moz-user-select: none !important;
+  -ms-user-select: none !important;
+  -webkit-touch-callout: none !important;
+  -webkit-user-drag: none !important;
+  -khtml-user-drag: none !important;
+  -moz-user-drag: none !important;
+  -o-user-drag: none !important;
+  user-drag: none !important;
+}
+
+.finance-case-container,
+.finance-case-container *,
+.finance-case-container img {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  -moz-user-select: none !important;
+  -ms-user-select: none !important;
+  -webkit-touch-callout: none !important;
+  -webkit-user-drag: none !important;
+  -khtml-user-drag: none !important;
+  -moz-user-drag: none !important;
+  -o-user-drag: none !important;
+  user-drag: none !important;
+}
+
+.report-panel-container-first,
+.report-panel-container-first *,
+.report-panel-container-first ~ *,
+.report-panel-container-first ~ * *,
+.report-panel-container-first ~ * img {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  -moz-user-select: none !important;
+  -ms-user-select: none !important;
+  -webkit-touch-callout: none !important;
+  -webkit-user-drag: none !important;
+  -khtml-user-drag: none !important;
+  -moz-user-drag: none !important;
+  -o-user-drag: none !important;
+  user-drag: none !important;
+}
+
+/* Более специфичный селектор для ReportPanelCase */
+.report-panel-case-container,
+.report-panel-case-container *,
+.report-panel-case-container img {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  -moz-user-select: none !important;
+  -ms-user-select: none !important;
+  -webkit-touch-callout: none !important;
+  -webkit-user-drag: none !important;
+  -khtml-user-drag: none !important;
+  -moz-user-drag: none !important;
+  -o-user-drag: none !important;
+  user-drag: none !important;
 }
 

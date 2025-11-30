@@ -6,7 +6,20 @@ const TryOnCase: React.FC = () => {
   const baseScale = '0.78125vw';
 
   return (
-    <div className="w-full bg-[#BAF269] overflow-hidden try-on-main-container" style={{ fontSize: baseScale, width: '100%' }}>
+    <div 
+      className="w-full bg-[#BAF269] overflow-hidden try-on-main-container" 
+      style={{ 
+        fontSize: baseScale, 
+        width: '100%',
+        userSelect: 'none',
+        WebkitUserSelect: 'none',
+        MozUserSelect: 'none',
+        msUserSelect: 'none',
+        WebkitTouchCallout: 'none',
+      }}
+      onDragStart={(e) => e.preventDefault()}
+      onContextMenu={(e) => e.preventDefault()}
+    >
       
       {/* ========== ПЕРВЫЙ ЭКРАН ========== */}
       {/* Секция first screen: x:0, y:0, width:1280, height:1391 */}
@@ -938,7 +951,7 @@ const TryOnCase: React.FC = () => {
           />
 
           {/* Source material:: x:436, y:0, width:409, height:57 */}
-          <span className="absolute" style={{
+          <span className="absolute try-on-pokaz-source-material" style={{
             left: '10.87em',
             top: '0em',
             height: 'auto',

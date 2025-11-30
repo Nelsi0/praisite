@@ -12,10 +12,11 @@ const FinanceCase: React.FC = () => {
         WebkitUserSelect: 'none',
         MozUserSelect: 'none',
         msUserSelect: 'none',
+        WebkitTouchCallout: 'none',
         pointerEvents: 'auto'
       }}
       onDragStart={(e) => e.preventDefault()}
-      onSelectStart={(e) => e.preventDefault()}
+      onContextMenu={(e) => e.preventDefault()}
     >
       <div 
         className="relative mx-auto finance-case-container"

@@ -4,6 +4,7 @@ import OptimizedImage from '../ui/optimized-image';
 const ReportPanelCase: React.FC = () => {
   return (
     <div 
+      className="report-panel-case-container"
       style={{ 
         fontSize: '0.520833vw', 
         width: '100%',
@@ -11,8 +12,11 @@ const ReportPanelCase: React.FC = () => {
         WebkitUserSelect: 'none',
         MozUserSelect: 'none',
         msUserSelect: 'none',
-        pointerEvents: 'none'
+        WebkitTouchCallout: 'none',
+        pointerEvents: 'auto'
       }}
+      onDragStart={(e) => e.preventDefault()}
+      onContextMenu={(e) => e.preventDefault()}
     >
       <div className="w-full bg-[#F1FFFF] overflow-hidden">
       {/* ========== СЕКЦИЯ 1: First screen ========== */}
