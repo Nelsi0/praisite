@@ -505,6 +505,14 @@
   "booking.validation.company.required": "Компания обязательна",
   "booking.validation.details.required": "Детали обязательны",
 
+  "book.title": "Записаться на консультацию",
+  "book.description": "Оставьте ваш email, и мы свяжемся с вами.",
+  "book.success": "Спасибо! Мы свяжемся с вами в ближайшее время.",
+  "book.successDescription": "Ваша заявка успешно отправлена.",
+  "book.error": "Ошибка отправки",
+  "book.errorDescription": "Не удалось отправить заявку. Попробуйте позже.",
+  "book.submitting": "Отправка...",
+
   "newsletter.title": "Будьте в курсе",
   "newsletter.subtitle": "Получайте инсайты об AI, автоматизации и скорости разработки продуктов. Никакого спама — только полезный контент еженедельно.",
   "newsletter.placeholder": "Введите ваш email",

@@ -1297,8 +1297,8 @@ const NotaryAutomationCase: React.FC = () => {
               <p
                 className="absolute"
                 style={{
-                  left: '31.3em',
-                  top: '3.3em',
+                  left: '16em',
+                  top: '2em',
                   width: '79.6em',
                   height: '2.5em',
                   fontFamily: "'Bai Jamjuree', sans-serif",
@@ -1342,8 +1342,8 @@ const NotaryAutomationCase: React.FC = () => {
               <p
                 className="absolute"
                 style={{
-                  left: '31.3em',
-                  top: '3.3em',
+                  left: '16em',
+                  top: '2em',
                   width: '55.2em',
                   height: '2.5em',
                   fontFamily: "'Bai Jamjuree', sans-serif",
@@ -1387,8 +1387,8 @@ const NotaryAutomationCase: React.FC = () => {
               <p
                 className="absolute"
                 style={{
-                  left: '31.3em',
-                  top: '3.3em',
+                  left: '16em',
+                  top: '2em',
                   width: '68.2em',
                   height: '2.5em',
                   fontFamily: "'Bai Jamjuree', sans-serif",
@@ -1432,8 +1432,8 @@ const NotaryAutomationCase: React.FC = () => {
               <p
                 className="absolute"
                 style={{
-                  left: '31.3em',
-                  top: '3.3em',
+                  left: '16em',
+                  top: '2em',
                   width: '70.9em',
                   height: '2.5em',
                   fontFamily: "'Bai Jamjuree', sans-serif",
@@ -1477,8 +1477,8 @@ const NotaryAutomationCase: React.FC = () => {
               <p
                 className="absolute"
                 style={{
-                  left: '31.3em',
-                  top: '3.3em',
+                  left: '16em',
+                  top: '2em',
                   width: '79.1em',
                   height: '2.5em',
                   fontFamily: "'Bai Jamjuree', sans-serif",
@@ -1522,8 +1522,8 @@ const NotaryAutomationCase: React.FC = () => {
               <p
                 className="absolute"
                 style={{
-                  left: '31.3em',
-                  top: '3.3em',
+                  left: '16em',
+                  top: '2em',
                   width: '66.2em',
                   height: '2.5em',
                   fontFamily: "'Bai Jamjuree', sans-serif",

@@ -4,6 +4,7 @@ import { useLocation, Link } from 'react-router-dom';
 import Navigation from '@/components/Navigation';
 import HreflangLinks from '@/components/seo/HreflangLinks';
 import WaitlistDialog from '@/components/WaitlistDialog';
+import BookDialog from '@/components/BookDialog';
 import { useI18n } from '@/i18n/i18n';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -15,21 +16,21 @@ const Products: React.FC = () => {
   const { t, basePath } = useI18n();
   
   const products = [
-    { key: 'opsCopilot', status: 'live' as const, hasLink: true, linkPath: '/case-studies/sales-ops' },
-    { key: 'dataMeshSync', status: 'beta' as const, hasLink: false },
-    { key: 'runbooksAi', status: 'indev' as const, hasLink: false },
-    { key: 'aiAgents', status: 'indev' as const, hasLink: false },
-    { key: 'mediaGenerators', status: 'indev' as const, hasLink: false },
-    { key: 'contentFactories', status: 'indev' as const, hasLink: false },
-    { key: 'adminPanels', status: 'indev' as const, hasLink: false },
-    { key: 'marketplaces', status: 'indev' as const, hasLink: false },
-    { key: 'aiAdminPanels', status: 'indev' as const, hasLink: false },
-    { key: 'softwareDevelopment', status: 'indev' as const, hasLink: false },
-    { key: 'automations', status: 'indev' as const, hasLink: false },
-    { key: 'n8nAutomations', status: 'indev' as const, hasLink: false },
-    { key: 'softwareAutomations', status: 'indev' as const, hasLink: false },
-    { key: 'telegramBots', status: 'indev' as const, hasLink: false },
-    { key: 'saasProducts', status: 'indev' as const, hasLink: false },
+    { key: 'opsCopilot', status: 'live' as const, hasLink: true, linkPath: '/case-studies/sales-ops', hidden: true },
+    { key: 'dataMeshSync', status: 'beta' as const, hasLink: false, hidden: true },
+    { key: 'runbooksAi', status: 'indev' as const, hasLink: false, hidden: true },
+    { key: 'aiAgents', status: 'live' as const, hasLink: false },
+    { key: 'mediaGenerators', status: 'live' as const, hasLink: false },
+    { key: 'contentFactories', status: 'live' as const, hasLink: false },
+    { key: 'adminPanels', status: 'live' as const, hasLink: false },
+    { key: 'marketplaces', status: 'live' as const, hasLink: false },
+    { key: 'aiAdminPanels', status: 'live' as const, hasLink: false },
+    { key: 'softwareDevelopment', status: 'live' as const, hasLink: false },
+    { key: 'automations', status: 'live' as const, hasLink: false },
+    { key: 'n8nAutomations', status: 'live' as const, hasLink: false },
+    { key: 'softwareAutomations', status: 'live' as const, hasLink: false },
+    { key: 'telegramBots', status: 'live' as const, hasLink: false },
+    { key: 'saasProducts', status: 'live' as const, hasLink: false },
   ];
 
   const getBadgeClassName = (status: 'live' | 'beta' | 'indev') => {
@@ -46,7 +47,8 @@ const Products: React.FC = () => {
     return `status.${status}`;
   };
 
-  const productNames = products.map(p => t(`products.${p.key}.name`));
+  const visibleProducts = products.filter(p => !p.hidden);
+  const productNames = visibleProducts.map(p => t(`products.${p.key}.name`));
   
   return (
     <>
@@ -85,7 +87,7 @@ const Products: React.FC = () => {
       <main id="main-content" className="container mx-auto px-6 py-24 relative">
         <h1 className="text-display-1 mb-6">{t('nav.products')}</h1>
         <div className="grid md:grid-cols-3 gap-6 auto-rows-fr items-stretch">
-          {products.map((product) => (
+          {visibleProducts.map((product) => (
             <article key={product.key} className="rounded-2xl border border-lime/10 p-6 bg-midnight/40 shadow-card card-hover flex flex-col h-full">
               <div className="flex flex-col items-center text-center mb-4 gap-2">
                 <Badge className={`${getBadgeClassName(product.status)} whitespace-nowrap max-w-full truncate leading-none`}>
@@ -104,6 +106,8 @@ const Products: React.FC = () => {
                     {t('cta.open')}
                   </Link>
                 </Button>
+              ) : product.status === 'live' ? (
+                <BookDialog product={t(`products.${product.key}.name`)} size="sm" className="mt-auto w-full sm:w-auto shrink-0" />
               ) : (
                 <WaitlistDialog product={t(`products.${product.key}.name`)} size="sm" className="mt-auto w-full sm:w-auto shrink-0" />
               )}

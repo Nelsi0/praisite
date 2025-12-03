@@ -506,6 +506,14 @@
   "booking.validation.company.required": "Company is required",
   "booking.validation.details.required": "Details are required",
 
+  "book.title": "Book a Consult",
+  "book.description": "Leave your email and we'll contact you.",
+  "book.success": "Thanks! We'll reach out shortly.",
+  "book.successDescription": "Your request has been successfully submitted.",
+  "book.error": "Submission error",
+  "book.errorDescription": "Failed to submit your request. Please try again later.",
+  "book.submitting": "Submitting...",
+
   "newsletter.title": "Stay in the loop",
   "newsletter.subtitle": "Get insights on AI, automation, and product velocity. No spam, just actionable content delivered weekly.",
   "newsletter.placeholder": "Enter your email",
