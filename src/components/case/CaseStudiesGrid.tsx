@@ -76,6 +76,20 @@ const CaseStudiesGrid: React.FC = () => {
       iconBgColor: 'hsl(45 100% 60% / 0.15)',
       description: 'Automated notary system that streamlines document processing, verification, and certification workflows.',
     },
+    {
+      key: 'bannerGenerator',
+      icon: (
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+          <circle cx="8.5" cy="8.5" r="1.5"></circle>
+          <polyline points="21 15 16 10 5 21"></polyline>
+        </svg>
+      ),
+      gradientFrom: 'hsl(280 100% 25%)',
+      gradientTo: 'hsl(340 100% 30%)',
+      iconBgColor: 'hsl(340 100% 60% / 0.15)',
+      description: 'AI-powered tool that generates social media banners automatically based on brand guidelines and content requirements.',
+    },
   ];
 
   const handleCardClick = (caseKey: string) => {
@@ -87,6 +101,8 @@ const CaseStudiesGrid: React.FC = () => {
       navigate(basePath('/case-studies/try-on'));
     } else if (caseKey === 'notaryAutomation') {
       navigate(basePath('/case-studies/notary-automation'));
+    } else if (caseKey === 'bannerGenerator') {
+      navigate(basePath('/case-studies/banner-generator'));
     }
   };
 
@@ -113,13 +129,14 @@ const CaseStudiesGrid: React.FC = () => {
   return (
     <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
       {cases.map((caseData, index) => {
-        const hasLink = caseData.key === 'finance' || caseData.key === 'reportPanel' || caseData.key === 'tryOn' || caseData.key === 'notaryAutomation';
+        const hasLink = caseData.key === 'finance' || caseData.key === 'reportPanel' || caseData.key === 'tryOn' || caseData.key === 'notaryAutomation' || caseData.key === 'bannerGenerator';
         const kpi = t(`cases.${caseData.key}.kpi`);
         const badgeText = kpi || '';
 
         // Add color variation for middle cards to make grid dynamic
         const getColorVariant = (): 'default' | 'purple' | 'cyan' => {
           if (caseData.key === 'reportPanel') return 'purple';
+          if (caseData.key === 'bannerGenerator') return 'purple';
           if (index === 1) return 'cyan';
           return 'default';
         };
@@ -140,7 +157,7 @@ const CaseStudiesGrid: React.FC = () => {
           >
             <AuroraCard
               title={t(`cases.${caseData.key}.title`)}
-              description={caseData.key === 'finance' || caseData.key === 'reportPanel' || caseData.key === 'tryOn' || caseData.key === 'notaryAutomation' 
+              description={caseData.key === 'finance' || caseData.key === 'reportPanel' || caseData.key === 'tryOn' || caseData.key === 'notaryAutomation' || caseData.key === 'bannerGenerator' 
                 ? t(`cases.${caseData.key}.description`) 
                 : caseData.description}
               icon={caseData.icon}

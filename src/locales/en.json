@@ -355,6 +355,10 @@
   "cases.notaryAutomation.subtitle": "Legal Tech",
   "cases.notaryAutomation.kpi": "↑ Automated workflows, faster processing",
   "cases.notaryAutomation.description": "Automated notary system that streamlines document processing, verification, and certification workflows.",
+  "cases.bannerGenerator.title": "BANNER GENERATOR",
+  "cases.bannerGenerator.subtitle": "Marketing",
+  "cases.bannerGenerator.kpi": "↑ Instant generation, saves hours",
+  "cases.bannerGenerator.description": "AI-powered tool that generates social media banners automatically based on brand guidelines and content requirements.",
   "cases.outcome": "Outcome",
   "cases.read": "Read case",
  

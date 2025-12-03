@@ -7,6 +7,7 @@ import FinanceCase from '@/components/case/FinanceCase';
 import ReportPanelCase from '@/components/case/ReportPanelCase';
 import TryOnCase from '@/components/case/TryOnCase';
 import NotaryAutomationCase from '@/components/case/NotaryAutomationCase';
+import BannerGeneratorCase from '@/components/case/BannerGeneratorCase';
 
 const CaseStudy: React.FC = () => {
   const { slug } = useParams();
@@ -30,6 +31,10 @@ const CaseStudy: React.FC = () => {
     
     if (slug === 'notary-automation') {
       return <NotaryAutomationCase />;
+    }
+    
+    if (slug === 'banner-generator') {
+      return <BannerGeneratorCase />;
     }
     
     // Дефолтный контент для других кейсов

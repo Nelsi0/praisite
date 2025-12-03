@@ -354,6 +354,10 @@
   "cases.notaryAutomation.subtitle": "Legal Tech",
   "cases.notaryAutomation.kpi": "↑ Автоматизированные процессы, быстрая обработка",
   "cases.notaryAutomation.description": "Автоматизированная нотариальная система, которая упрощает обработку документов, верификацию и процессы сертификации.",
+  "cases.bannerGenerator.title": "BANNER GENERATOR",
+  "cases.bannerGenerator.subtitle": "Маркетинг",
+  "cases.bannerGenerator.kpi": "↑ Мгновенная генерация, экономит часы",
+  "cases.bannerGenerator.description": "AI-инструмент, который автоматически генерирует баннеры для социальных сетей на основе брендбука и требований к контенту.",
   "cases.outcome": "Результат",
   "cases.read": "Читать кейс",
 
