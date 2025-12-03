@@ -60,6 +60,22 @@ const CaseStudiesGrid: React.FC = () => {
       iconBgColor: 'hsl(280 100% 60% / 0.15)',
       description: 'Web-based platform that automatically fits clothing items onto AI-generated models, generates multiple natural poses, and offers customizable backgrounds to accelerate catalog production and ad campaign launches without expensive photo shoots.',
     },
+    {
+      key: 'notaryAutomation',
+      icon: (
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+          <line x1="16" y1="13" x2="8" y2="13"></line>
+          <line x1="16" y1="17" x2="8" y2="17"></line>
+          <polyline points="10 9 9 9 8 9"></polyline>
+        </svg>
+      ),
+      gradientFrom: 'hsl(210 40% 10%)',
+      gradientTo: 'hsl(45 100% 25%)',
+      iconBgColor: 'hsl(45 100% 60% / 0.15)',
+      description: 'Automated notary system that streamlines document processing, verification, and certification workflows.',
+    },
   ];
 
   const handleCardClick = (caseKey: string) => {
@@ -69,6 +85,8 @@ const CaseStudiesGrid: React.FC = () => {
       navigate(basePath('/case-studies/report-panel'));
     } else if (caseKey === 'tryOn') {
       navigate(basePath('/case-studies/try-on'));
+    } else if (caseKey === 'notaryAutomation') {
+      navigate(basePath('/case-studies/notary-automation'));
     }
   };
 
@@ -95,7 +113,7 @@ const CaseStudiesGrid: React.FC = () => {
   return (
     <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
       {cases.map((caseData, index) => {
-        const hasLink = caseData.key === 'finance' || caseData.key === 'reportPanel' || caseData.key === 'tryOn';
+        const hasLink = caseData.key === 'finance' || caseData.key === 'reportPanel' || caseData.key === 'tryOn' || caseData.key === 'notaryAutomation';
         const kpi = t(`cases.${caseData.key}.kpi`);
         const badgeText = kpi || '';
 
@@ -122,7 +140,7 @@ const CaseStudiesGrid: React.FC = () => {
           >
             <AuroraCard
               title={t(`cases.${caseData.key}.title`)}
-              description={caseData.key === 'finance' || caseData.key === 'reportPanel' || caseData.key === 'tryOn' 
+              description={caseData.key === 'finance' || caseData.key === 'reportPanel' || caseData.key === 'tryOn' || caseData.key === 'notaryAutomation' 
                 ? t(`cases.${caseData.key}.description`) 
                 : caseData.description}
               icon={caseData.icon}

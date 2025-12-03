@@ -14,6 +14,40 @@ const Products: React.FC = () => {
   const canonical = `https://praitech.io${pathname}`;
   const { t, basePath } = useI18n();
   
+  const products = [
+    { key: 'opsCopilot', status: 'live' as const, hasLink: true, linkPath: '/case-studies/sales-ops' },
+    { key: 'dataMeshSync', status: 'beta' as const, hasLink: false },
+    { key: 'runbooksAi', status: 'indev' as const, hasLink: false },
+    { key: 'aiAgents', status: 'indev' as const, hasLink: false },
+    { key: 'mediaGenerators', status: 'indev' as const, hasLink: false },
+    { key: 'contentFactories', status: 'indev' as const, hasLink: false },
+    { key: 'adminPanels', status: 'indev' as const, hasLink: false },
+    { key: 'marketplaces', status: 'indev' as const, hasLink: false },
+    { key: 'aiAdminPanels', status: 'indev' as const, hasLink: false },
+    { key: 'softwareDevelopment', status: 'indev' as const, hasLink: false },
+    { key: 'automations', status: 'indev' as const, hasLink: false },
+    { key: 'n8nAutomations', status: 'indev' as const, hasLink: false },
+    { key: 'softwareAutomations', status: 'indev' as const, hasLink: false },
+    { key: 'telegramBots', status: 'indev' as const, hasLink: false },
+    { key: 'saasProducts', status: 'indev' as const, hasLink: false },
+  ];
+
+  const getBadgeClassName = (status: 'live' | 'beta' | 'indev') => {
+    if (status === 'live') {
+      return 'border-transparent bg-primary text-primary-foreground';
+    }
+    if (status === 'beta') {
+      return 'border-transparent bg-royal text-white';
+    }
+    return 'border-transparent bg-muted text-foreground/80';
+  };
+
+  const getStatusKey = (status: 'live' | 'beta' | 'indev') => {
+    return `status.${status}`;
+  };
+
+  const productNames = products.map(p => t(`products.${p.key}.name`));
+  
   return (
     <>
       <Helmet>
@@ -33,11 +67,16 @@ const Products: React.FC = () => {
           {JSON.stringify({
             "@context": "https://schema.org",
             "@type": "ItemList",
-            itemListElement: [
-              { "@type": "ListItem", position: 1, item: { "@type": "SoftwareApplication", name: "Ops Copilot", applicationCategory: "BusinessApplication", operatingSystem: "Web", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } } },
-              { "@type": "ListItem", position: 2, item: { "@type": "SoftwareApplication", name: "Data Mesh Sync", applicationCategory: "BusinessApplication", operatingSystem: "Web" } },
-              { "@type": "ListItem", position: 3, item: { "@type": "SoftwareApplication", name: "Runbooks AI", applicationCategory: "BusinessApplication", operatingSystem: "Web" } }
-            ]
+            itemListElement: productNames.map((name, index) => ({
+              "@type": "ListItem",
+              position: index + 1,
+              item: {
+                "@type": "SoftwareApplication",
+                name: name,
+                applicationCategory: "BusinessApplication",
+                operatingSystem: "Web"
+              }
+            }))
           })}
         </script>
       </Helmet>
@@ -46,54 +85,30 @@ const Products: React.FC = () => {
       <main id="main-content" className="container mx-auto px-6 py-24 relative">
         <h1 className="text-display-1 mb-6">{t('nav.products')}</h1>
         <div className="grid md:grid-cols-3 gap-6 auto-rows-fr items-stretch">
-          <article className="rounded-2xl border border-lime/10 p-6 bg-midnight/40 shadow-card card-hover flex flex-col h-full">
-            <div className="flex flex-col items-center text-center mb-4 gap-2">
-              <Badge className="border-transparent bg-primary text-primary-foreground whitespace-nowrap max-w-full truncate leading-none">
-                {t('status.live')}
-              </Badge>
-              <h3 className="text-display-3 break-words hyphens-auto">{t('products.opsCopilot.name')}</h3>
-            </div>
-            <ul className="text-slate text-sm space-y-2 mb-6 list-disc list-inside">
-              <li>{t('products.opsCopilot.features.0')}</li>
-              <li>{t('products.opsCopilot.features.1')}</li>
-              <li>{t('products.opsCopilot.features.2')}</li>
-            </ul>
-            <Button asChild variant="primary" size="sm" className="mt-auto w-full sm:w-auto shrink-0">
-              <Link to={basePath('/case-studies/sales-ops')} aria-label={`${t('cta.open')} ${t('products.opsCopilot.name')}`}>
-                {t('cta.open')}
-              </Link>
-            </Button>
-          </article>
-
-          <article className="rounded-2xl border border-lime/10 p-6 bg-midnight/40 shadow-card card-hover flex flex-col h-full">
-            <div className="flex flex-col items-center text-center mb-4 gap-2">
-              <Badge className="border-transparent bg-royal text-white whitespace-nowrap max-w-full truncate leading-none">
-                {t('status.beta')}
-              </Badge>
-              <h3 className="text-display-3 break-words hyphens-auto">{t('products.dataMeshSync.name')}</h3>
-            </div>
-            <ul className="text-slate text-sm space-y-2 mb-6 list-disc list-inside">
-              <li>{t('products.dataMeshSync.features.0')}</li>
-              <li>{t('products.dataMeshSync.features.1')}</li>
-              <li>{t('products.dataMeshSync.features.2')}</li>
-            </ul>
-            <WaitlistDialog product={t('products.dataMeshSync.name')} size="sm" className="mt-auto w-full sm:w-auto shrink-0" />
-          </article>
-
-          <article className="rounded-2xl border border-lime/10 p-6 bg-midnight/40 shadow-card card-hover flex flex-col h-full">
-            <div className="flex flex-col items-center text-center mb-4 gap-2">
-              <Badge className="border-transparent bg-muted text-foreground/80 whitespace-nowrap max-w-full truncate leading-none">
-                {t('status.indev')}
-              </Badge>
-              <h3 className="text-display-3 break-words hyphens-auto">{t('products.runbooksAi.name')}</h3>
-            </div>
-            <ul className="text-slate text-sm space-y-2 mb-6 list-disc list-inside">
-              <li>{t('products.runbooksAi.features.0')}</li>
-              <li>{t('products.runbooksAi.features.1')}</li>
-              <li>{t('products.runbooksAi.features.2')}</li>
-            </ul>
-            <WaitlistDialog product={t('products.runbooksAi.name')} size="sm" className="mt-auto w-full sm:w-auto shrink-0" />
-          </article>
+          {products.map((product) => (
+            <article key={product.key} className="rounded-2xl border border-lime/10 p-6 bg-midnight/40 shadow-card card-hover flex flex-col h-full">
+              <div className="flex flex-col items-center text-center mb-4 gap-2">
+                <Badge className={`${getBadgeClassName(product.status)} whitespace-nowrap max-w-full truncate leading-none`}>
+                  {t(getStatusKey(product.status))}
+                </Badge>
+                <h3 className="text-display-3 break-words hyphens-auto">{t(`products.${product.key}.name`)}</h3>
+              </div>
+              <ul className="text-slate text-sm space-y-2 mb-6 list-disc list-inside">
+                <li>{t(`products.${product.key}.features.0`)}</li>
+                <li>{t(`products.${product.key}.features.1`)}</li>
+                <li>{t(`products.${product.key}.features.2`)}</li>
+              </ul>
+              {product.hasLink && product.linkPath ? (
+                <Button asChild variant="primary" size="sm" className="mt-auto w-full sm:w-auto shrink-0">
+                  <Link to={basePath(product.linkPath)} aria-label={`${t('cta.open')} ${t(`products.${product.key}.name`)}`}>
+                    {t('cta.open')}
+                  </Link>
+                </Button>
+              ) : (
+                <WaitlistDialog product={t(`products.${product.key}.name`)} size="sm" className="mt-auto w-full sm:w-auto shrink-0" />
+              )}
+            </article>
+          ))}
         </div>
       </main>
     </>

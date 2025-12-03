@@ -6,6 +6,7 @@ import { useI18n } from '@/i18n/i18n';
 import FinanceCase from '@/components/case/FinanceCase';
 import ReportPanelCase from '@/components/case/ReportPanelCase';
 import TryOnCase from '@/components/case/TryOnCase';
+import NotaryAutomationCase from '@/components/case/NotaryAutomationCase';
 
 const CaseStudy: React.FC = () => {
   const { slug } = useParams();
@@ -25,6 +26,10 @@ const CaseStudy: React.FC = () => {
     
     if (slug === 'try-on') {
       return <TryOnCase />;
+    }
+    
+    if (slug === 'notary-automation') {
+      return <NotaryAutomationCase />;
     }
     
     // Дефолтный контент для других кейсов
