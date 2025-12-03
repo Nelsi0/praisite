@@ -50,7 +50,7 @@ const NotaryAutomationCase: React.FC = () => {
 
           {/* Vector декоративный элемент */}
           <img
-            src="/images/notary-automation/vector.svg"
+            src="/images/notary-automation/Vector (1).png"
             alt="Decorative vector"
             className="absolute"
             style={{
@@ -948,19 +948,25 @@ const NotaryAutomationCase: React.FC = () => {
             }}
             sizes="100vw"
           />
-          <OptimizedImage
-            src="/images/notary-automation/subtract-3.svg"
-            alt="Background shape 2"
+          <svg
             className="absolute"
             style={{
               left: '0',
-              top: '200.161em',
+              top: '137.161em',
               width: '128em',
               height: '36.253em',
-              objectFit: 'cover',
             }}
-            sizes="100vw"
-          />
+            width="1280"
+            height="174"
+            viewBox="0 0 1280 174"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M1280 0.999023C1273.7 1.169 1267.77 2.5785 1262.11 6.02539C1248.62 14.2536 1236.57 34.184 1225.12 77.1494C1224 81.3534 1222.58 89.0721 1220.49 98.4512C1218.41 107.806 1215.7 118.762 1212.01 129.348C1208.33 139.929 1203.67 150.168 1197.7 158.078C1191.73 165.989 1184.41 171.614 1175.42 172.86C1166.42 174.107 1155.67 169.808 1143.17 162.95C1136.91 159.513 1130.18 155.413 1122.97 151.007C1115.76 146.598 1108.07 141.881 1099.88 137.197C1067.15 118.462 1026.53 100.311 977.223 104.904L977.224 104.905C959.63 106.594 942.131 112.12 924.578 117.781C907.045 123.436 889.454 129.227 871.754 131.387C854.045 133.548 836.248 132.074 818.444 129.282C800.673 126.496 782.781 122.375 765.041 119.254C729.492 113 694.044 110.655 658.651 110.489C623.279 110.323 587.86 112.337 552.245 106.747C534.441 103.953 516.571 99.2559 498.778 95.2588C480.969 91.2579 463.215 87.9524 445.567 87.9092C410.259 87.8229 375.303 100.786 340.197 112.686C305.127 124.572 269.942 135.379 234.397 134.158C216.624 133.547 198.778 129.931 180.949 125.713C163.106 121.491 145.297 116.673 127.528 113.629C92.0142 107.545 56.6975 108.563 21.5791 116.603C14.3788 118.251 7.18657 120.195 0 122.374V121.329C7.11123 119.18 14.2296 117.26 21.3564 115.628C56.6025 107.559 92.0516 106.536 127.696 112.643C145.506 115.694 163.378 120.528 181.179 124.739C198.995 128.955 216.761 132.552 234.431 133.159C269.771 134.374 304.798 123.629 339.877 111.739C374.92 99.8615 410.057 86.8223 445.57 86.9092C463.333 86.9527 481.175 90.2791 498.998 94.2832C516.838 98.2911 534.64 102.972 552.4 105.76C587.916 111.334 623.202 109.323 658.656 109.49C694.089 109.657 729.595 112.002 765.214 118.269C783.057 121.408 800.806 125.504 818.6 128.294C836.361 131.079 854.055 132.538 871.633 130.394C889.22 128.248 906.714 122.492 924.271 116.829C941.809 111.173 959.409 105.611 977.128 103.91L977.129 103.909C1026.75 99.2867 1067.58 117.56 1100.38 136.329C1108.58 141.021 1116.28 145.748 1123.49 150.154C1130.7 154.563 1137.42 158.65 1143.66 162.074C1156.17 168.94 1166.64 173.066 1175.28 171.87C1183.92 170.673 1191.02 165.265 1196.9 157.476C1202.78 149.685 1207.4 139.555 1211.06 129.019C1214.73 118.486 1217.44 107.574 1219.52 98.2344C1221.59 88.9202 1223.03 81.1165 1224.16 76.8906C1235.61 33.9188 1247.73 13.6236 1261.59 5.17188C1267.43 1.61437 1273.55 0.171711 1280 0V0.999023Z"
+              fill="#B8F65B"
+            />
+          </svg>
           <OptimizedImage
             src="/images/notary-automation/subtract-1.svg"
             alt="Background shape 3"
@@ -992,9 +998,9 @@ const NotaryAutomationCase: React.FC = () => {
           <p
             className="absolute"
             style={{
-              left: '8em',
-              top: '38.45em',
-              width: '112em',
+              left: '4em',
+              top: '191.45em',
+              width: '58em',
               height: '5em',
               fontFamily: "'Bai Jamjuree', sans-serif",
               fontWeight: 400,
@@ -1299,8 +1305,8 @@ const NotaryAutomationCase: React.FC = () => {
                 style={{
                   left: '16em',
                   top: '2em',
-                  width: '79.6em',
-                  height: '2.5em',
+                  width: 'auto',
+                  height: 'auto',
                   fontFamily: "'Bai Jamjuree', sans-serif",
                   fontWeight: 400,
                   fontSize: '2em',
@@ -1308,7 +1314,7 @@ const NotaryAutomationCase: React.FC = () => {
                   color: '#F1FFFF',
                 }}
               >
-                Total transparency: every payment, case, and document is connected and easy to find
+                <span style={{ color: '#B8F65B' }}>Total transparency:</span> every payment, case, and document is connected and easy to find
               </p>
             </div>
 
@@ -1344,8 +1350,8 @@ const NotaryAutomationCase: React.FC = () => {
                 style={{
                   left: '16em',
                   top: '2em',
-                  width: '55.2em',
-                  height: '2.5em',
+                  width: 'auto',
+                  height: 'auto',
                   fontFamily: "'Bai Jamjuree', sans-serif",
                   fontWeight: 400,
                   fontSize: '2em',
@@ -1353,7 +1359,7 @@ const NotaryAutomationCase: React.FC = () => {
                   color: '#F1FFFF',
                 }}
               >
-                Faster operations: routine search tasks reduced to seconds
+                <span style={{ color: '#B8F65B' }}>Faster operations:</span> routine search tasks reduced to seconds
               </p>
             </div>
 
@@ -1389,8 +1395,8 @@ const NotaryAutomationCase: React.FC = () => {
                 style={{
                   left: '16em',
                   top: '2em',
-                  width: '68.2em',
-                  height: '2.5em',
+                  width: 'auto',
+                  height: 'auto',
                   fontFamily: "'Bai Jamjuree', sans-serif",
                   fontWeight: 400,
                   fontSize: '2em',
@@ -1398,7 +1404,7 @@ const NotaryAutomationCase: React.FC = () => {
                   color: '#F1FFFF',
                 }}
               >
-                Financial clarity: full revenue and payment tracking without manual effort
+                <span style={{ color: '#B8F65B' }}>Financial clarity:</span> full revenue and payment tracking without manual effort
               </p>
             </div>
 
@@ -1434,8 +1440,8 @@ const NotaryAutomationCase: React.FC = () => {
                 style={{
                   left: '16em',
                   top: '2em',
-                  width: '70.9em',
-                  height: '2.5em',
+                  width: 'auto',
+                  height: 'auto',
                   fontFamily: "'Bai Jamjuree', sans-serif",
                   fontWeight: 400,
                   fontSize: '2em',
@@ -1443,7 +1449,7 @@ const NotaryAutomationCase: React.FC = () => {
                   color: '#F1FFFF',
                 }}
               >
-                Smart analytics: daily visibility into performance, efficiency, and bottlenecks
+                <span style={{ color: '#B8F65B' }}>Smart analytics:</span> daily visibility into performance, efficiency, and bottlenecks
               </p>
             </div>
 
@@ -1479,8 +1485,8 @@ const NotaryAutomationCase: React.FC = () => {
                 style={{
                   left: '16em',
                   top: '2em',
-                  width: '79.1em',
-                  height: '2.5em',
+                  width: 'auto',
+                  height: 'auto',
                   fontFamily: "'Bai Jamjuree', sans-serif",
                   fontWeight: 400,
                   fontSize: '2em',
@@ -1488,7 +1494,7 @@ const NotaryAutomationCase: React.FC = () => {
                   color: '#F1FFFF',
                 }}
               >
-                Unified workspace: communication, documents, and payments now live in one system
+                <span style={{ color: '#B8F65B' }}>Unified workspace:</span> communication, documents, and payments now live in one system
               </p>
             </div>
 
@@ -1524,8 +1530,8 @@ const NotaryAutomationCase: React.FC = () => {
                 style={{
                   left: '16em',
                   top: '2em',
-                  width: '66.2em',
-                  height: '2.5em',
+                  width: 'auto',
+                  height: 'auto',
                   fontFamily: "'Bai Jamjuree', sans-serif",
                   fontWeight: 400,
                   fontSize: '2em',
@@ -1533,7 +1539,7 @@ const NotaryAutomationCase: React.FC = () => {
                   color: '#F1FFFF',
                 }}
               >
-                Scalability: the notary can grow operations without increasing workload
+                <span style={{ color: '#B8F65B' }}>Scalability:</span> the notary can grow operations without increasing workload
               </p>
             </div>
           </div>
@@ -1554,51 +1560,6 @@ const NotaryAutomationCase: React.FC = () => {
           />
         </div>
 
-        {/* Мобильная адаптация */}
-        <style>{`
-          @media (max-width: 1024px) {
-            .notary-case-root {
-              font-size: 2.5vw !important;
-              height: auto !important;
-            }
-            
-            .notary-section-1,
-            .notary-section-2,
-            .notary-section-3,
-            .notary-section-4 {
-              aspect-ratio: auto !important;
-              height: auto !important;
-              max-width: 100% !important;
-              display: flex !important;
-              flex-direction: column !important;
-              gap: 4em !important;
-              padding: 4em 2em !important;
-              margin-top: 0 !important;
-            }
-            
-            .notary-section-1 > *,
-            .notary-section-2 > *,
-            .notary-section-3 > *,
-            .notary-section-4 > *,
-            .notary-case-inner {
-              position: relative !important;
-              left: auto !important;
-              top: auto !important;
-              right: auto !important;
-              bottom: auto !important;
-              width: 100% !important;
-              height: auto !important;
-              transform: none !important;
-              margin: 0 !important;
-              text-align: center;
-            }
-            
-            img {
-              width: 100% !important;
-              object-fit: contain !important;
-            }
-          }
-        `}</style>
       </div>
     </main>
   );
