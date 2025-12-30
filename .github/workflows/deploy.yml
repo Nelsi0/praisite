@@ -1,25 +1,16 @@
-name: Deploy to GitHub Pages
+name: Deploy to Production
 
 on:
   push:
     branches:
       - main
-  workflow_dispatch:
-
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: "pages"
-  cancel-in-progress: false
 
 jobs:
-  build:
+  deploy:
     runs-on: ubuntu-latest
+    
     steps:
-      - name: Checkout
+      - name: Checkout code
         uses: actions/checkout@v4
       
       - name: Setup Node.js
@@ -31,28 +22,50 @@ jobs:
       - name: Install dependencies
         run: npm ci
       
-      - name: Build
+      - name: Build project
         run: npm run build
         env:
           VITE_SUPABASE_PROJECT_ID: ${{ secrets.VITE_SUPABASE_PROJECT_ID }}
           VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
       
-      - name: Setup Pages
-        uses: actions/configure-pages@v4
-      
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+      - name: Clean deployment directory
+        uses: appleboy/ssh-action@master
         with:
-          path: './dist'
-
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    needs: build
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+          host: ${{ secrets.HOST_IP }}
+          username: ${{ secrets.HOST_USER }}
+          key: ${{ secrets.HOST_SSH_KEY }}
+          port: 22
+          script: |
+            rm -rf /var/lib/docker/volumes/caddy_data/_data/html/*
+            rm -rf /var/lib/docker/volumes/caddy_data/_data/html/.[^.]*
+            mkdir -p /tmp/lovable-uploads-backup
+            if [ -d "/var/lib/docker/volumes/caddy_data/_data/html/lovable-uploads" ]; then
+              cp -r /var/lib/docker/volumes/caddy_data/_data/html/lovable-uploads /tmp/lovable-uploads-backup/
+            fi
+      
+      - name: Deploy to server
+        uses: appleboy/scp-action@master
+        with:
+          host: ${{ secrets.HOST_IP }}
+          username: ${{ secrets.HOST_USER }}
+          key: ${{ secrets.HOST_SSH_KEY }}
+          port: 22
+          source: "dist/*"
+          target: "/var/lib/docker/volumes/caddy_data/_data/html"
+          strip_components: 1
+      
+      - name: Restore lovable-uploads and set permissions
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.HOST_IP }}
+          username: ${{ secrets.HOST_USER }}
+          key: ${{ secrets.HOST_SSH_KEY }}
+          port: 22
+          script: |
+            if [ -d "/tmp/lovable-uploads-backup/lovable-uploads" ]; then
+              cp -r /tmp/lovable-uploads-backup/lovable-uploads /var/lib/docker/volumes/caddy_data/_data/html/
+            fi
+            chown -R root:root /var/lib/docker/volumes/caddy_data/_data/html
+            chmod -R 755 /var/lib/docker/volumes/caddy_data/_data/html
+            echo "Deployment completed successfully"
