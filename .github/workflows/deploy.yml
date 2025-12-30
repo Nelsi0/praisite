@@ -37,12 +37,18 @@ jobs:
           key: ${{ secrets.HOST_SSH_KEY }}
           port: 22
           script: |
-            rm -rf /var/lib/docker/volumes/caddy_data/_data/html/*
-            rm -rf /var/lib/docker/volumes/caddy_data/_data/html/.[^.]*
+            TARGET_DIR="/var/www/prai-tech"
+
+            # Backup uploads (if present)
             mkdir -p /tmp/lovable-uploads-backup
-            if [ -d "/var/lib/docker/volumes/caddy_data/_data/html/lovable-uploads" ]; then
-              cp -r /var/lib/docker/volumes/caddy_data/_data/html/lovable-uploads /tmp/lovable-uploads-backup/
+            if [ -d "${TARGET_DIR}/lovable-uploads" ]; then
+              rm -rf /tmp/lovable-uploads-backup/lovable-uploads
+              cp -r "${TARGET_DIR}/lovable-uploads" /tmp/lovable-uploads-backup/
             fi
+
+            # Clean target directory, but keep .well-known (commonly used for SSL challenges)
+            mkdir -p "${TARGET_DIR}"
+            find "${TARGET_DIR}" -mindepth 1 -maxdepth 1 ! -name ".well-known" -exec rm -rf {} +
       
       - name: Deploy to server
         uses: appleboy/scp-action@master
@@ -52,7 +58,7 @@ jobs:
           key: ${{ secrets.HOST_SSH_KEY }}
           port: 22
           source: "dist/*"
-          target: "/var/lib/docker/volumes/caddy_data/_data/html"
+          target: "/var/www/prai-tech"
           strip_components: 1
       
       - name: Restore lovable-uploads and set permissions
@@ -64,8 +70,8 @@ jobs:
           port: 22
           script: |
             if [ -d "/tmp/lovable-uploads-backup/lovable-uploads" ]; then
-              cp -r /tmp/lovable-uploads-backup/lovable-uploads /var/lib/docker/volumes/caddy_data/_data/html/
+              cp -r /tmp/lovable-uploads-backup/lovable-uploads /var/www/prai-tech/
             fi
-            chown -R root:root /var/lib/docker/volumes/caddy_data/_data/html
-            chmod -R 755 /var/lib/docker/volumes/caddy_data/_data/html
+            chown -R root:root /var/www/prai-tech
+            chmod -R 755 /var/www/prai-tech
             echo "Deployment completed successfully"
