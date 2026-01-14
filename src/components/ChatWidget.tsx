@@ -5,6 +5,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useI18n } from '@/i18n/i18n';
 import { Drawer, DrawerContent, DrawerHeader, DrawerTitle, DrawerDescription } from '@/components/ui/drawer';
 import { useIsMobile } from '@/hooks/use-mobile';
+import { generateId } from '@/lib/utils';
 
 const XIcon = () => (
   <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -68,7 +69,7 @@ const ChatWidget: React.FC<ChatWidgetProps> = ({ open, onClose, onFullyClose }) 
     const text = input.trim();
     if (!text) return;
 
-    const userMsg: ChatMessage = { id: crypto.randomUUID(), role: 'user', content: text };
+    const userMsg: ChatMessage = { id: generateId(), role: 'user', content: text };
     setMessages((prev) => [...prev, userMsg]);
     setInput('');
     setLoading(true);
@@ -82,12 +83,13 @@ const ChatWidget: React.FC<ChatWidgetProps> = ({ open, onClose, onFullyClose }) 
       if (error) throw error;
 
       const reply = (data as any)?.generatedText || '...';
-      const assistantMsg: ChatMessage = { id: crypto.randomUUID(), role: 'assistant', content: String(reply) };
+      const assistantMsg: ChatMessage = { id: generateId(), role: 'assistant', content: String(reply) };
+      
       setMessages((prev) => [...prev, assistantMsg]);
     } catch (err: any) {
       // Graceful fallback when function is not available yet
       const assistantMsg: ChatMessage = {
-        id: crypto.randomUUID(),
+        id: generateId(),
         role: 'assistant',
         content: t('chat.unavailable.inline'),
       };

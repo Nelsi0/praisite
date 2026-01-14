@@ -43,7 +43,7 @@ const Index = () => {
             "@type": "Organization",
             name: "PRAI Tech",
             url: "https://praitech.io",
-            logo: "https://praitech.io/favicon.ico",
+            logo: "https://praitech.io/images/logo/logo.png",
             sameAs: [
               "https://twitter.com/",
               "https://www.linkedin.com/",

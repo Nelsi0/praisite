@@ -5,6 +5,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useI18n } from '@/i18n/i18n';
 import { Drawer, DrawerContent, DrawerHeader, DrawerTitle, DrawerDescription } from '@/components/ui/drawer';
 import { useIsMobile } from '@/hooks/use-mobile';
+import { generateId } from '@/lib/utils';
 
 const XIcon = () => (
   <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -38,7 +39,7 @@ const SESSION_KEY = 'tg_chat_session_public_id';
 function ensureSessionId() {
   let id = localStorage.getItem(SESSION_KEY);
   if (!id) {
-    id = crypto.randomUUID();
+    id = generateId();
     localStorage.setItem(SESSION_KEY, id);
   }
   return id;
@@ -174,13 +175,13 @@ const TelegramChatWidget: React.FC<TelegramChatWidgetProps> = ({ open, onClose, 
     const text = input.trim();
     if (!text) return;
 
-    const userMsg: ChatMessage = { id: crypto.randomUUID(), role: 'user', content: text };
+    const userMsg: ChatMessage = { id: generateId(), role: 'user', content: text };
     setMessages((prev) => [...prev, userMsg]);
 
     // Auto notice: show once per page load (first user message of the visit)
     try {
       if (!noticeShownThisMountRef.current) {
-        const id = crypto.randomUUID();
+        const id = generateId();
         setAutoNoticeId(id);
         autoNoticeRef.current = id;
         setMessages((prev) => [
@@ -207,7 +208,7 @@ const TelegramChatWidget: React.FC<TelegramChatWidgetProps> = ({ open, onClose, 
       });
     } catch (err: any) {
       const assistantMsg: ChatMessage = {
-        id: crypto.randomUUID(),
+        id: generateId(),
         role: 'assistant',
         content: t('chat.n8nUnavailable.inline'),
       };
