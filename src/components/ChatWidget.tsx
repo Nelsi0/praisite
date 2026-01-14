@@ -82,7 +82,7 @@ const ChatWidget: React.FC<ChatWidgetProps> = ({ open, onClose, onFullyClose }) 
 
       if (error) throw error;
 
-      const reply = (data as any)?.generatedText || '...';
+      const reply = (data as any)?.generatedText || '...'; //gfd
       const assistantMsg: ChatMessage = { id: generateId(), role: 'assistant', content: String(reply) };
       
       setMessages((prev) => [...prev, assistantMsg]);
