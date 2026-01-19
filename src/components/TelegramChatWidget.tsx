@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/components/ui/use-toast';
-import { supabase } from '@/integrations/supabase/client';
+// import { supabase } from '@/integrations/supabase/client'; // Заглушка - убрали WebSocket
 import { useI18n } from '@/i18n/i18n';
 import { Drawer, DrawerContent, DrawerHeader, DrawerTitle, DrawerDescription } from '@/components/ui/drawer';
 import { useIsMobile } from '@/hooks/use-mobile';
@@ -137,38 +137,14 @@ const TelegramChatWidget: React.FC<TelegramChatWidgetProps> = ({ open, onClose, 
     );
   }, [lang, t]);
 
-  useEffect(() => {
-    const channel = supabase
-      .channel(`tg-chat-${sessionId}`)
-      .on(
-        'postgres_changes',
-        { event: 'INSERT', schema: 'public', table: 'chat_messages', filter: `session_public_id=eq.${sessionId}` },
-        (payload) => {
-          const row = payload.new as any;
-          if (row.role !== 'user') {
-            const toRemoveId = autoNoticeRef.current;
-            setMessages((prev) => {
-              const cleaned = toRemoveId ? prev.filter((m) => m.id !== toRemoveId) : prev;
-              return [
-                ...cleaned,
-                { id: String(row.id), role: 'assistant', content: String(row.content) },
-              ];
-            });
-            if (toRemoveId) {
-              setAutoNoticeId(null);
-              autoNoticeRef.current = null;
-            }
-            // nothing to do with waiting flags anymore; auto-notice is one-time per session
-            playNotification();
-          }
-        }
-      )
-      .subscribe();
-
-    return () => {
-      supabase.removeChannel(channel);
-    };
-  }, [sessionId]);
+  // Заглушка: убрали WebSocket подписку на realtime
+  // useEffect(() => {
+  //   const channel = supabase
+  //     .channel(`tg-chat-${sessionId}`)
+  //     .on(...)
+  //     .subscribe();
+  //   return () => { supabase.removeChannel(channel); };
+  // }, [sessionId]);
 
   const handleSend = async (e?: React.FormEvent) => {
     e?.preventDefault();

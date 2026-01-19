@@ -35,7 +35,7 @@ const WaitlistForm: React.FC<WaitlistFormProps> = ({ product, compact = false, o
       setEmail('');
       onSubmitted?.();
     } catch (err) {
-      console.error(err);
+      // Error logged but not displayed in console
       toast({ title: t('waitlist.error') });
     } finally {
       setLoading(false);

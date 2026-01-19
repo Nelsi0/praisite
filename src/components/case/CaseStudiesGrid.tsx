@@ -12,6 +12,22 @@ interface CaseStudy {
   description: string;
 }
 
+// Mapping case keys to English uppercase titles
+const getCaseTitle = (key: string): string => {
+  const titles: Record<string, string> = {
+    finance: 'FINANCE',
+    reportPanel: 'REPORT PANEL',
+    tryOn: 'TRY ON',
+    notaryAutomation: 'NOTARY AUTOMATION',
+    bannerGenerator: 'BANNER GENERATOR',
+    automatisationN: 'NOTARY AUTOMATION 2',
+    telegramAssistant: 'TELEGRAM ASSISTANT',
+    adsCreator: 'ADS CREATOR',
+    informationCollector: 'INFORMATION COLLECTOR',
+  };
+  return titles[key] || key.toUpperCase();
+};
+
 const CaseStudiesGrid: React.FC = () => {
   const { t, basePath } = useI18n();
   const navigate = useNavigate();
@@ -90,6 +106,92 @@ const CaseStudiesGrid: React.FC = () => {
       iconBgColor: 'hsl(340 100% 60% / 0.15)',
       description: 'AI-powered tool that generates social media banners automatically based on brand guidelines and content requirements.',
     },
+    {
+      key: 'automatisationN',
+      icon: (
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+          <path d="M7 9h10M7 12h7M7 15h4"></path>
+        </svg>
+      ),
+      gradientFrom: 'hsl(210 40% 10%)',
+      gradientTo: 'hsl(200 100% 30%)',
+      iconBgColor: 'hsl(200 100% 60% / 0.15)',
+      description: 'Notary workflow automation platform: cases, documents, payments, analytics, and communication in one system.',
+    },
+    {
+      key: 'telegramAssistant',
+      icon: (
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 7 7v.5z"></path>
+          <polyline points="9.5 12 11.5 14 15 10.5"></polyline>
+        </svg>
+      ),
+      gradientFrom: 'hsl(210 40% 10%)',
+      gradientTo: 'hsl(200 100% 40%)',
+      iconBgColor: 'hsl(200 100% 60% / 0.15)',
+      description:
+        'Telegram-based AI assistant that automates daily tasks like expense tracking, scheduling, and replies.',
+    },
+    {
+      key: 'adsCreator',
+      icon: (
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+          <path d="M8 16V8"></path>
+          <path d="M16 16V8"></path>
+          <path d="M8 12h8"></path>
+        </svg>
+      ),
+      gradientFrom: 'hsl(210 40% 10%)',
+      gradientTo: 'hsl(235 100% 20%)',
+      iconBgColor: 'hsl(235 100% 57% / 0.15)',
+      description: '',
+    },
+    {
+      key: 'informationCollector',
+      icon: (
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="16" x2="12" y2="12"></line>
+          <line x1="12" y1="8" x2="12.01" y2="8"></line>
+        </svg>
+      ),
+      gradientFrom: 'hsl(210 40% 10%)',
+      gradientTo: 'hsl(180 100% 25%)',
+      iconBgColor: 'hsl(180 100% 60% / 0.15)',
+      description: '',
+    },
   ];
 
   const handleCardClick = (caseKey: string) => {
@@ -103,6 +205,14 @@ const CaseStudiesGrid: React.FC = () => {
       navigate(basePath('/case-studies/notary-automation'));
     } else if (caseKey === 'bannerGenerator') {
       navigate(basePath('/case-studies/banner-generator'));
+    } else if (caseKey === 'automatisationN') {
+      navigate(basePath('/case-studies/automatisation-n'));
+    } else if (caseKey === 'telegramAssistant') {
+      navigate(basePath('/case-studies/telegram-ai-assistant'));
+    } else if (caseKey === 'adsCreator') {
+      navigate(basePath('/case-studies/ads-creator'));
+    } else if (caseKey === 'informationCollector') {
+      navigate(basePath('/case-studies/information-collector'));
     }
   };
 
@@ -129,7 +239,16 @@ const CaseStudiesGrid: React.FC = () => {
   return (
     <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
       {cases.map((caseData, index) => {
-        const hasLink = caseData.key === 'finance' || caseData.key === 'reportPanel' || caseData.key === 'tryOn' || caseData.key === 'notaryAutomation' || caseData.key === 'bannerGenerator';
+        const hasLink =
+          caseData.key === 'finance' ||
+          caseData.key === 'reportPanel' ||
+          caseData.key === 'tryOn' ||
+          caseData.key === 'notaryAutomation' ||
+          caseData.key === 'bannerGenerator' ||
+          caseData.key === 'automatisationN' ||
+          caseData.key === 'telegramAssistant' ||
+          caseData.key === 'adsCreator' ||
+          caseData.key === 'informationCollector';
         const kpi = t(`cases.${caseData.key}.kpi`);
         const badgeText = kpi || '';
 
@@ -137,6 +256,7 @@ const CaseStudiesGrid: React.FC = () => {
         const getColorVariant = (): 'default' | 'purple' | 'cyan' => {
           if (caseData.key === 'reportPanel') return 'purple';
           if (caseData.key === 'bannerGenerator') return 'purple';
+          if (caseData.key === 'adsCreator') return 'purple';
           if (index === 1) return 'cyan';
           return 'default';
         };
@@ -156,8 +276,17 @@ const CaseStudiesGrid: React.FC = () => {
             }`}
           >
             <AuroraCard
-              title={t(`cases.${caseData.key}.title`)}
-              description={caseData.key === 'finance' || caseData.key === 'reportPanel' || caseData.key === 'tryOn' || caseData.key === 'notaryAutomation' || caseData.key === 'bannerGenerator' 
+              title={getCaseTitle(caseData.key)}
+              description={
+                caseData.key === 'finance' ||
+                caseData.key === 'reportPanel' ||
+                caseData.key === 'tryOn' ||
+                caseData.key === 'notaryAutomation' ||
+                caseData.key === 'bannerGenerator' ||
+                caseData.key === 'automatisationN' ||
+                caseData.key === 'telegramAssistant' ||
+                caseData.key === 'adsCreator' ||
+                caseData.key === 'informationCollector'
                 ? t(`cases.${caseData.key}.description`) 
                 : caseData.description}
               icon={caseData.icon}

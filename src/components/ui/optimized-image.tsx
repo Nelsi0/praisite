@@ -10,6 +10,11 @@ interface OptimizedImageProps extends Omit<React.ImgHTMLAttributes<HTMLImageElem
   placeholder?: 'blur' | 'empty';
   blurDataURL?: string;
   onLoadingComplete?: () => void;
+  /**
+   * Disable default opacity/transition utility classes that OptimizedImage adds.
+   * Useful when you want fully controlled styles via element.style only.
+   */
+  disableTransitionClasses?: boolean;
 }
 
 /**
@@ -30,6 +35,7 @@ const OptimizedImage: React.FC<OptimizedImageProps> = ({
   placeholder = 'empty',
   blurDataURL,
   onLoadingComplete,
+  disableTransitionClasses = false,
   className = '',
   style = {},
   ...props
@@ -72,7 +78,9 @@ const OptimizedImage: React.FC<OptimizedImageProps> = ({
 
   // Для размытого placeholder
   const shouldShowBlur = placeholder === 'blur' && blurDataURL && !isLoaded;
-  const imageClasses = `${className} ${shouldShowBlur && !isLoaded ? 'opacity-0' : 'opacity-100'} transition-opacity duration-300`;
+  const imageClasses = disableTransitionClasses
+    ? className
+    : `${className} ${shouldShowBlur && !isLoaded ? 'opacity-0' : 'opacity-100'} transition-opacity duration-300`;
 
   if (error) {
     return null;

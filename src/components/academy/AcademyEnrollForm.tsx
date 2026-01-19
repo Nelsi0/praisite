@@ -171,7 +171,7 @@ const AcademyEnrollForm: React.FC<AcademyEnrollFormProps> = ({ course, onSuccess
         if (!valid) return;
       setStep((s) => Math.min(s + 1, steps.length - 1));
     } catch (err) {
-      console.error("Validation error:", err);
+      // Error handled silently
     }
   };
 

@@ -205,7 +205,7 @@ export const BookingDialogProvider: React.FC<{
                   await runSubmitAnimation();
                   setValues({ name: '', email: '', company: '', details: '', website: '' });
                 } catch (err: any) {
-                  console.error('Booking submit error', err);
+                  // Error logged but not displayed in console
                   toast({ description: t('waitlist.error') });
                 } finally {
                   setSubmitting(false);

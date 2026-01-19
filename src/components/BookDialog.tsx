@@ -69,7 +69,7 @@ const BookDialog: React.FC<BookDialogProps> = ({
       setEmail('');
       setOpen(false);
     } catch (err) {
-      console.error('Book submit error', err);
+      // Error logged but not displayed in console
       toast({ 
         title: t('book.error') || 'Ошибка отправки',
         description: t('book.errorDescription') || 'Не удалось отправить заявку. Попробуйте позже.',

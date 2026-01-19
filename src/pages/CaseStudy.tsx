@@ -8,6 +8,10 @@ import ReportPanelCase from '@/components/case/ReportPanelCase';
 import TryOnCase from '@/components/case/TryOnCase';
 import NotaryAutomationCase from '@/components/case/NotaryAutomationCase';
 import BannerGeneratorCase from '@/components/case/BannerGeneratorCase';
+import AutomatisationNCase from '@/components/case/AutomatisationNCase';
+import TelegramAssistantCase from '@/components/case/TelegramAssistantCase';
+import AdsCreatorCase from '@/components/case/AdsCreatorCase';
+import InformationCollectorCase from '@/components/case/InformationCollectorCase';
 
 const CaseStudy: React.FC = () => {
   const { slug } = useParams();
@@ -32,19 +36,29 @@ const CaseStudy: React.FC = () => {
     if (slug === 'notary-automation') {
       return <NotaryAutomationCase />;
     }
-    
+
     if (slug === 'banner-generator') {
       return <BannerGeneratorCase />;
     }
+
+    if (slug === 'automatisation-n') {
+      return <AutomatisationNCase />;
+    }
+
+    if (slug === 'telegram-ai-assistant') {
+      return <TelegramAssistantCase />;
+    }
+
+    if (slug === 'ads-creator') {
+      return <AdsCreatorCase />;
+    }
+
+    if (slug === 'information-collector') {
+      return <InformationCollectorCase />;
+    }
     
-    // Дефолтный контент для других кейсов
-    return (
-      <main id="main-content" className="container mx-auto px-6 py-24">
-        <h1 className="text-display-2 mb-4">{t('cases.title')}</h1>
-        <p className="text-slate">Slug: {slug}</p>
-        {/* Контент кейса будет добавлен здесь */}
-      </main>
-    );
+    // Пустой контейнер по умолчанию — контент кейса будет добавлен позже
+    return <main id="main-content" className="container mx-auto px-6 py-24" />;
   };
 
   return (
