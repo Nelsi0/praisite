@@ -21,7 +21,7 @@ const InformationCollectorCase: React.FC = () => {
         MozUserSelect: 'none',
         msUserSelect: 'none',
         WebkitTouchCallout: 'none',
-        pointerEvents: 'auto', //fsd
+        pointerEvents: 'auto', //s
       }}
       onDragStart={(e) => e.preventDefault()}
       onContextMenu={(e) => e.preventDefault()}
